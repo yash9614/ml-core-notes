@@ -67,6 +67,7 @@ Book summaries: [ch. 4](../docs/book_notes/practical_statistics_for_data_scienti
 - **Scale first:** on unscaled wine data PC1 explains 99.8% of variance (one large-unit column); after scaling it is 36% ([`code/12`](../code/12_pca.py), which also computes PCA via covariance eigenvectors, SVD and sklearn).
 - **Correspondence analysis** is the categorical-data counterpart of PCA.
 - Math: [ML_MATH §15](../docs/ML_MATH.md#15-pca-covariance-eigenvectors-svd).
+- **Round 2:** a 2×2 PCA by hand (eigenvalues 19.25 and 0.25): [worked example 6](../docs/WORKED_EXAMPLES.md#6-pca-of-a-2-by-2-covariance-matrix).
 
 ## Interview questions
 

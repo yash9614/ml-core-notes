@@ -1,0 +1,54 @@
+# ML study roadmap
+
+A route through this repo, built around the machine learning curriculum of *Practical Statistics for Data Scientists* (ch. 1–7) and the algorithm notes. Each stage lists what to read, what to run, what you should be able to do afterwards, and rough time for someone who already codes in Python.
+
+```mermaid
+flowchart LR
+    P0[0 Setup] --> P1[1 Data and EDA]
+    P1 --> P2[2 Sampling, leakage, validation]
+    P2 --> P3[3 Regression]
+    P3 --> P4[4 Classification]
+    P4 --> P5[5 Metrics and imbalance]
+    P5 --> P6[6 KNN, trees, ensembles]
+    P6 --> P7[7 Unsupervised]
+    P7 --> P8[8 Math consolidation]
+    P8 --> P9[9 Interview sprint]
+    P9 --> P10[10 Practice and projects]
+```
+
+| Stage | Read | Run | You can now | Time |
+|---|---|---|---|---|
+| 0 Setup | [code/README](code/README.md) | install [requirements](code/requirements.txt), run script 01 | run every script in the repo | 1 h |
+| 1 Data and EDA | [01 EDA for features](docs/book_notes/practical_statistics_for_data_scientists/01-eda-for-features.md), [ML landscape](notes/01-ml-landscape.md) | [15](code/15_eda_for_features.py) | choose robust summaries, spot skew and outliers, decide transforms | 3 h |
+| 2 Sampling, leakage, validation | [00 foundations](docs/book_notes/practical_statistics_for_data_scientists/00-foundations-for-ml.md), [02 sampling and experiments](docs/book_notes/practical_statistics_for_data_scientists/02-sampling-leakage-and-experiments.md), [overfitting](notes/overfitting-underfitting.md) | [14](code/14_bias_variance_and_resampling.py), [16](code/16_sampling_leakage_experiments.py) | build leak-free pipelines, bootstrap a metric, run and size an A/B test | 4 h |
+| 3 Regression | [02 linear regression](notes/02-linear-regression.md), [ch 4](docs/book_notes/practical_statistics_for_data_scientists/ch4-regression-and-prediction.md), [14 diagnostics](notes/14-regression-inference-and-diagnostics.md), [03 regularization](notes/03-regularization.md) | [01](code/01_linear_regression_inference.py)–[04](code/04_nonlinear_regression.py), [17](code/17_weighted_robust_factor_regression.py) | fit, interpret, diagnose and validate a regression; pick ridge, lasso or splines | 8 h |
+| 4 Classification | [04 logistic](notes/04-logistic-regression.md), [06 naive Bayes](notes/06-naive-bayes.md), [15 discriminant analysis](notes/15-discriminant-analysis.md), [ch 5](docs/book_notes/practical_statistics_for_data_scientists/ch5-classification.md) | [05](code/05_naive_bayes_and_lda.py), [06](code/06_logistic_regression_glm.py) | build and explain NB, LDA and logistic models; read odds ratios | 6 h |
+| 5 Metrics and imbalance | [12 metrics](notes/12-metrics-and-validation.md), [class imbalance](notes/class-imbalance.md) | [07](code/07_classification_metrics.py), [08](code/08_imbalanced_data.py), [19](code/19_calibration_rare_class_and_uplift.py) | pick metrics and cutoffs from costs, fix probabilities after resampling | 5 h |
+| 6 KNN, trees, ensembles | [05 KNN](notes/05-knn.md), [08 trees](notes/08-decision-trees.md), [09 ensembles](notes/09-ensembles.md), [07 SVM](notes/07-svm.md), [ch 6](docs/book_notes/practical_statistics_for_data_scientists/ch6-statistical-machine-learning.md) | [09](code/09_knn_and_distances.py)–[11](code/11_boosting.py), [18](code/18_tree_pruning_and_boosting_details.py) | tune a forest and a boosted model; explain bagging vs boosting | 8 h |
+| 7 Unsupervised | [10 clustering](notes/10-clustering.md), [11 PCA and anomalies](notes/11-anomaly-and-pca.md), [16 model-based clustering](notes/16-model-based-clustering-and-mixed-data.md), [ch 7](docs/book_notes/practical_statistics_for_data_scientists/ch7-unsupervised-learning.md) | [12](code/12_pca.py), [13](code/13_clustering.py) | reduce dimensions, cluster numeric and mixed data, choose $K$ sensibly | 5 h |
+| 8 Math consolidation | [ML_MATH](docs/ML_MATH.md), [formulae](formulae.md), [worked examples](docs/WORKED_EXAMPLES.md) | [20](code/20_worked_examples.py) | derive the normal equation, log-loss gradient, PCA eigenproblem; do the examples by hand | 5 h |
+| 9 Interview sprint | [questions](interview/questions.md), [codebasics](interview/codebasics_questions.md), [book questions](interview/book_ml_questions.md), [round 2 questions](interview/book_ml_questions_round2.md), [coding](interview/coding_questions.md) | answer aloud, then check | answer conceptual, maths, scenario and coding questions; use the flashcards | 6 h |
+| 10 Practice | [Kaggle list](kaggle/must-try.md), [practical workflow](notes/practical-workflow.md), [pitfalls](docs/COMMON_PITFALLS.md) | one end-to-end project | apply the whole cycle on a new dataset | open-ended |
+
+## Quick references while you study
+
+- [Must-know concepts](docs/MUST_KNOW_CONCEPTS.md): 60 one-paragraph concepts
+- [Algorithm comparison](docs/ML_ALGORITHM_COMPARISON.md): choosing a method
+- [Glossary](docs/ML_GLOSSARY.md): terms from the book
+- [Revision points](docs/book_notes/practical_statistics_for_data_scientists/revision-points.md): the book's key-ideas boxes condensed
+- [Common pitfalls](docs/COMMON_PITFALLS.md): symptom → cause → fix
+
+## Three paths
+
+- **Two-week interview prep:** stages 1, 2 (leakage and metrics only), 5, 6, 9, plus the flashcards each day.
+- **Four-week foundations:** stages 0–9 in order, one stage per weekday block, projects on weekends.
+- **Maths focus:** stage 8 first, then rework stages 3, 4 and 7 with the derivations open.
+
+## Self-test before moving on
+
+After each stage, close the notes and:
+
+1. Explain the idea in two sentences to an imaginary colleague.
+2. Write the key formula from memory.
+3. Name the main failure mode and how you would detect it.
+4. Run the script and change one parameter; predict the result before looking.

@@ -66,6 +66,7 @@ Book summary: [ch. 6 note](../docs/book_notes/practical_statistics_for_data_scie
 - **KNN as a feature engine:** compute out-of-fold KNN probabilities and add them as a feature to another model. In [`code/09`](../code/09_knn_and_distances.py) this lifts a weak 3-feature logistic model from 0.78 to 0.98 accuracy.
 - Standardizing alone moves wine-data accuracy from 0.66 to 0.96 in the same script.
 - Math: [ML_MATH §11](../docs/ML_MATH.md#11-distances-and-scaling).
+- **Round 2:** a four-row example where scaling flips the nearest neighbour: [worked example 4](../docs/WORKED_EXAMPLES.md#4-knn-with-and-without-scaling).
 
 ## Interview questions
 

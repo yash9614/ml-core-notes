@@ -107,6 +107,7 @@ Book summary: [ch. 6 note](../docs/book_notes/practical_statistics_for_data_scie
 - **Stochastic gradient boosting** (row subsampling per tree) is the general form the book recommends.
 - [`code/10`](../code/10_trees_bagging_random_forest.py) compares a single tree, bagging, a random forest and OOB error; [`code/11`](../code/11_boosting.py) writes AdaBoost and gradient boosting by hand.
 - Math: [ML_MATH §13](../docs/ML_MATH.md#13-ensembles-bagging-adaboost-gradient-boosting-xgboost).
+- **Round 2:** one AdaBoost round ([example 9](../docs/WORKED_EXAMPLES.md#9-adaboost-one-round)), one gradient-boosting round ([example 10](../docs/WORKED_EXAMPLES.md#10-gradient-boosting-one-round-on-squared-loss)), bagged-ensemble variance ([example 12](../docs/WORKED_EXAMPLES.md#12-variance-of-a-bagged-ensemble)); stump vs bagging vs forest vs boosting RMSE and an XGBoost-style random search with early stopping: [`code/18`](../code/18_tree_pruning_and_boosting_details.py). Bagging vs boosting table: [algorithm comparison](../docs/ML_ALGORITHM_COMPARISON.md#bagging-vs-boosting).
 
 ## Interview questions
 

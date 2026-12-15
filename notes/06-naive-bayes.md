@@ -69,6 +69,7 @@ Book summary: [ch. 5 note](../docs/book_notes/practical_statistics_for_data_scie
 - **Numeric predictors:** bin them into categories, or model each with a per-class normal distribution.
 - **Probabilities are biased, rankings are useful.** The book uses naive Bayes for ranking, not for calibrated probabilities. [`code/05`](../code/05_naive_bayes_and_lda.py) computes the posterior by hand and with CategoricalNB and compares it with the exact rate in the data.
 - Related: [15 discriminant analysis](15-discriminant-analysis.md). Math: [ML_MATH §10](../docs/ML_MATH.md#10-naive-bayes-and-discriminant-analysis).
+- **Round 2:** an eight-row naive Bayes calculation with Laplace smoothing: [worked example 5](../docs/WORKED_EXAMPLES.md#5-naive-bayes-with-laplace-smoothing).
 
 ## Interview questions
 

@@ -35,6 +35,7 @@ A good model sits in the middle: low enough training error and low validation er
 - **Data snooping / vast search effect:** trying many models or features finds patterns by chance; keep an untouched holdout ([foundations note](../docs/book_notes/practical_statistics_for_data_scientists/00-foundations-for-ml.md)).
 - **Bias–variance by simulation:** [`code/14`](../code/14_bias_variance_and_resampling.py) shows KNN's variance falling and bias rising as $K$ grows, and a random forest scoring 100% on pure noise in training but chance in CV.
 - Math: [ML_MATH §18](../docs/ML_MATH.md#18-biasvariance-decomposition).
+- **Round 2:** leakage and grouped-split demos in [`code/16`](../code/16_sampling_leakage_experiments.py); symptom → cause → fix tables in [common pitfalls](../docs/COMMON_PITFALLS.md#data-and-validation).
 
 ## Interview questions
 

@@ -101,6 +101,7 @@ Book summary: [ch. 4 note](../docs/book_notes/practical_statistics_for_data_scie
 - **Weighted regression** gives rows different importance, for example by recency or by how many records a row aggregates.
 - **Do not extrapolate** beyond the range of the training data.
 - Math: [ML_MATH §2–§3](../docs/ML_MATH.md#2-least-squares-and-the-normal-equation).
+- **Round 2:** the five-point fit with $R^2$, RSE, standard error, CI vs PI and leverage worked by hand: [worked example 1](../docs/WORKED_EXAMPLES.md#1-least-squares-r-squared-standard-errors-intervals-leverage). Weighted, robust (Huber) and factor-coded fits: [`code/17`](../code/17_weighted_robust_factor_regression.py).
 
 ## Interview questions
 
