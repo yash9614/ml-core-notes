@@ -152,6 +152,17 @@ print("Best score:", search.best_score_)
 - Monitor both model metrics and business metrics in production. Segment performance by customer type, geography, or time.
 - Threshold selection is a business decision, not a modeling one. Tune it on a validation set using cost trade-offs.
 
+## From the book: Practical Statistics for Data Scientists, ch. 5 and 6
+
+Book summaries: [ch. 5](../docs/book_notes/practical_statistics_for_data_scientists/ch5-classification.md), [ch. 6](../docs/book_notes/practical_statistics_for_data_scientists/ch6-statistical-machine-learning.md), [foundations](../docs/book_notes/practical_statistics_for_data_scientists/00-foundations-for-ml.md).
+
+- **Specificity** (true negative rate) is the book's partner to recall; the ROC curve plots recall against 1 − specificity.
+- **AUC as a probability:** the chance a random positive outranks a random negative ([`code/07`](../code/07_classification_metrics.py) computes it three ways).
+- **Lift and gains** by decile answer "how much better than random is targeting the top 10%?"
+- **Uplift** is different: it models the change a treatment causes per individual.
+- **Bootstrap a metric** to get its confidence interval, and use **target shuffling** to check the model beats noise ([`code/14`](../code/14_bias_variance_and_resampling.py)).
+- Math: [ML_MATH §17–§19](../docs/ML_MATH.md#17-evaluation-metrics).
+
 ## Interview questions
 
 1. Why is accuracy a bad metric for imbalanced classification? What should you use instead?

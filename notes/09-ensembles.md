@@ -97,6 +97,17 @@ print("Best score:", search.best_score_)
 - No scaling required for tree-based models.
 - Always compare multiple models (including a simple baseline) before selecting the final one.
 
+## From the book: Practical Statistics for Data Scientists, ch. 6
+
+Book summary: [ch. 6 note](../docs/book_notes/practical_statistics_for_data_scientists/ch6-statistical-machine-learning.md).
+
+- **Two kinds of variable importance:** accuracy drop when a variable is permuted, and total Gini decrease. Permutation importance is more trustworthy; impurity importance favours continuous and high-cardinality variables.
+- **Random forest hyperparameters** in the book: predictors per split (`mtry`), minimum terminal node size (`nodesize`), maximum leaves (`maxnodes`).
+- **XGBoost regularization:** `eta`, `subsample`, `colsample_bytree`, `max_depth`, and the L2/L1 penalties `lambda` / `alpha`. The book's example shows a heavily penalized model beating the default on holdout data.
+- **Stochastic gradient boosting** (row subsampling per tree) is the general form the book recommends.
+- [`code/10`](../code/10_trees_bagging_random_forest.py) compares a single tree, bagging, a random forest and OOB error; [`code/11`](../code/11_boosting.py) writes AdaBoost and gradient boosting by hand.
+- Math: [ML_MATH §13](../docs/ML_MATH.md#13-ensembles-bagging-adaboost-gradient-boosting-xgboost).
+
 ## Interview questions
 
 1. What is the difference between bagging and boosting? Which reduces variance and which reduces bias?

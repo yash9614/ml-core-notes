@@ -51,6 +51,15 @@ for name, Xt, yt in [("Original", X_train, y_train),
 - In high-stakes domains (fraud, medical), often combine a high-recall model with a secondary review process rather than chasing perfect precision.
 - Modern alternatives: focal loss (deep learning), cost-sensitive learning, or anomaly-detection formulations for extreme imbalance.
 
+## From the book: Practical Statistics for Data Scientists, ch. 5
+
+Book summary: [ch. 5 note](../docs/book_notes/practical_statistics_for_data_scientists/ch5-classification.md).
+
+- **Options in the book's order:** undersample the majority, oversample (bootstrap) the minority, up-weight minority rows, generate synthetic rows (SMOTE), and choose the cutoff from costs.
+- **Rebalancing inflates probabilities.** After training on balanced data, mean predicted probability in [`code/08`](../code/08_imbalanced_data.py) is about 0.43 against a true rate of about 2.4%. Recalibrate before using them as probabilities.
+- **SMOTE by hand** in the same script: interpolate between a minority row and one of its $k$ nearest minority neighbours.
+- **Cost-based classification:** pick the threshold that minimises expected cost ([`code/07`](../code/07_classification_metrics.py)).
+
 ## Interview questions
 
 1. Why is accuracy a poor metric under class imbalance? What should you report instead?

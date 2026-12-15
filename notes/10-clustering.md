@@ -75,6 +75,16 @@ A point is a **core point** if at least `min_samples` points lie within `eps`. C
 - Dendrograms are excellent for communicating hierarchical structure to non-technical stakeholders.
 - In practice, combine elbow + silhouette + domain knowledge. Pure mathematical criteria can mislead.
 
+## From the book: Practical Statistics for Data Scientists, ch. 7
+
+Book summary: [ch. 7 note](../docs/book_notes/practical_statistics_for_data_scientists/ch7-unsupervised-learning.md). Model-based clustering and mixed data: [16](16-model-based-clustering-and-mixed-data.md).
+
+- **Interpret clusters by their means** on the original variables; that is how segments get names.
+- **No statistically optimal $K$.** The book lets practical use decide: how many segments can be acted on, and whether clusters are stable across runs.
+- **Linkage matters in hierarchical clustering.** Single linkage chains; complete, average and Ward give compact clusters ([`code/13`](../code/13_clustering.py)).
+- **Model-based clustering** fits Gaussian mixtures and chooses $K$ by BIC.
+- Math: [ML_MATH §16](../docs/ML_MATH.md#16-clustering-k-means-linkage-gaussian-mixtures).
+
 ## Interview questions
 
 1. What is the objective of K-means? Within-cluster sum of squares (WCSS / inertia).

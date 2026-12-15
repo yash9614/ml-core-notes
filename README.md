@@ -2,22 +2,38 @@
 
 Study notes for the algorithms in [yash9614/Nrish_Karik_SataDience/ML](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/ML).
 
-That folder is the raw course dump: PDFs, notebooks, and two end-to-end apps. This repo is the readable layer. Code notebooks will be added later. Nothing here copies the slide decks.
+That folder is the raw course dump: PDFs, notebooks, and two end-to-end apps. This repo is the readable layer. Nothing here copies the slide decks.
+
+It also follows the machine learning curriculum of *Practical Statistics for Data Scientists* (2nd ed., Bruce, Bruce and Gedeck): regression, classification, statistical ML and unsupervised learning. See [the book notes](docs/book_notes/practical_statistics_for_data_scientists/README.md).
+
+## At a glance
+
+| What | Where | Count |
+|---|---|---|
+| Topic notes | [notes/](notes/) | 16 numbered + 3 extra + 7 codebasics |
+| Book chapter notes (Practical Statistics for Data Scientists) | [docs/book_notes/](docs/book_notes/practical_statistics_for_data_scientists/README.md) | 5 + index |
+| Important maths | [docs/ML_MATH.md](docs/ML_MATH.md) | 19 sections |
+| Highlighted formulas | [formulae.md](formulae.md) | quick sheet |
+| Interview questions | [interview/](interview/) | 4 conceptual/coding banks, incl. 88 new book questions |
+| Runnable scripts | [code/](code/README.md) | 14 (offline, built-in or synthetic data) |
+| Mermaid diagrams | book notes, ML_MATH, notes 14 and 16 | 8 |
 
 ## How to use this
 
 1. Read the note for one algorithm.
-2. Glance at the highlighted formulas in [formulae.md](formulae.md).
+2. Glance at the highlighted formulas in [formulae.md](formulae.md), and the derivations in [docs/ML_MATH.md](docs/ML_MATH.md).
 3. Answer the interview questions out loud before looking at the short answers.
 4. Read the coding concepts in [notes/13-coding-concepts.md](notes/13-coding-concepts.md) and implement the primitives in [interview/coding_questions.md](interview/coding_questions.md).
-5. Do the linked Kaggle problem. The point is the split, metric, and error analysis, not the leaderboard.
-6. Only then open the matching notebook in the course dump.
+5. Run the matching script in [code/](code/README.md) and change one parameter to see what moves.
+6. Do the linked Kaggle problem. The point is the split, metric, and error analysis, not the leaderboard.
+7. Only then open the matching notebook in the course dump.
 
 ## Map
 
 | Topic | Note | Course files |
 |---|---|---|
 | Core formulas (highlighted) | [formulae.md](formulae.md) | all notes |
+| Important maths (derivations) | [docs/ML_MATH.md](docs/ML_MATH.md) | all notes, book ch. 4–7 |
 | Types of ML, instance vs model | [notes/01-ml-landscape.md](notes/01-ml-landscape.md) | `2-Typesof+ML+technqiues.pdf`, `instance+based+vs+model+absed+learning.pdf` |
 | Simple and multiple linear regression | [notes/02-linear-regression.md](notes/02-linear-regression.md) | `1-Simple+Linear+Regression.pdf`, `2-Multiple+Linear+Regression.pdf`, `height-weight.csv`, `economic_index.csv` |
 | Polynomial, Ridge, Lasso, Elastic Net | [notes/03-regularization.md](notes/03-regularization.md) | `9-Polynomialregression.pdf`, `Ridge,Lasso+And+Elasticnet.pdf`, Algerian forest-fires practical |
@@ -31,13 +47,31 @@ That folder is the raw course dump: PDFs, notebooks, and two end-to-end apps. Th
 | K-means, hierarchical, DBSCAN | [notes/10-clustering.md](notes/10-clustering.md) | `Kmeans+clustering.pdf`, `Hierarichal+Clustering.pdf`, `DBCAN.pdf` |
 | Anomaly detection and PCA | [notes/11-anomaly-and-pca.md](notes/11-anomaly-and-pca.md) | Isolation Forest, LOF, `PCA.pdf` |
 | Metrics, bias/variance, cross-validation | [notes/12-metrics-and-validation.md](notes/12-metrics-and-validation.md) | performance-metrics PDFs, `Types+Of+Cross+Validation.pdf` |
+| Regression inference and diagnostics (intervals, leverage, Cook's D, VIF, AIC) | [notes/14-regression-inference-and-diagnostics.md](notes/14-regression-inference-and-diagnostics.md) | book ch. 4 |
+| Discriminant analysis (LDA, QDA) | [notes/15-discriminant-analysis.md](notes/15-discriminant-analysis.md) | book ch. 5 |
+| Model-based clustering, scaling, mixed data (GMM, Gower) | [notes/16-model-based-clustering-and-mixed-data.md](notes/16-model-based-clustering-and-mixed-data.md) | book ch. 7 |
 | Overfitting and underfitting | [notes/overfitting-underfitting.md](notes/overfitting-underfitting.md) | `8-Overfitting+And+Underfitting.pdf` |
 | Practical end-to-end workflow | [notes/practical-workflow.md](notes/practical-workflow.md) | holiday package, diabetes, and other practical notebooks |
 | Coding concepts (stable softmax, BCE, cosine, LoRA, …) | [notes/13-coding-concepts.md](notes/13-coding-concepts.md) | from coding questions |
 | Interview bank (conceptual) | [interview/questions.md](interview/questions.md) | all of the above |
 | Interview bank (coding) | [interview/coding_questions.md](interview/coding_questions.md) | top-k cosine, stable softmax, BCE, top-k accuracy, Gini stump, LoRA, logistic GD, confusion matrix, cross-entropy |
 | Codebasics interview questions | [interview/codebasics_questions.md](interview/codebasics_questions.md) | beginner / intermediate / advanced |
+| Book interview questions (88) | [interview/book_ml_questions.md](interview/book_ml_questions.md) | book ch. 1–7, math quick-fire, scenarios |
+| Runnable scripts (14) | [code/README.md](code/README.md) | book ch. 2–7 |
 | Kaggle problems | [kaggle/must-try.md](kaggle/must-try.md) | practice only |
+
+## Book: Practical Statistics for Data Scientists (ML curriculum)
+
+| Book chapter | Chapter note | Scripts |
+|---|---|---|
+| Index and book-to-repo map | [README](docs/book_notes/practical_statistics_for_data_scientists/README.md) | all |
+| Ch 1–3 foundations used in ML | [00-foundations-for-ml.md](docs/book_notes/practical_statistics_for_data_scientists/00-foundations-for-ml.md) | [14](code/14_bias_variance_and_resampling.py) |
+| Ch 4 Regression and prediction | [ch4-regression-and-prediction.md](docs/book_notes/practical_statistics_for_data_scientists/ch4-regression-and-prediction.md) | [01](code/01_linear_regression_inference.py)–[04](code/04_nonlinear_regression.py) |
+| Ch 5 Classification | [ch5-classification.md](docs/book_notes/practical_statistics_for_data_scientists/ch5-classification.md) | [05](code/05_naive_bayes_and_lda.py)–[08](code/08_imbalanced_data.py) |
+| Ch 6 Statistical machine learning | [ch6-statistical-machine-learning.md](docs/book_notes/practical_statistics_for_data_scientists/ch6-statistical-machine-learning.md) | [09](code/09_knn_and_distances.py)–[11](code/11_boosting.py) |
+| Ch 7 Unsupervised learning | [ch7-unsupervised-learning.md](docs/book_notes/practical_statistics_for_data_scientists/ch7-unsupervised-learning.md) | [12](code/12_pca.py), [13](code/13_clustering.py) |
+
+Existing topic notes 02–12 and the class-imbalance and overfitting notes each gained a short "From the book" section that links here.
 
 ## Codebasics.io Takeaways
 
@@ -55,7 +89,7 @@ Clean, structured study notes extracted from the codebasics ML takeaway PDFs. Th
 
 ## Projects already in the course dump
 
-These stay in the old repo until we port code.
+These stay in the old repo for now. Small, self-contained scripts for the book's concepts are in [code/](code/README.md).
 
 - `mlproject-main`: student exam-score regression, Flask app, CatBoost.
 - `NETWORKsecurity`: phishing classifier, FastAPI, MongoDB, Docker.
@@ -63,4 +97,4 @@ These stay in the old repo until we port code.
 
 ## Suggested order
 
-Metrics first if you already know the model names. Otherwise: linear regression, logistic regression, decision trees, ensembles, then KNN, Naive Bayes, SVM, clustering, anomaly detection, PCA. Finish with the coding concepts and implementations.
+Metrics first if you already know the model names. Otherwise: linear regression, logistic regression, decision trees, ensembles, then KNN, Naive Bayes, SVM, clustering, anomaly detection, PCA. Finish with the coding concepts and implementations. For the book track: regression diagnostics (14), discriminant analysis (15), then model-based clustering (16), and close with [docs/ML_MATH.md](docs/ML_MATH.md) and the [book interview questions](interview/book_ml_questions.md).

@@ -57,6 +57,16 @@ y_pred = pipe.predict(X_test)
 - Still common in recommendation systems (item-item or user-user collaborative filtering) and some anomaly detection setups.
 - Always scale. Consider dimensionality reduction if features are high-dimensional.
 
+## From the book: Practical Statistics for Data Scientists, ch. 6
+
+Book summary: [ch. 6 note](../docs/book_notes/practical_statistics_for_data_scientists/ch6-statistical-machine-learning.md).
+
+- **Mahalanobis distance** accounts for correlation between predictors through the covariance matrix; Euclidean on standardized data is its diagonal special case.
+- **One-hot with all $P$ levels** is fine for KNN (no intercept, so no collinearity trap), unlike regression.
+- **KNN as a feature engine:** compute out-of-fold KNN probabilities and add them as a feature to another model. In [`code/09`](../code/09_knn_and_distances.py) this lifts a weak 3-feature logistic model from 0.78 to 0.98 accuracy.
+- Standardizing alone moves wine-data accuracy from 0.66 to 0.96 in the same script.
+- Math: [ML_MATH §11](../docs/ML_MATH.md#11-distances-and-scaling).
+
 ## Interview questions
 
 1. What is trained in KNN? Almost nothing — the model is the stored data.
