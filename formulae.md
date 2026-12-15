@@ -268,6 +268,68 @@ R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}
 F1 = 2 \cdot \frac{\mathrm{Precision} \cdot \mathrm{Recall}}{\mathrm{Precision} + \mathrm{Recall}}
 ```
 
+## Book additions (Practical Statistics for Data Scientists, ch. 4–7)
+
+Full derivations: [docs/ML_MATH.md](docs/ML_MATH.md).
+
+**Prediction interval vs confidence interval** for a new point $x_0$
+
+```math
+\hat{y}_0 \pm t_{\alpha/2,\,n-p-1}\,\hat{\sigma}\sqrt{1 + x_0^\top (X^\top X)^{-1} x_0}
+```
+
+Drop the $1 +$ and you get the (narrower) confidence interval for the mean response.
+
+**Leverage and Cook's distance**
+
+```math
+h_{ii} = x_i^\top (X^\top X)^{-1} x_i \qquad D_i = \frac{r_i^2}{p+1}\cdot\frac{h_{ii}}{1 - h_{ii}}
+```
+
+Unusual predictors (leverage) times a large standardized residual $r_i$ means an influential row.
+
+**Variance inflation factor**
+
+```math
+\mathrm{VIF}_j = \frac{1}{1 - R_j^2}
+```
+
+**AIC and BIC**
+
+```math
+\mathrm{AIC} = 2k - 2\ln\hat{L} \qquad \mathrm{BIC} = k\ln n - 2\ln\hat{L}
+```
+
+**Fisher's linear discriminant**
+
+```math
+w \propto S_W^{-1}(\mu_1 - \mu_0)
+```
+
+**Mahalanobis and Gower distances**
+
+```math
+d_M(a,b) = \sqrt{(a-b)^\top S^{-1}(a-b)} \qquad d_G(a,b) = \frac{1}{p}\sum_j d_j(a_j, b_j) \in [0, 1]
+```
+
+**Specificity and lift**
+
+```math
+\mathrm{Specificity} = \frac{TN}{TN + FP} \qquad \mathrm{Lift}_{\text{top }q} = \frac{\text{response rate in top } q}{\text{overall response rate}}
+```
+
+**Random forest variance and XGBoost leaf weight**
+
+```math
+\mathrm{Var}\Big(\tfrac{1}{B}\textstyle\sum_b \hat{f}_b\Big) = \rho\sigma^2 + \frac{1-\rho}{B}\sigma^2 \qquad w_j^* = -\frac{G_j}{H_j + \lambda}
+```
+
+**Gaussian mixture (model-based clustering)**
+
+```math
+p(x) = \sum_{k=1}^{K} \pi_k\, \mathcal{N}(x \mid \mu_k, \Sigma_k)
+```
+
 ---
 
 *These are the formulas that appear repeatedly in the notes and interview questions. See individual notes for longer derivations and assumptions.*

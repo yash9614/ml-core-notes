@@ -88,6 +88,16 @@ print(importances.head(10))
 - For regression, always compare against a simple linear baseline and check residual plots.
 - Tree visualization is excellent for explaining decisions to non-technical stakeholders when the tree is kept shallow.
 
+## From the book: Practical Statistics for Data Scientists, ch. 6
+
+Book summary: [ch. 6 note](../docs/book_notes/practical_statistics_for_data_scientists/ch6-statistical-machine-learning.md).
+
+- **Recursive partitioning** in the book's words: at each step pick the predictor and split value that make the two child partitions most homogeneous.
+- **Accuracy is a poor impurity measure.** It changes too little between candidate splits; Gini and entropy are used instead.
+- **Complexity parameter (cp)** attaches a cost to each extra split; choose it with cross-validation (sklearn: `ccp_alpha`).
+- [`code/10`](../code/10_trees_bagging_random_forest.py) finds the best Gini split by hand and matches sklearn's stump threshold, then shows how depth changes CV accuracy.
+- Math: [ML_MATH §12](../docs/ML_MATH.md#12-decision-trees-entropy-gini-pruning).
+
 ## Interview questions
 
 1. How does a decision tree choose the best split?

@@ -30,6 +30,12 @@ A good model sits in the middle: low enough training error and low validation er
 - Tree ensembles (Random Forest, Gradient Boosting) and regularization are the most common practical tools against overfitting on tabular data.
 - Monitor for data drift after deployment — a model that was well-calibrated can start overfitting the old distribution.
 
+## From the book: Practical Statistics for Data Scientists
+
+- **Data snooping / vast search effect:** trying many models or features finds patterns by chance; keep an untouched holdout ([foundations note](../docs/book_notes/practical_statistics_for_data_scientists/00-foundations-for-ml.md)).
+- **Bias–variance by simulation:** [`code/14`](../code/14_bias_variance_and_resampling.py) shows KNN's variance falling and bias rising as $K$ grows, and a random forest scoring 100% on pure noise in training but chance in CV.
+- Math: [ML_MATH §18](../docs/ML_MATH.md#18-biasvariance-decomposition).
+
 ## Interview questions
 
 1. Explain overfitting and underfitting. How do you diagnose each?

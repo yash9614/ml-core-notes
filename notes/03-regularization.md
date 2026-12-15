@@ -60,6 +60,15 @@ print("Lasso R²:", lasso.score(X_test, y_test))
 print("Lasso coefs (zeros show feature selection):", lasso.coef_)
 ```
 
+## From the book: Practical Statistics for Data Scientists, ch. 4 and 6
+
+Book summaries: [ch. 4](../docs/book_notes/practical_statistics_for_data_scientists/ch4-regression-and-prediction.md), [ch. 6](../docs/book_notes/practical_statistics_for_data_scientists/ch6-statistical-machine-learning.md).
+
+- **Model selection first.** The book introduces AIC, BIC, Mallows' $C_p$ and stepwise regression as the discrete way to control complexity; ridge and lasso are the continuous way. [`code/03`](../code/03_model_selection_cv.py) compares forward stepwise by AIC with RidgeCV and LassoCV on cross-validated RMSE.
+- **Splines and GAMs beat high-degree polynomials** for curved relationships: they bend locally and do not explode at the edges ([`code/04`](../code/04_nonlinear_regression.py): degree-9 polynomial extrapolation RMSE about 21 vs about 0.5 for a cubic spline).
+- **The same penalties appear in boosting.** XGBoost's `lambda` (L2) and `alpha` (L1) penalise leaf weights exactly the way ridge and lasso penalise coefficients.
+- Math: [ML_MATH §9](../docs/ML_MATH.md#9-regularization-l2-l1-elastic-net).
+
 ## Interview questions
 
 1. Ridge vs Lasso in one line? Ridge shrinks. Lasso can zero out.

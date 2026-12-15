@@ -89,6 +89,19 @@ print("RMSE:", mean_squared_error(y_test, y_pred, squared=False))
 - In production, monitor for multicollinearity changes and data drift that can make coefficients unstable.
 - Prefer pipelines so scaling is consistent between training and serving.
 
+## From the book: Practical Statistics for Data Scientists, ch. 4
+
+Book summary: [ch. 4 note](../docs/book_notes/practical_statistics_for_data_scientists/ch4-regression-and-prediction.md). Deeper material is in [14 regression inference and diagnostics](14-regression-inference-and-diagnostics.md).
+
+- **Explain vs predict.** Coefficients and p-values serve explanation; holdout RMSE and cross-validation serve prediction. Decide which you are doing before you read the output.
+- **RSE vs RMSE.** The residual standard error divides by $n - p - 1$ instead of $n$; on big data they are nearly equal.
+- **Prediction interval ≠ confidence interval.** The prediction interval for one new value adds the residual noise and is much wider ([`code/01`](../code/01_linear_regression_inference.py)).
+- **Factor variables.** Use $P-1$ dummies with an intercept; consolidate high-cardinality levels; ordered factors can be one numeric column.
+- **Confounders and interactions.** An omitted confounder creates spurious coefficients; an interaction term is needed when one variable's effect depends on another ([`code/02`](../code/02_regression_diagnostics.py)).
+- **Weighted regression** gives rows different importance, for example by recency or by how many records a row aggregates.
+- **Do not extrapolate** beyond the range of the training data.
+- Math: [ML_MATH §2–§3](../docs/ML_MATH.md#2-least-squares-and-the-normal-equation).
+
 ## Interview questions
 
 1. Why squared error and not absolute error?

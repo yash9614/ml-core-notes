@@ -118,6 +118,17 @@ print("Best params (Random):", random_search.best_params_)
 - `class_weight='balanced'` is useful for imbalanced multiclass problems.
 - Prefer RandomizedSearchCV when the search space is large.
 
+## From the book: Practical Statistics for Data Scientists, ch. 5
+
+Book summary: [ch. 5 note](../docs/book_notes/practical_statistics_for_data_scientists/ch5-classification.md).
+
+- **It is a GLM:** binomial family plus logit link. Swap the family and link and you get Poisson regression for counts or a probit model.
+- **Fitted by maximum likelihood** (iteratively reweighted least squares in statsmodels), not least squares. **Deviance** ($-2 \times$ log-likelihood) replaces RSS, and AIC/stepwise work as in linear regression.
+- **Odds ratio** $e^{\beta_j}$: the multiplicative change in odds for a one-unit increase in $x_j$. [`code/06`](../code/06_logistic_regression_glm.py) shows statsmodels GLM, unpenalized sklearn and hand-written gradient descent landing on the same coefficients and log loss.
+- **Separate the score from the cutoff.** The model gives a propensity; the cutoff should come from costs ([`code/07`](../code/07_classification_metrics.py)).
+- **Partial residual plots and splines** diagnose and fix nonlinearity in logistic regression too.
+- Math: [ML_MATH §8](../docs/ML_MATH.md#8-logistic-regression-sigmoid-odds-log-loss).
+
 ## Interview questions
 
 1. Why is log loss used instead of MSE for logistic regression?

@@ -58,6 +58,16 @@ How many components: cumulative variance cutoff (90–95%) checked against downs
 - PCA is widely used for dimensionality reduction before distance-based methods (KNN, clustering) and for visualization. Always scale when features have different units.
 - Monitor anomaly rates over time — a sudden jump can indicate data drift or a real incident.
 
+## From the book: Practical Statistics for Data Scientists, ch. 4 and 7
+
+Book summaries: [ch. 4](../docs/book_notes/practical_statistics_for_data_scientists/ch4-regression-and-prediction.md), [ch. 7](../docs/book_notes/practical_statistics_for_data_scientists/ch7-unsupervised-learning.md).
+
+- **Regression as an anomaly detector:** large standardized residuals and high Cook's distance flag unusual records ([14](14-regression-inference-and-diagnostics.md)).
+- **Loadings tell the story.** In the book's stock example the first component is the market-wide factor and later components contrast sectors.
+- **Scale first:** on unscaled wine data PC1 explains 99.8% of variance (one large-unit column); after scaling it is 36% ([`code/12`](../code/12_pca.py), which also computes PCA via covariance eigenvectors, SVD and sklearn).
+- **Correspondence analysis** is the categorical-data counterpart of PCA.
+- Math: [ML_MATH §15](../docs/ML_MATH.md#15-pca-covariance-eigenvectors-svd).
+
 ## Interview questions
 
 1. Explain the intuition behind Isolation Forest. Why are outliers easier to isolate?
