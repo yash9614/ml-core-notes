@@ -68,6 +68,7 @@ Book summaries: [ch. 4](../docs/book_notes/practical_statistics_for_data_scienti
 - **Splines and GAMs beat high-degree polynomials** for curved relationships: they bend locally and do not explode at the edges ([`code/04`](../code/04_nonlinear_regression.py): degree-9 polynomial extrapolation RMSE about 21 vs about 0.5 for a cubic spline).
 - **The same penalties appear in boosting.** XGBoost's `lambda` (L2) and `alpha` (L1) penalise leaf weights exactly the way ridge and lasso penalise coefficients.
 - Math: [ML_MATH §9](../docs/ML_MATH.md#9-regularization-l2-l1-elastic-net).
+- **Round 2:** ridge slope shrinking from 0.60 to 0.055 as $\lambda$ grows, by hand: [worked example 11](../docs/WORKED_EXAMPLES.md#11-ridge-shrinkage). Penalty comparison across model families: [algorithm comparison](../docs/ML_ALGORITHM_COMPARISON.md#regularization-knobs-across-families).
 
 ## Interview questions
 

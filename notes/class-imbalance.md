@@ -59,6 +59,7 @@ Book summary: [ch. 5 note](../docs/book_notes/practical_statistics_for_data_scie
 - **Rebalancing inflates probabilities.** After training on balanced data, mean predicted probability in [`code/08`](../code/08_imbalanced_data.py) is about 0.43 against a true rate of about 2.4%. Recalibrate before using them as probabilities.
 - **SMOTE by hand** in the same script: interpolate between a minority row and one of its $k$ nearest minority neighbours.
 - **Cost-based classification:** pick the threshold that minimises expected cost ([`code/07`](../code/07_classification_metrics.py)).
+- **Round 2:** probability correction by hand ([example 13](../docs/WORKED_EXAMPLES.md#13-correcting-probabilities-after-undersampling)) and in code ([`code/19`](../code/19_calibration_rare_class_and_uplift.py)); full pitfalls list: [common pitfalls](../docs/COMMON_PITFALLS.md#classification-and-imbalance).
 
 ## Interview questions
 

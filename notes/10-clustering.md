@@ -84,6 +84,7 @@ Book summary: [ch. 7 note](../docs/book_notes/practical_statistics_for_data_scie
 - **Linkage matters in hierarchical clustering.** Single linkage chains; complete, average and Ward give compact clusters ([`code/13`](../code/13_clustering.py)).
 - **Model-based clustering** fits Gaussian mixtures and chooses $K$ by BIC.
 - Math: [ML_MATH §16](../docs/ML_MATH.md#16-clustering-k-means-linkage-gaussian-mixtures).
+- **Round 2:** K-means iterations by hand until convergence: [worked example 7](../docs/WORKED_EXAMPLES.md#7-k-means-by-hand).
 
 ## Interview questions
 

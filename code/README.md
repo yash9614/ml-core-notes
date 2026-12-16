@@ -1,6 +1,6 @@
 # Code: the book's ML curriculum, runnable
 
-Short Python scripts that make each idea from *Practical Statistics for Data Scientists* (ch. 4–7, plus resampling from ch. 2–3) concrete. They use scikit-learn's built-in datasets or synthetic data, so they run offline in a few seconds each. Each script prints its results and several check themselves with `assert`.
+Short Python scripts that make each idea from *Practical Statistics for Data Scientists* (ch. 1–7, including EDA, sampling, leakage and experiments from ch. 1–3) concrete. They use scikit-learn's built-in datasets or synthetic data, so they run offline in a few seconds each. Each script prints its results and several check themselves with `assert`.
 
 ## Setup
 
@@ -31,6 +31,13 @@ Tested with Python 3, numpy 2.5, pandas 3.1, scikit-learn 1.10, scipy 1.18, stat
 | 12 | [pca](12_pca.py) | ch. 7 | PCA via covariance eigenvectors, SVD and sklearn; explained variance; loadings; effect of scaling | [11](../notes/11-anomaly-and-pca.md) |
 | 13 | [clustering](13_clustering.py) | ch. 7 | K-means elbow and silhouette, linkage comparison, Gaussian mixtures by BIC, Gower distance | [10](../notes/10-clustering.md), [16](../notes/16-model-based-clustering-and-mixed-data.md) |
 | 14 | [bias_variance_and_resampling](14_bias_variance_and_resampling.py) | ch. 2, 3, 6 | bias²/variance by simulation, bootstrap CI for AUC, target shuffling | [overfitting](../notes/overfitting-underfitting.md), [12](../notes/12-metrics-and-validation.md) |
+
+| 15 | [eda_for_features](15_eda_for_features.py) | ch. 1, 2 | robust location and spread, three outlier rules, QQ-plot as a number, log transform effect, correlation traps, 2-D bins, contingency table | [EDA note](../docs/book_notes/practical_statistics_for_data_scientists/01-eda-for-features.md) |
+| 16 | [sampling_leakage_experiments](16_sampling_leakage_experiments.py) | ch. 2, 3 | selection-before-CV leakage, grouped leakage, selection bias, CLT and standard error, bootstrap median, A/B z-test vs permutation, multiple testing, power, Thompson-sampling bandit | [sampling note](../docs/book_notes/practical_statistics_for_data_scientists/02-sampling-leakage-and-experiments.md) |
+| 17 | [weighted_robust_factor_regression](17_weighted_robust_factor_regression.py) | ch. 4 | weighted least squares, Huber regression, HC3 robust SEs, reference vs deviation coding, many-level factor consolidation, interactions, collinearity vs prediction | [14](../notes/14-regression-inference-and-diagnostics.md) |
+| 18 | [tree_pruning_and_boosting_details](18_tree_pruning_and_boosting_details.py) | ch. 6 | cost-complexity pruning path, leaf-size limits, no extrapolation, bagging vs boosting RMSE, XGBoost-style random search with early stopping | [08](../notes/08-decision-trees.md), [09](../notes/09-ensembles.md) |
+| 19 | [calibration_rare_class_and_uplift](19_calibration_rare_class_and_uplift.py) | ch. 3, 5 | ROC-AUC vs PR-AUC, prior correction after undersampling, isotonic calibration, cost-based cutoff, T-learner uplift | [class imbalance](../notes/class-imbalance.md), [12](../notes/12-metrics-and-validation.md) |
+| 20 | [worked_examples](20_worked_examples.py) | ch. 4–7 | the hand calculations in the worked-examples page, asserted against scikit-learn | [WORKED_EXAMPLES](../docs/WORKED_EXAMPLES.md) |
 
 Run them all:
 

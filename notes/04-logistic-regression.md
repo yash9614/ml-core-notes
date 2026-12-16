@@ -128,6 +128,7 @@ Book summary: [ch. 5 note](../docs/book_notes/practical_statistics_for_data_scie
 - **Separate the score from the cutoff.** The model gives a propensity; the cutoff should come from costs ([`code/07`](../code/07_classification_metrics.py)).
 - **Partial residual plots and splines** diagnose and fix nonlinearity in logistic regression too.
 - Math: [ML_MATH §8](../docs/ML_MATH.md#8-logistic-regression-sigmoid-odds-log-loss).
+- **Round 2:** probability, log loss and one gradient step by hand ([example 2](../docs/WORKED_EXAMPLES.md#2-logistic-regression-probability-log-loss-one-gradient-step)); fixing probabilities after undersampling ([example 13](../docs/WORKED_EXAMPLES.md#13-correcting-probabilities-after-undersampling)); cost-based cutoff ([example 14](../docs/WORKED_EXAMPLES.md#14-cost-based-cutoff)); runnable: [`code/19`](../code/19_calibration_rare_class_and_uplift.py).
 
 ## Interview questions
 

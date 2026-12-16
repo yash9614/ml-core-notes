@@ -11,12 +11,16 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | What | Where | Count |
 |---|---|---|
 | Topic notes | [notes/](notes/) | 16 numbered + 3 extra + 7 codebasics |
-| Book chapter notes (Practical Statistics for Data Scientists) | [docs/book_notes/](docs/book_notes/practical_statistics_for_data_scientists/README.md) | 5 + index |
+| Book chapter notes (Practical Statistics for Data Scientists) | [docs/book_notes/](docs/book_notes/practical_statistics_for_data_scientists/README.md) | 7 chapter notes + index + revision points |
+| Study roadmap | [ROADMAP.md](ROADMAP.md) | 11 stages, 3 paths |
+| Must-know concepts | [docs/MUST_KNOW_CONCEPTS.md](docs/MUST_KNOW_CONCEPTS.md) | 60 |
+| Algorithm comparison, glossary, pitfalls | [comparison](docs/ML_ALGORITHM_COMPARISON.md), [glossary](docs/ML_GLOSSARY.md), [pitfalls](docs/COMMON_PITFALLS.md) | 144 terms, 41 pitfalls |
+| Worked numerical examples | [docs/WORKED_EXAMPLES.md](docs/WORKED_EXAMPLES.md) | 15 |
 | Important maths | [docs/ML_MATH.md](docs/ML_MATH.md) | 19 sections |
 | Highlighted formulas | [formulae.md](formulae.md) | quick sheet |
-| Interview questions | [interview/](interview/) | 4 conceptual/coding banks, incl. 88 new book questions |
-| Runnable scripts | [code/](code/README.md) | 14 (offline, built-in or synthetic data) |
-| Mermaid diagrams | book notes, ML_MATH, notes 14 and 16 | 8 |
+| Interview questions | [interview/](interview/) | 5 banks, incl. 88 + 116 book questions and 100 flashcards |
+| Runnable scripts | [code/](code/README.md) | 20 (offline, built-in or synthetic data) |
+| Mermaid diagrams | book notes, ML_MATH, roadmap, comparison, must-know mind map, notes 14 and 16 | 13 |
 
 ## How to use this
 
@@ -56,8 +60,15 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | Interview bank (conceptual) | [interview/questions.md](interview/questions.md) | all of the above |
 | Interview bank (coding) | [interview/coding_questions.md](interview/coding_questions.md) | top-k cosine, stable softmax, BCE, top-k accuracy, Gini stump, LoRA, logistic GD, confusion matrix, cross-entropy |
 | Codebasics interview questions | [interview/codebasics_questions.md](interview/codebasics_questions.md) | beginner / intermediate / advanced |
-| Book interview questions (88) | [interview/book_ml_questions.md](interview/book_ml_questions.md) | book ch. 1–7, math quick-fire, scenarios |
-| Runnable scripts (14) | [code/README.md](code/README.md) | book ch. 2–7 |
+| Book interview questions, round 1 (88) | [interview/book_ml_questions.md](interview/book_ml_questions.md) | book ch. 1–7, math quick-fire, scenarios |
+| Book interview questions, round 2 (116 + 100 flashcards) | [interview/book_ml_questions_round2.md](interview/book_ml_questions_round2.md) | EDA, sampling and leakage, regression details, imbalance, trees and boosting, unsupervised, scenarios, coding |
+| Runnable scripts (20) | [code/README.md](code/README.md) | book ch. 1–7 |
+| Study roadmap | [ROADMAP.md](ROADMAP.md) | stage-by-stage route through this repo |
+| Must-know concepts (60) | [docs/MUST_KNOW_CONCEPTS.md](docs/MUST_KNOW_CONCEPTS.md) | revision list with links |
+| Algorithm comparison | [docs/ML_ALGORITHM_COMPARISON.md](docs/ML_ALGORITHM_COMPARISON.md) | decision flowchart and side-by-side tables |
+| Glossary (144 terms) | [docs/ML_GLOSSARY.md](docs/ML_GLOSSARY.md) | book key terms in plain words |
+| Common pitfalls | [docs/COMMON_PITFALLS.md](docs/COMMON_PITFALLS.md) | symptom, cause, fix |
+| Worked examples (15) | [docs/WORKED_EXAMPLES.md](docs/WORKED_EXAMPLES.md) | hand calculations checked by code 20 |
 | Kaggle problems | [kaggle/must-try.md](kaggle/must-try.md) | practice only |
 
 ## Book: Practical Statistics for Data Scientists (ML curriculum)
@@ -66,10 +77,14 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 |---|---|---|
 | Index and book-to-repo map | [README](docs/book_notes/practical_statistics_for_data_scientists/README.md) | all |
 | Ch 1–3 foundations used in ML | [00-foundations-for-ml.md](docs/book_notes/practical_statistics_for_data_scientists/00-foundations-for-ml.md) | [14](code/14_bias_variance_and_resampling.py) |
-| Ch 4 Regression and prediction | [ch4-regression-and-prediction.md](docs/book_notes/practical_statistics_for_data_scientists/ch4-regression-and-prediction.md) | [01](code/01_linear_regression_inference.py)–[04](code/04_nonlinear_regression.py) |
-| Ch 5 Classification | [ch5-classification.md](docs/book_notes/practical_statistics_for_data_scientists/ch5-classification.md) | [05](code/05_naive_bayes_and_lda.py)–[08](code/08_imbalanced_data.py) |
-| Ch 6 Statistical machine learning | [ch6-statistical-machine-learning.md](docs/book_notes/practical_statistics_for_data_scientists/ch6-statistical-machine-learning.md) | [09](code/09_knn_and_distances.py)–[11](code/11_boosting.py) |
+| Ch 1 and 2: EDA for features, distributions | [01-eda-for-features.md](docs/book_notes/practical_statistics_for_data_scientists/01-eda-for-features.md) | [15](code/15_eda_for_features.py) |
+| Ch 2 and 3: sampling, leakage, bootstrap, experiments | [02-sampling-leakage-and-experiments.md](docs/book_notes/practical_statistics_for_data_scientists/02-sampling-leakage-and-experiments.md) | [16](code/16_sampling_leakage_experiments.py) |
+| Ch 4 Regression and prediction | [ch4-regression-and-prediction.md](docs/book_notes/practical_statistics_for_data_scientists/ch4-regression-and-prediction.md) | [01](code/01_linear_regression_inference.py)–[04](code/04_nonlinear_regression.py), [17](code/17_weighted_robust_factor_regression.py) |
+| Ch 5 Classification | [ch5-classification.md](docs/book_notes/practical_statistics_for_data_scientists/ch5-classification.md) | [05](code/05_naive_bayes_and_lda.py)–[08](code/08_imbalanced_data.py), [19](code/19_calibration_rare_class_and_uplift.py) |
+| Ch 6 Statistical machine learning | [ch6-statistical-machine-learning.md](docs/book_notes/practical_statistics_for_data_scientists/ch6-statistical-machine-learning.md) | [09](code/09_knn_and_distances.py)–[11](code/11_boosting.py), [18](code/18_tree_pruning_and_boosting_details.py) |
 | Ch 7 Unsupervised learning | [ch7-unsupervised-learning.md](docs/book_notes/practical_statistics_for_data_scientists/ch7-unsupervised-learning.md) | [12](code/12_pca.py), [13](code/13_clustering.py) |
+
+Revision aid: [the book's key-ideas boxes, condensed](docs/book_notes/practical_statistics_for_data_scientists/revision-points.md).
 
 Existing topic notes 02–12 and the class-imbalance and overfitting notes each gained a short "From the book" section that links here.
 
@@ -97,4 +112,4 @@ These stay in the old repo for now. Small, self-contained scripts for the book's
 
 ## Suggested order
 
-Metrics first if you already know the model names. Otherwise: linear regression, logistic regression, decision trees, ensembles, then KNN, Naive Bayes, SVM, clustering, anomaly detection, PCA. Finish with the coding concepts and implementations. For the book track: regression diagnostics (14), discriminant analysis (15), then model-based clustering (16), and close with [docs/ML_MATH.md](docs/ML_MATH.md) and the [book interview questions](interview/book_ml_questions.md).
+Metrics first if you already know the model names. Otherwise: linear regression, logistic regression, decision trees, ensembles, then KNN, Naive Bayes, SVM, clustering, anomaly detection, PCA. Finish with the coding concepts and implementations. The full stage-by-stage route is in [ROADMAP.md](ROADMAP.md). For the book track: regression diagnostics (14), discriminant analysis (15), then model-based clustering (16), and close with [docs/ML_MATH.md](docs/ML_MATH.md) and the [book interview questions](interview/book_ml_questions.md).

@@ -162,6 +162,7 @@ Book summaries: [ch. 5](../docs/book_notes/practical_statistics_for_data_scienti
 - **Uplift** is different: it models the change a treatment causes per individual.
 - **Bootstrap a metric** to get its confidence interval, and use **target shuffling** to check the model beats noise ([`code/14`](../code/14_bias_variance_and_resampling.py)).
 - Math: [ML_MATH §17–§19](../docs/ML_MATH.md#17-evaluation-metrics).
+- **Round 2:** confusion matrix, $F_1$ and AUC by counting pairs ([example 8](../docs/WORKED_EXAMPLES.md#8-confusion-matrix-f1-and-auc)); A/B z-test and sample size ([example 15](../docs/WORKED_EXAMPLES.md#15-ab-test-z-test-and-sample-size)); leakage, grouped CV, bootstrap and multiple testing: [`code/16`](../code/16_sampling_leakage_experiments.py); PR-AUC, calibration and uplift: [`code/19`](../code/19_calibration_rare_class_and_uplift.py).
 
 ## Interview questions
 

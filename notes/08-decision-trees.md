@@ -97,6 +97,7 @@ Book summary: [ch. 6 note](../docs/book_notes/practical_statistics_for_data_scie
 - **Complexity parameter (cp)** attaches a cost to each extra split; choose it with cross-validation (sklearn: `ccp_alpha`).
 - [`code/10`](../code/10_trees_bagging_random_forest.py) finds the best Gini split by hand and matches sklearn's stump threshold, then shows how depth changes CV accuracy.
 - Math: [ML_MATH §12](../docs/ML_MATH.md#12-decision-trees-entropy-gini-pruning).
+- **Round 2:** Gini and entropy split by hand ([example 3](../docs/WORKED_EXAMPLES.md#3-choosing-a-tree-split-with-gini-and-entropy)); cost-complexity pruning path chosen by CV, leaf-size limits and the no-extrapolation demo: [`code/18`](../code/18_tree_pruning_and_boosting_details.py).
 
 ## Interview questions
 
