@@ -7,9 +7,9 @@ Source: codebasics Titanic Gaussian NB exercise + core concepts.
 
 Bayes rule plus a strong assumption: features are independent given the class.
 
-\[
+$$
 P(y \mid x) \propto P(y) \prod_j P(x_j \mid y)
-\]
+$$
 
 The assumption is false for almost every real table. The classifier still works when the dependence is mild, especially on text, because only the ranking of classes matters.
 
@@ -70,6 +70,31 @@ Book summary: [ch. 5 note](../docs/book_notes/practical_statistics_for_data_scie
 - **Probabilities are biased, rankings are useful.** The book uses naive Bayes for ranking, not for calibrated probabilities. [`code/05`](../code/05_naive_bayes_and_lda.py) computes the posterior by hand and with CategoricalNB and compares it with the exact rate in the data.
 - Related: [15 discriminant analysis](15-discriminant-analysis.md). Math: [ML_MATH §10](../docs/ML_MATH.md#10-naive-bayes-and-discriminant-analysis).
 - **Round 2:** an eight-row naive Bayes calculation with Laplace smoothing: [worked example 5](../docs/WORKED_EXAMPLES.md#5-naive-bayes-with-laplace-smoothing).
+
+## From the reference course: intuition and variants
+
+Source: `1.0-Naive+Bayes+Classifier+Indepth+Intuition.pdf`, `2.0-Variants+of+Naive+Bayes+.pdf` and `3.0-Naive+Bayes+Implementation.ipynb`.
+
+The course builds the classifier from Bayes' theorem:
+
+$$
+P(y \mid x_1, \dots, x_p) = \frac{P(y)\, P(x_1, \dots, x_p \mid y)}{P(x_1, \dots, x_p)}
+$$
+
+The denominator is the same for every class, so the predicted class is the one with the largest $P(y)\prod_j P(x_j \mid y)$. The "naive" step replaces the joint likelihood $P(x_1, \dots, x_p \mid y)$ by the product of the separate likelihoods.
+
+How each $P(x_j \mid y)$ is estimated depends on the feature type, which is what separates the variants:
+
+| Variant | Feature type | How the likelihood is estimated |
+|---|---|---|
+| Gaussian | Continuous | Normal density with the class mean and variance of that feature |
+| Multinomial | Counts | Relative frequency of each count level, e.g. word counts |
+| Bernoulli | Binary | Probability the feature is 1, e.g. word present or absent |
+| Categorical | Discrete categories | Frequency of each category in the class |
+
+- Work in log space for many features: the product of many small probabilities underflows, and a sum of logs does not.
+- Naive Bayes trains in one pass over the data, so it is a fast baseline and works with little data.
+- The probabilities it returns are often pushed toward 0 or 1, so use them for ranking rather than as calibrated risks.
 
 ## Interview questions
 

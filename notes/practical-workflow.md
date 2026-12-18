@@ -50,6 +50,34 @@ for col in cat_cols:
 - Document assumptions (how missing values were handled, why certain features were dropped).
 - In production, the same preprocessing steps must be applied at inference time — pipelines or feature stores help.
 
+## From the reference course: preprocessing patterns from the practical notebooks
+
+Source: the holiday-package notebooks (AdaBoost, Random Forest, Gradient Boosting, XGBoost classification), the car-price notebooks (regression) and the Algerian forest fires practical.
+
+1. **Fix inconsistent categories** before encoding. The holiday-package data has `"Fe Male"` for `"Female"` and `"Single"` for `"Unmarried"`; left alone, each becomes its own one-hot column.
+2. **Impute by column type:** median for continuous columns, mode for discrete and categorical columns.
+3. **Engineer combined features:** `TotalVisiting = NumberOfPersonVisiting + NumberOfChildrenVisiting`.
+4. **Group columns:** numeric vs categorical by dtype; within numeric, discrete (few unique values, e.g. ≤ 25) vs continuous.
+5. **One preprocessor for all columns** with `ColumnTransformer`:
+
+```python
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+preprocessor = ColumnTransformer([
+    ("onehot", OneHotEncoder(drop="first", handle_unknown="ignore"), cat_features),
+    ("scaler", StandardScaler(), num_features),
+])
+X_train_t = preprocessor.fit_transform(X_train)
+X_test_t = preprocessor.transform(X_test)
+```
+
+   Trees do not need scaling, but distance-based and margin-based models (KNN, SVM) and regularised linear models do.
+6. **Drop redundant features** with the correlation filter (threshold 0.85) from the forest fires practical: [03 regularization](03-regularization.md#from-the-reference-course-the-algerian-forest-fires-practical).
+7. **Compare several models** on the same split and metrics, then tune the best few.
+
+The packaging of these steps into a reusable project is covered in [17 end-to-end ML projects](17-end-to-end-ml-projects.md).
+
 ## Interview questions
 
 1. Walk through the steps you would take when you receive a new tabular dataset.

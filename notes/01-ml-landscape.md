@@ -26,6 +26,21 @@ Non-parametric: capacity grows with the data. KNN, decision trees before you pru
 
 Batch fits on the whole training set. Online or mini-batch updates from a stream. Linear models and neural nets can be online. A freshly built decision tree usually is not.
 
+## From the reference course: AI, ML, DL and data science
+
+Source: `1-AIVMLVSDLVSDS.pdf` and `introduction+to+unsupervised+ML.pdf`.
+
+| Term | What it covers | Example from the slides |
+|---|---|---|
+| Artificial intelligence | Software that acts intelligently, with as little human help as possible | A self-driving car, a chatbot |
+| Machine learning | A subset of AI: learn patterns from data instead of writing rules | Spam filter, price prediction |
+| Deep learning | A subset of ML that uses neural networks with many layers, often on images, speech and text | Image recognition |
+| Data science | The wider job of getting insight from data: collecting, cleaning, analysing, visualising and modelling | A dashboard plus a forecast |
+
+The nested view is the point to remember: **DL ⊂ ML ⊂ AI**, and data science overlaps all three but also includes statistics, data engineering and reporting.
+
+The unsupervised introduction frames the setting with a shopping example: rows with salary and spending score, but no label. The goal is to group similar customers, not to predict a known answer. The two algorithms the course then teaches are K-means and hierarchical clustering ([10](10-clustering.md)).
+
 ## Interview questions
 
 1. Is KNN supervised or unsupervised? Supervised if you use labels. The neighbor search itself does not train a parameter vector.

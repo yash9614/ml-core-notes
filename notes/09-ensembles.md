@@ -109,6 +109,70 @@ Book summary: [ch. 6 note](../docs/book_notes/practical_statistics_for_data_scie
 - Math: [ML_MATH §13](../docs/ML_MATH.md#13-ensembles-bagging-adaboost-gradient-boosting-xgboost).
 - **Round 2:** one AdaBoost round ([example 9](../docs/WORKED_EXAMPLES.md#9-adaboost-one-round)), one gradient-boosting round ([example 10](../docs/WORKED_EXAMPLES.md#10-gradient-boosting-one-round-on-squared-loss)), bagged-ensemble variance ([example 12](../docs/WORKED_EXAMPLES.md#12-variance-of-a-bagged-ensemble)); stump vs bagging vs forest vs boosting RMSE and an XGBoost-style random search with early stopping: [`code/18`](../code/18_tree_pruning_and_boosting_details.py). Bagging vs boosting table: [algorithm comparison](../docs/ML_ALGORITHM_COMPARISON.md#bagging-vs-boosting).
 
+## From the reference course: AdaBoost maths and XGBoost similarity
+
+Source: `11.1-+Adaboost+MAth+intuition.pdf`, `13.1-Xgboost+Classifier.pdf`, `13.2-XgboostRegressor.pdf`, `12.2-Out+of+bag+evaluation.pdf`, and the holiday-package and car-price notebooks.
+
+### Bagging vs boosting, as the course draws it
+
+| | Bagging / Random Forest | Boosting |
+|---|---|---|
+| How learners are built | independently, in parallel, on bootstrap samples | one after another, each fixing the previous errors |
+| Base learner | deep trees (low bias, high variance) | stumps or shallow trees (high bias, low variance) |
+| What the ensemble fixes | variance | bias |
+| Combination | majority vote or average | weighted vote or sum of contributions |
+
+A **weak learner** is a model that does only a little better than chance. A decision stump (a tree of depth 1) is the usual one for AdaBoost.
+
+### AdaBoost, one round with numbers
+
+Start with $n$ rows, each with weight $1/n$. For 8 rows that is $0.125$ each. Suppose the first stump misclassifies 2 of them.
+
+1. **Weighted error:** $\varepsilon = \sum_{i \,\text{wrong}} w_i = 2 \times 0.125 = 0.25$.
+2. **Stump weight:** $\alpha = \tfrac{1}{2}\ln\frac{1-\varepsilon}{\varepsilon} = \tfrac{1}{2}\ln 3 = 0.549$. A stump with error 0.5 gets $\alpha = 0$; a perfect stump gets a very large $\alpha$.
+3. **Update weights:** multiply wrong rows by $e^{\alpha}$ and correct rows by $e^{-\alpha}$, then divide by the total so the weights sum to 1.
+4. Result: each correct row now has weight $0.0833$ and each wrong row $0.2500$. The two wrong rows together hold half of the total weight, so the next stump pays more attention to them.
+
+The final classifier is the sign of $\sum_t \alpha_t h_t(x)$. The course also shows how the next bootstrap-like sample is drawn: the normalised weights become cumulative ranges ("bins") between 0 and 1, and random numbers pick rows, so heavy rows are picked more often. Checked in [`code/21`](../code/21_krish_reference_worked_examples.py), section 4.
+
+### XGBoost classifier: similarity score and gain
+
+The course starts from a base prediction, e.g. $\log(\text{odds}) = 0$ (probability 0.5), and builds trees on the residuals. For classification with log loss, a node's **similarity score** is
+
+$$
+\text{Similarity} = \frac{\bigl(\sum_i (y_i - p_i)\bigr)^2}{\sum_i p_i (1 - p_i) + \lambda}
+$$
+
+where $y_i - p_i$ is the residual and $p_i(1 - p_i)$ is the weight of each row (the second derivative of log loss). $\lambda$ is the L2 regularisation term.
+
+$$
+\text{Gain} = \text{Similarity}_{\text{left}} + \text{Similarity}_{\text{right}} - \text{Similarity}_{\text{root}}
+$$
+
+The split with the highest gain is chosen. Leaf output value: $\dfrac{\sum (y_i - p_i)}{\sum p_i(1-p_i) + \lambda}$.
+
+**Worked example.** Eight rows with labels $1, 0, 1, 1, 0, 1, 0, 0$, base probability 0.5, $\lambda = 0$. The residuals are $+0.5$ or $-0.5$ and sum to 0, so the root similarity is 0.
+
+| split | left | right | gain |
+|---|---|---|---|
+| perfect: left = 4 positives, right = 4 negatives | similarity 4 | similarity 4 | $4 + 4 - 0 = 8$ |
+| weaker: left has 3 of 4 positive | lower | lower | 2 |
+
+The leaf output for the all-positive left leaf is $2 / 1 = 2$ in log-odds. Checked in [`code/21`](../code/21_krish_reference_worked_examples.py), section 5.
+
+The prediction combines the base value and every tree, scaled by the learning rate: $\hat{y} = \text{base} + \eta\, T_1(x) + \eta\, T_2(x) + \dots$, passed through the sigmoid for a probability.
+
+For **regression** the same formulas apply with residuals $y_i - \hat{y}_i$ and a denominator that counts rows: $\text{Similarity} = (\sum \text{residual})^2 / (n + \lambda)$.
+
+### Practical notebook patterns (holiday package, car price)
+
+- Clean inconsistent categories (`"Fe Male"` → `"Female"`, `"Single"` → `"Unmarried"`).
+- Impute continuous columns with the median and discrete columns with the mode.
+- **Feature extraction:** combine two related columns, e.g. `TotalVisiting = NumberOfPersonVisiting + NumberOfChildrenVisiting`, then drop the originals.
+- Split columns into numeric, categorical, discrete (at most 25 unique values) and continuous.
+- Preprocess with `ColumnTransformer`: `OneHotEncoder` on categorical columns, `StandardScaler` on numeric ones.
+- Tune with `RandomizedSearchCV`, then compare models on accuracy, precision, recall, F1 and ROC-AUC, and plot ROC curves.
+
 ## Interview questions
 
 1. What is the difference between bagging and boosting? Which reduces variance and which reduces bias?

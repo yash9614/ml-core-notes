@@ -6,8 +6,8 @@ Source: Krish Naik materials (diabetes regressor, practical implementations) + c
 ## Split criteria
 
 **Classification**
-- Gini impurity: \(1 - \sum p_k^2\)
-- Entropy: \(-\sum p_k \log p_k\)
+- Gini impurity: $1 - \sum p_k^2$
+- Entropy: $-\sum p_k \log p_k$
 
 **Regression**
 Variance reduction (or absolute error). The leaf prediction is the mean (or median) of the targets in that leaf.
@@ -98,6 +98,63 @@ Book summary: [ch. 6 note](../docs/book_notes/practical_statistics_for_data_scie
 - [`code/10`](../code/10_trees_bagging_random_forest.py) finds the best Gini split by hand and matches sklearn's stump threshold, then shows how depth changes CV accuracy.
 - Math: [ML_MATH §12](../docs/ML_MATH.md#12-decision-trees-entropy-gini-pruning).
 - **Round 2:** Gini and entropy split by hand ([example 3](../docs/WORKED_EXAMPLES.md#3-choosing-a-tree-split-with-gini-and-entropy)); cost-complexity pruning path chosen by CV, leaf-size limits and the no-extrapolation demo: [`code/18`](../code/18_tree_pruning_and_boosting_details.py).
+
+## From the reference course: information gain, numeric splits and regression trees
+
+Source: `Decision+Tree+Classifier+.pdf`, `Decision+Tree+split+For+Numerical+Features.pdf`, `Decision+Tree+Regressor.pdf`, and the classifier and diabetes regressor notebooks.
+
+### Entropy and information gain
+
+$$
+H(S) = -\sum_k p_k \log_2 p_k, \qquad
+IG(S, A) = H(S) - \sum_v \frac{|S_v|}{|S|}\, H(S_v)
+$$
+
+The root of the tree is the feature with the largest information gain (or the largest Gini decrease). The course uses the 14-day "play tennis" table, where 9 days are "yes" and 5 are "no":
+
+| Outlook | yes | no | entropy |
+|---|---|---|---|
+| root | 9 | 5 | 0.940 |
+| Sunny | 2 | 3 | 0.971 |
+| Overcast | 4 | 0 | 0.000 |
+| Rain | 3 | 2 | 0.971 |
+
+Weighted child entropy $= \tfrac{5}{14}(0.971) + \tfrac{4}{14}(0) + \tfrac{5}{14}(0.971) = 0.694$, so $IG(\text{Outlook}) = 0.940 - 0.694 = 0.247$. Overcast is already pure, which is why Outlook is a strong first split. Checked in [`code/21`](../code/21_krish_reference_worked_examples.py), section 2.
+
+### Numeric features
+
+For a numeric column the tree tries thresholds rather than categories:
+
+1. Sort the rows by the feature.
+2. Put a candidate threshold halfway between each pair of neighbouring distinct values.
+3. For each threshold compute the impurity (or variance) of the two sides.
+4. Keep the threshold with the best score, and compare it with the best split of every other feature.
+
+### Regression trees: variance reduction
+
+A regression tree predicts the mean of the targets in a leaf, and scores a split by how much it reduces the variance. For targets $40, 42, 52, 60, 56$ the root variance is $60.8$:
+
+| split | left | right | variance reduction |
+|---|---|---|---|
+| ≤ 41 | 40 | 42, 52, 60, 56 | 25.0 |
+| ≤ 47 | 40, 42 | 52, 60, 56 | **54.0** |
+| ≤ 54 | 40, 42, 52 | 60, 56 | 42.7 |
+| ≤ 58 | 40, 42, 52, 56 | 60 | 25.0 |
+
+The best split is at 47. A sklearn stump on the same targets splits between 42 and 52, the same place. Checked in [`code/21`](../code/21_krish_reference_worked_examples.py), section 3.
+
+### Pre-pruning grids used in the notebooks
+
+```python
+# classifier
+param = {'criterion': ['gini', 'entropy', 'log_loss'],
+         'splitter': ['best', 'random'],
+         'max_depth': [1, 2, 3, 4, 5],
+         'max_features': ['auto', 'sqrt', 'log2']}
+grid = GridSearchCV(DecisionTreeClassifier(), param_grid=param, cv=5, scoring='accuracy')
+```
+
+Pre-pruning sets limits before the tree grows (`max_depth`, `min_samples_split`, `min_samples_leaf`). Post-pruning grows the tree fully and then cuts branches back (`ccp_alpha`). `max_features='auto'` is deprecated in recent sklearn versions; use `'sqrt'` instead.
 
 ## Interview questions
 

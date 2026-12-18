@@ -68,6 +68,16 @@ Book summary: [ch. 6 note](../docs/book_notes/practical_statistics_for_data_scie
 - Math: [ML_MATH §11](../docs/ML_MATH.md#11-distances-and-scaling).
 - **Round 2:** a four-row example where scaling flips the nearest neighbour: [worked example 4](../docs/WORKED_EXAMPLES.md#4-knn-with-and-without-scaling).
 
+## From the reference course: classifier and regressor notebooks
+
+Source: `3.0-KNNClassifier.ipynb` and `3.0-KNNRegressor.ipynb`, plus `1,0-KNN+Classification+And+Regression.pdf` and `2.0-KD+Tree+Ball+Tree+.pdf`.
+
+- **Classifier:** the prediction is the majority class among the $k$ neighbours. **Regressor:** the prediction is the mean (or distance-weighted mean) of their target values.
+- The classifier notebook ends with an empty "K best" section: choosing $k$ is left as an exercise. Use a validation curve of accuracy against $k$ (see "Choosing k" above).
+- Useful parameters: `n_neighbors`, `weights` (`"uniform"` or `"distance"`), `algorithm` (`"auto"`, `"ball_tree"`, `"kd_tree"`, `"brute"`), `p` (1 = Manhattan, 2 = Euclidean).
+- The KD-tree splits space with axis-aligned cuts, one feature at a time. The ball tree groups points into nested balls, which handles higher dimensions better. Both only speed up the search; they do not change the prediction.
+- KNN appears again as one of the candidate models in the end-to-end projects: [17 end-to-end projects](17-end-to-end-ml-projects.md).
+
 ## Interview questions
 
 1. What is trained in KNN? Almost nothing — the model is the stored data.
