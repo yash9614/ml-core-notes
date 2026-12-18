@@ -10,7 +10,7 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 
 | What | Where | Count |
 |---|---|---|
-| Topic notes | [notes/](notes/) | 16 numbered + 3 extra + 7 codebasics |
+| Topic notes | [notes/](notes/) | 17 numbered + 3 extra + 7 codebasics |
 | Book chapter notes (Practical Statistics for Data Scientists) | [docs/book_notes/](docs/book_notes/practical_statistics_for_data_scientists/README.md) | 7 chapter notes + index + revision points |
 | Study roadmap | [ROADMAP.md](ROADMAP.md) | 11 stages, 3 paths |
 | Must-know concepts | [docs/MUST_KNOW_CONCEPTS.md](docs/MUST_KNOW_CONCEPTS.md) | 60 |
@@ -19,7 +19,7 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | Important maths | [docs/ML_MATH.md](docs/ML_MATH.md) | 19 sections |
 | Highlighted formulas | [formulae.md](formulae.md) | quick sheet |
 | Interview questions | [interview/](interview/) | 5 banks, incl. 88 + 116 book questions and 100 flashcards |
-| Runnable scripts | [code/](code/README.md) | 20 (offline, built-in or synthetic data) |
+| Runnable scripts | [code/](code/README.md) | 21 (offline, built-in or synthetic data) |
 | Mermaid diagrams | book notes, ML_MATH, roadmap, comparison, must-know mind map, notes 14 and 16 | 13 |
 
 ## How to use this
@@ -56,13 +56,14 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | Model-based clustering, scaling, mixed data (GMM, Gower) | [notes/16-model-based-clustering-and-mixed-data.md](notes/16-model-based-clustering-and-mixed-data.md) | book ch. 7 |
 | Overfitting and underfitting | [notes/overfitting-underfitting.md](notes/overfitting-underfitting.md) | `8-Overfitting+And+Underfitting.pdf` |
 | Practical end-to-end workflow | [notes/practical-workflow.md](notes/practical-workflow.md) | holiday package, diabetes, and other practical notebooks |
+| End-to-end ML projects: structure, tracking, deployment | [notes/17-end-to-end-ml-projects.md](notes/17-end-to-end-ml-projects.md) | `mlproject-main`, `NETWORKsecurity`, `mlflow_dagshub.txt` |
 | Coding concepts (stable softmax, BCE, cosine, LoRA, …) | [notes/13-coding-concepts.md](notes/13-coding-concepts.md) | from coding questions |
 | Interview bank (conceptual) | [interview/questions.md](interview/questions.md) | all of the above |
 | Interview bank (coding) | [interview/coding_questions.md](interview/coding_questions.md) | top-k cosine, stable softmax, BCE, top-k accuracy, Gini stump, LoRA, logistic GD, confusion matrix, cross-entropy |
 | Codebasics interview questions | [interview/codebasics_questions.md](interview/codebasics_questions.md) | beginner / intermediate / advanced |
 | Book interview questions, round 1 (88) | [interview/book_ml_questions.md](interview/book_ml_questions.md) | book ch. 1–7, math quick-fire, scenarios |
 | Book interview questions, round 2 (116 + 100 flashcards) | [interview/book_ml_questions_round2.md](interview/book_ml_questions_round2.md) | EDA, sampling and leakage, regression details, imbalance, trees and boosting, unsupervised, scenarios, coding |
-| Runnable scripts (20) | [code/README.md](code/README.md) | book ch. 1–7 |
+| Runnable scripts (21) | [code/README.md](code/README.md) | book ch. 1–7, reference-course examples |
 | Study roadmap | [ROADMAP.md](ROADMAP.md) | stage-by-stage route through this repo |
 | Must-know concepts (60) | [docs/MUST_KNOW_CONCEPTS.md](docs/MUST_KNOW_CONCEPTS.md) | revision list with links |
 | Algorithm comparison | [docs/ML_ALGORITHM_COMPARISON.md](docs/ML_ALGORITHM_COMPARISON.md) | decision flowchart and side-by-side tables |

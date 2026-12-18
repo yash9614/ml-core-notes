@@ -86,6 +86,70 @@ Book summary: [ch. 7 note](../docs/book_notes/practical_statistics_for_data_scie
 - Math: [ML_MATH §16](../docs/ML_MATH.md#16-clustering-k-means-linkage-gaussian-mixtures).
 - **Round 2:** K-means iterations by hand until convergence: [worked example 7](../docs/WORKED_EXAMPLES.md#7-k-means-by-hand).
 
+## From the reference course: silhouette, DBSCAN points, K-means vs hierarchical
+
+Source: `silhoutteclustering.pdf`, `DBCAN.pdf`, `kmeans+vss+heirarichal.pdf`, `Hierarichal+Clustering.pdf`, and the K-means, DBSCAN and hierarchical notebooks.
+
+### Silhouette score
+
+For a point $i$ in cluster $C_i$:
+
+- $a(i)$: mean distance from $i$ to the other points in its own cluster (cohesion; smaller is better).
+- $b(i)$: the smallest mean distance from $i$ to the points of any other cluster (separation; the nearest other cluster).
+
+$$
+s(i) = \frac{b(i) - a(i)}{\max\bigl(a(i), b(i)\bigr)}, \qquad -1 \le s(i) \le 1
+$$
+
+If the cluster has only one point, $s(i) = 0$. Near 1 means well inside its cluster, near 0 means on the border, negative means it is closer to another cluster.
+
+**Worked example (1-D).** Points $1, 2, 3$ in cluster A and $10, 11, 12$ in cluster B:
+
+| point | $a(i)$ | $b(i)$ | $s(i)$ |
+|---|---|---|---|
+| 1 | 1.5 | 10.0 | 0.850 |
+| 2 | 1.0 | 9.0 | 0.889 |
+| 3 | 1.5 | 8.0 | 0.812 |
+
+The mean silhouette is $0.8505$, the same as `silhouette_score`. Checked in [`code/21`](../code/21_krish_reference_worked_examples.py), section 6.
+
+### Choosing k automatically
+
+The K-means notebook uses `KneeLocator` from the `kneed` package to find the elbow instead of reading it off the plot, and plots the silhouette score for each $k$:
+
+```python
+from kneed import KneeLocator
+kl = KneeLocator(range(1, 11), wcss, curve="convex", direction="decreasing")
+print(kl.elbow)
+```
+
+### DBSCAN: core, border and noise points
+
+With `min_samples` = 4 in the course diagram:
+
+- **Core point:** at least `min_samples` points (including itself) lie within radius `eps`.
+- **Border point:** within `eps` of a core point, but not a core point itself.
+- **Noise point (outlier):** neither core nor reachable from a core point.
+
+Core points that are within `eps` of each other join into one cluster, and border points attach to them. The DBSCAN notebook scales the data first and uses `DBSCAN(eps=0.3)`. A common way to pick `eps` is the k-distance plot: sort the distance to the $k$-th nearest neighbour and look for the bend.
+
+### Hierarchical clustering: agglomerative and divisive
+
+- **Agglomerative (bottom-up):** start with each point as its own cluster and merge the closest pair until one cluster remains.
+- **Divisive (top-down):** start with one cluster and split.
+
+To choose $k$ from a dendrogram, find the longest vertical line that no horizontal line crosses, and cut there. The hierarchical notebook standardises the data, reduces it with PCA for plotting, draws `dendrogram(linkage(X, method='ward'))`, and then runs `AgglomerativeClustering(n_clusters=2, linkage='ward')`.
+
+### K-means vs hierarchical
+
+| | K-means | Hierarchical |
+|---|---|---|
+| Needs $k$ in advance | yes (elbow, silhouette) | no; choose the cut from the dendrogram |
+| Centroids | yes | no |
+| Large datasets | scales well | expensive: distances between all pairs, memory grows with $n^2$ |
+| Small datasets | fine | often preferred, and gives the hierarchy |
+| Output | labels and centroids | dendrogram |
+
 ## Interview questions
 
 1. What is the objective of K-means? Within-cluster sum of squares (WCSS / inertia).

@@ -5,7 +5,7 @@ Source: codebasics L1/L2 tutorial + exercises.
 
 ## Polynomial regression
 
-Still a linear model. You add columns such as \(x^2\) and \(x_1 x_2\), then fit ordinary weights. The curve bends. The math does not.
+Still a linear model. You add columns such as $x^2$ and $x_1 x_2$, then fit ordinary weights. The curve bends. The math does not.
 
 ```python
 from sklearn.preprocessing import PolynomialFeatures
@@ -21,7 +21,7 @@ model.fit(X_train, y_train)
 print(model.score(X_test, y_test))
 ```
 
-Degree too high memorizes the sample. Use a validation curve on the degree, not the training \(R^2\).
+Degree too high memorizes the sample. Use a validation curve on the degree, not the training $R^2$.
 
 ## Why regularize
 
@@ -29,11 +29,11 @@ OLS will use a huge positive weight and a huge negative weight on two correlated
 
 Add a penalty so weights stay small.
 
-- **Ridge (L2)**: penalty \(\lambda \|w\|_2^2\). Shrinks weights toward zero. Does not set them to zero. Better when many features matter a little.
-- **Lasso (L1)**: penalty \(\lambda \|w\|_1\). Can set weights to exactly zero. Does feature selection. Unstable when features are correlated: it picks one and drops the rest.
+- **Ridge (L2)**: penalty $\lambda \|w\|_2^2$. Shrinks weights toward zero. Does not set them to zero. Better when many features matter a little.
+- **Lasso (L1)**: penalty $\lambda \|w\|_1$. Can set weights to exactly zero. Does feature selection. Unstable when features are correlated: it picks one and drops the rest.
 - **Elastic Net**: both penalties. The usual choice on wide, correlated tables.
 
-\(\lambda\) is the strength. sklearn exposes `alpha` on these models.
+$\lambda$ is the strength. sklearn exposes `alpha` on these models.
 
 **Always scale features** before Ridge or Lasso. The penalty treats a weight of 3 on age the same as a weight of 3 on income.
 
@@ -70,11 +70,41 @@ Book summaries: [ch. 4](../docs/book_notes/practical_statistics_for_data_scienti
 - Math: [ML_MATH §9](../docs/ML_MATH.md#9-regularization-l2-l1-elastic-net).
 - **Round 2:** ridge slope shrinking from 0.60 to 0.055 as $\lambda$ grows, by hand: [worked example 11](../docs/WORKED_EXAMPLES.md#11-ridge-shrinkage). Penalty comparison across model families: [algorithm comparison](../docs/ML_ALGORITHM_COMPARISON.md#regularization-knobs-across-families).
 
+## From the reference course: the Algerian forest fires practical
+
+Source: `Ridge Lassso Elastic Regression Practicals/` (cleaning notebook and model training notebook).
+
+Cleaning and preparation steps the notebook does, in order:
+
+1. Strip spaces from column names and cell values (the raw file has names like `" RH"`).
+2. Find the row that separates the two regions in the file, label the regions, and drop that separator row.
+3. Convert numeric columns stored as text to numbers, and encode `Classes` (`fire` / `not fire`) as 1 / 0. The target of the regression is `FWI`; `Classes` is used as a feature.
+4. Drop columns that are identifiers or dates (`day`, `month`, `year`).
+5. Split into train and test first. The correlation filter below is computed on `X_train` only, and the same columns are then dropped from `X_test`. After that, `StandardScaler` is fitted on the training part and applied to the test part.
+6. Drop one of each pair of highly correlated features with a threshold chosen by domain expertise (the notebook uses 0.85):
+
+```python
+def correlation(dataset, threshold):
+    col_corr = set()
+    corr_matrix = dataset.corr()
+    for i in range(len(corr_matrix.columns)):
+        for j in range(i):
+            if abs(corr_matrix.iloc[i, j]) > threshold:
+                col_corr.add(corr_matrix.columns[i])
+    return col_corr
+```
+
+7. Fit linear regression, then `Lasso`, `Ridge` and `ElasticNet`, and compare MAE, RMSE and $R^2$ on the test set. `LassoCV`, `RidgeCV` and `ElasticNetCV` pick `alpha` by cross-validation.
+
+The filter only looks at the upper triangle of the correlation matrix, so each pair is checked once, and it keeps the earlier column. It ignores the target, so a dropped column can still have been predictive. Check test error after dropping. A small demo of the filter is in [`code/21`](../code/21_krish_reference_worked_examples.py), section 10.
+
+**Tuning knobs the course uses:** `alpha` for Ridge, Lasso and Elastic Net, plus `l1_ratio` for Elastic Net (0 is Ridge, 1 is Lasso).
+
 ## Interview questions
 
 1. Ridge vs Lasso in one line? Ridge shrinks. Lasso can zero out.
 2. Why scale? The penalty is on the weight, and the weight’s size depends on the feature’s unit.
-3. Is polynomial regression nonlinear? Nonlinear in \(x\), linear in the weights.
+3. Is polynomial regression nonlinear? Nonlinear in $x$, linear in the weights.
 4. When would you choose Elastic Net over pure Lasso or Ridge?
 5. How do you choose the regularization strength (`alpha`)? (Cross-validation / validation curve.)
 6. What happens to coefficients as `alpha` → ∞ in Ridge? In Lasso?

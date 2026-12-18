@@ -28,7 +28,7 @@ flowchart LR
 | 7 Unsupervised | [10 clustering](notes/10-clustering.md), [11 PCA and anomalies](notes/11-anomaly-and-pca.md), [16 model-based clustering](notes/16-model-based-clustering-and-mixed-data.md), [ch 7](docs/book_notes/practical_statistics_for_data_scientists/ch7-unsupervised-learning.md) | [12](code/12_pca.py), [13](code/13_clustering.py) | reduce dimensions, cluster numeric and mixed data, choose $K$ sensibly | 5 h |
 | 8 Math consolidation | [ML_MATH](docs/ML_MATH.md), [formulae](formulae.md), [worked examples](docs/WORKED_EXAMPLES.md) | [20](code/20_worked_examples.py) | derive the normal equation, log-loss gradient, PCA eigenproblem; do the examples by hand | 5 h |
 | 9 Interview sprint | [questions](interview/questions.md), [codebasics](interview/codebasics_questions.md), [book questions](interview/book_ml_questions.md), [round 2 questions](interview/book_ml_questions_round2.md), [coding](interview/coding_questions.md) | answer aloud, then check | answer conceptual, maths, scenario and coding questions; use the flashcards | 6 h |
-| 10 Practice | [Kaggle list](kaggle/must-try.md), [practical workflow](notes/practical-workflow.md), [pitfalls](docs/COMMON_PITFALLS.md) | one end-to-end project | apply the whole cycle on a new dataset | open-ended |
+| 10 Practice | [Kaggle list](kaggle/must-try.md), [practical workflow](notes/practical-workflow.md), [17 end-to-end ML projects](notes/17-end-to-end-ml-projects.md), [pitfalls](docs/COMMON_PITFALLS.md) | one end-to-end project | apply the whole cycle on a new dataset | open-ended |
 
 ## Quick references while you study
 

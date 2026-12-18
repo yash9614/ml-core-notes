@@ -9,15 +9,15 @@ A linear model that outputs a probability of the positive class. The linear scor
 
 ## Sigmoid
 
-\[
+$$
 \sigma(z) = \frac{1}{1 + e^{-z}}
-\]
+$$
 
 **Numerically stable form** (avoids overflow for large |z|):
 
-\[
+$$
 \sigma(z) = \frac{1}{2}\bigl(1 + \tanh(z/2)\bigr)
-\]
+$$
 
 ## Loss
 
@@ -25,12 +25,12 @@ Binary cross-entropy (log loss). Do not use squared error on the probability.
 
 **From logits** (stable, no intermediate sigmoid):
 
-\[
+$$
 \begin{aligned}
 \ell(y=1, z) &= \log(1 + e^{-z}) \\
 \ell(y=0, z) &= \log(1 + e^{z})
 \end{aligned}
-\]
+$$
 
 ## Coefficients
 
@@ -130,6 +130,24 @@ Book summary: [ch. 5 note](../docs/book_notes/practical_statistics_for_data_scie
 - Math: [ML_MATH §8](../docs/ML_MATH.md#8-logistic-regression-sigmoid-odds-log-loss).
 - **Round 2:** probability, log loss and one gradient step by hand ([example 2](../docs/WORKED_EXAMPLES.md#2-logistic-regression-probability-log-loss-one-gradient-step)); fixing probabilities after undersampling ([example 13](../docs/WORKED_EXAMPLES.md#13-correcting-probabilities-after-undersampling)); cost-based cutoff ([example 14](../docs/WORKED_EXAMPLES.md#14-cost-based-cutoff)); runnable: [`code/19`](../code/19_calibration_rare_class_and_uplift.py).
 
+## From the reference course: class weights on imbalanced data
+
+Source: `Logistic+Regression+Implementation.ipynb`. Besides the grid over `penalty`, `C` and `solver`, the notebook tries `class_weight` on a synthetic imbalanced dataset.
+
+`class_weight="balanced"` sets each class weight to
+
+$$
+w_c = \frac{n}{k\, n_c}
+$$
+
+with $n$ rows, $k$ classes and $n_c$ rows in class $c$. For 95 negatives and 5 positives: $w_0 = 100 / (2 \times 95) = 0.526$ and $w_1 = 100 / (2 \times 5) = 10$. Each mistake on the rare class then costs about 19 times as much as a mistake on the common class, so the model stops ignoring it. It changes the loss, not the data, so there is no resampling leakage. Checked in [`code/21`](../code/21_krish_reference_worked_examples.py), section 10. More on imbalance: [class imbalance](class-imbalance.md).
+
+A grid the notebook uses:
+
+```python
+class_weight = [{0: w, 1: y} for w in [1, 10, 50, 100] for y in [1, 10, 50, 100]]  # 16 combinations
+```
+
 ## Interview questions
 
 1. Why is log loss used instead of MSE for logistic regression?
@@ -139,5 +157,5 @@ Book summary: [ch. 5 note](../docs/book_notes/practical_statistics_for_data_scie
 5. Why is scaling important before logistic regression with L2 regularization?
 6. How do you choose the decision threshold in an imbalanced classification problem?
 7. Walk through a multiclass logistic regression pipeline with sklearn (including evaluation).
-8. What is the difference between `C` and the regularization strength \(\lambda\)?
+8. What is the difference between `C` and the regularization strength $\lambda$?
 9. How would you tune a logistic regression model? When would you prefer RandomizedSearchCV over GridSearchCV?

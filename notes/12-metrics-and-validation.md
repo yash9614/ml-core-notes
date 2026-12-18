@@ -164,6 +164,24 @@ Book summaries: [ch. 5](../docs/book_notes/practical_statistics_for_data_scienti
 - Math: [ML_MATH §17–§19](../docs/ML_MATH.md#17-evaluation-metrics).
 - **Round 2:** confusion matrix, $F_1$ and AUC by counting pairs ([example 8](../docs/WORKED_EXAMPLES.md#8-confusion-matrix-f1-and-auc)); A/B z-test and sample size ([example 15](../docs/WORKED_EXAMPLES.md#15-ab-test-z-test-and-sample-size)); leakage, grouped CV, bootstrap and multiple testing: [`code/16`](../code/16_sampling_leakage_experiments.py); PR-AUC, calibration and uplift: [`code/19`](../code/19_calibration_rare_class_and_uplift.py).
 
+## From the reference course: types of cross-validation
+
+Source: `Types+Of+Cross+Validation.pdf`, `MSE,RMSE,MAE.pdf`, `5.3-Performance+Metrics.txt`, `7-Performance+Metrics.pdf`.
+
+The slides split the data into train, validation and test, and tune hyperparameters on the validation part. The CV variants they list:
+
+| Method | How it works | When to use |
+|---|---|---|
+| Holdout | one train / validation split | quick check, large datasets |
+| K-fold | split into $k$ folds; train on $k-1$, validate on the remaining one, rotate; average the $k$ scores | default |
+| Leave-one-out (LOOCV) | $k = n$: each fold leaves out one row | very small datasets; expensive, and high variance of the estimate |
+| Stratified K-fold | each fold keeps the class proportions of the whole data | classification, especially imbalanced |
+| Time series CV | train on the past, validate on the next period, then expand the training window forward | ordered data; never shuffle |
+
+In the slides' example of K-fold on 500 rows, each fold holds out 100 rows. LOOCV on the same data would do 500 fits.
+
+**Regression metrics recap from the slides.** $\text{MAE} = \frac{1}{n}\sum |y_i - \hat{y}_i|$, $\text{MSE} = \frac{1}{n}\sum (y_i - \hat{y}_i)^2$, $\text{RMSE} = \sqrt{\text{MSE}}$. MSE and RMSE punish large errors more than MAE; RMSE is in the units of the target.
+
 ## Interview questions
 
 1. Why is accuracy a bad metric for imbalanced classification? What should you use instead?
