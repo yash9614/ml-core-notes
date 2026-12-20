@@ -14,6 +14,7 @@ flowchart LR
     P7 --> P8[8 Math consolidation]
     P8 --> P9[9 Interview sprint]
     P9 --> P10[10 Practice and projects]
+    P10 --> P11[11 Advanced topics]
 ```
 
 | Stage | Read | Run | You can now | Time |
@@ -29,6 +30,7 @@ flowchart LR
 | 8 Math consolidation | [ML_MATH](docs/ML_MATH.md), [formulae](formulae.md), [worked examples](docs/WORKED_EXAMPLES.md) | [20](code/20_worked_examples.py) | derive the normal equation, log-loss gradient, PCA eigenproblem; do the examples by hand | 5 h |
 | 9 Interview sprint | [questions](interview/questions.md), [codebasics](interview/codebasics_questions.md), [book questions](interview/book_ml_questions.md), [round 2 questions](interview/book_ml_questions_round2.md), [coding](interview/coding_questions.md) | answer aloud, then check | answer conceptual, maths, scenario and coding questions; use the flashcards | 6 h |
 | 10 Practice | [Kaggle list](kaggle/must-try.md), [practical workflow](notes/practical-workflow.md), [17 end-to-end ML projects](notes/17-end-to-end-ml-projects.md), [pitfalls](docs/COMMON_PITFALLS.md) | one end-to-end project | apply the whole cycle on a new dataset | open-ended |
+| 11 Advanced topics (optional) | [18 production ML](notes/18-production-ml-and-monitoring.md), [19 causal and uplift](notes/19-causal-inference-and-uplift.md), [20 time series](notes/20-time-series-basics-for-ml.md) | apply concepts to a project | discuss feature stores, monitoring, causal effects, and time-series leakage | 3–4 h |
 
 ## Quick references while you study
 
