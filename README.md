@@ -10,7 +10,7 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 
 | What | Where | Count |
 |---|---|---|
-| Topic notes | [notes/](notes/) | 17 numbered + 3 extra + 7 codebasics |
+| Topic notes | [notes/](notes/) | 20 numbered + 3 extra + 7 codebasics |
 | Book chapter notes (Practical Statistics for Data Scientists) | [docs/book_notes/](docs/book_notes/practical_statistics_for_data_scientists/README.md) | 7 chapter notes + index + revision points |
 | Study roadmap | [ROADMAP.md](ROADMAP.md) | 11 stages, 3 paths |
 | Must-know concepts | [docs/MUST_KNOW_CONCEPTS.md](docs/MUST_KNOW_CONCEPTS.md) | 60 |
@@ -57,6 +57,9 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | Overfitting and underfitting | [notes/overfitting-underfitting.md](notes/overfitting-underfitting.md) | `8-Overfitting+And+Underfitting.pdf` |
 | Practical end-to-end workflow | [notes/practical-workflow.md](notes/practical-workflow.md) | holiday package, diabetes, and other practical notebooks |
 | End-to-end ML projects: structure, tracking, deployment | [notes/17-end-to-end-ml-projects.md](notes/17-end-to-end-ml-projects.md) | `mlproject-main`, `NETWORKsecurity`, `mlflow_dagshub.txt` |
+| Production ML, feature stores, monitoring | [notes/18-production-ml-and-monitoring.md](notes/18-production-ml-and-monitoring.md) | industrial practices |
+| Causal inference and uplift modeling | [notes/19-causal-inference-and-uplift.md](notes/19-causal-inference-and-uplift.md) | beyond pure prediction |
+| Time series basics for classical ML | [notes/20-time-series-basics-for-ml.md](notes/20-time-series-basics-for-ml.md) | leakage-safe feature engineering |
 | Coding concepts (stable softmax, BCE, cosine, LoRA, …) | [notes/13-coding-concepts.md](notes/13-coding-concepts.md) | from coding questions |
 | Interview bank (conceptual) | [interview/questions.md](interview/questions.md) | all of the above |
 | Interview bank (coding) | [interview/coding_questions.md](interview/coding_questions.md) | top-k cosine, stable softmax, BCE, top-k accuracy, Gini stump, LoRA, logistic GD, confusion matrix, cross-entropy |
@@ -113,4 +116,4 @@ These stay in the old repo for now. Small, self-contained scripts for the book's
 
 ## Suggested order
 
-Metrics first if you already know the model names. Otherwise: linear regression, logistic regression, decision trees, ensembles, then KNN, Naive Bayes, SVM, clustering, anomaly detection, PCA. Finish with the coding concepts and implementations. The full stage-by-stage route is in [ROADMAP.md](ROADMAP.md). For the book track: regression diagnostics (14), discriminant analysis (15), then model-based clustering (16), and close with [docs/ML_MATH.md](docs/ML_MATH.md) and the [book interview questions](interview/book_ml_questions.md).
+Metrics first if you already know the model names. Otherwise: linear regression, logistic regression, decision trees, ensembles, then KNN, Naive Bayes, SVM, clustering, anomaly detection, PCA. Finish with the coding concepts and implementations. The full stage-by-stage route is in [ROADMAP.md](ROADMAP.md). For the book track: regression diagnostics (14), discriminant analysis (15), then model-based clustering (16), and close with [docs/ML_MATH.md](docs/ML_MATH.md) and the [book interview questions](interview/book_ml_questions.md). After the core curriculum, read the production, causal, and time-series notes (18–20).
