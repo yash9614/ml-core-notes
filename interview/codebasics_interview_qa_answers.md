@@ -513,3 +513,5 @@ Based on pitfalls behind the codebasics questions. Find the root cause, then the
 ---
 
 Back to [interview question list](codebasics_questions.md) · [README](../README.md)
+
+More Spot-the-Bug scenarios (S13–S20): [case-study interview Q&A](case_study_interview_qa.md#spot-the-bug--continued).
