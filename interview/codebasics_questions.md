@@ -1,6 +1,6 @@
 # Codebasics ML Interview Questions
 
-Extracted from the codebasics interview question bank. Grouped by difficulty. Use these for practice; detailed answers live in the topic notes.
+Extracted from the codebasics interview question bank. Grouped by difficulty. Use these for practice; detailed answers live in the topic notes. Answered version with trade-offs, gotchas and Spot-the-Bug scenarios: [codebasics_interview_qa_answers.md](codebasics_interview_qa_answers.md).
 
 ## Beginner
 

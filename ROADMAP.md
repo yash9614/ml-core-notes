@@ -39,6 +39,7 @@ flowchart LR
 - [Glossary](docs/ML_GLOSSARY.md): terms from the book
 - [Revision points](docs/book_notes/practical_statistics_for_data_scientists/revision-points.md): the book's key-ideas boxes condensed
 - [Common pitfalls](docs/COMMON_PITFALLS.md): symptom → cause → fix
+- [Codebasics interview Q&A, answered](interview/codebasics_interview_qa_answers.md): 34 answered questions + 12 Spot-the-Bug scenarios
 
 ## Three paths
 

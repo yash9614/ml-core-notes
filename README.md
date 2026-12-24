@@ -64,6 +64,7 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | Interview bank (conceptual) | [interview/questions.md](interview/questions.md) | all of the above |
 | Interview bank (coding) | [interview/coding_questions.md](interview/coding_questions.md) | top-k cosine, stable softmax, BCE, top-k accuracy, Gini stump, LoRA, logistic GD, confusion matrix, cross-entropy |
 | Codebasics interview questions | [interview/codebasics_questions.md](interview/codebasics_questions.md) | beginner / intermediate / advanced |
+| Codebasics interview Q&A, answered (34) | [interview/codebasics_interview_qa_answers.md](interview/codebasics_interview_qa_answers.md) | beginner / intermediate / advanced + 12 Spot-the-Bug scenarios |
 | Book interview questions, round 1 (88) | [interview/book_ml_questions.md](interview/book_ml_questions.md) | book ch. 1–7, math quick-fire, scenarios |
 | Book interview questions, round 2 (116 + 100 flashcards) | [interview/book_ml_questions_round2.md](interview/book_ml_questions_round2.md) | EDA, sampling and leakage, regression details, imbalance, trees and boosting, unsupervised, scenarios, coding |
 | Runnable scripts (21) | [code/README.md](code/README.md) | book ch. 1–7, reference-course examples |
@@ -105,6 +106,10 @@ Clean, structured study notes extracted from the codebasics ML takeaway PDFs. Th
 | Ensemble Learning | [notes/codebasics/ensemble-learning-takeaways.md](notes/codebasics/ensemble-learning-takeaways.md) |
 | Unsupervised Learning | [notes/codebasics/unsupervised-learning-takeaways.md](notes/codebasics/unsupervised-learning-takeaways.md) |
 | Model Evaluation & Fine-Tuning | [notes/codebasics/model-evaluation-fine-tuning.md](notes/codebasics/model-evaluation-fine-tuning.md) |
+
+## Codebasics.io Interview Q&A
+
+Answered beginner, intermediate and advanced questions from the codebasics ML interview PDFs ("Machine Learning Interview Questions" and "Machine Learning Interview Q&A"), with trade-offs, gotchas, gradient-descent and project-step diagrams, and 12 Spot-the-Bug scenarios: [interview/codebasics_interview_qa_answers.md](interview/codebasics_interview_qa_answers.md).
 
 ## Projects already in the course dump
 
