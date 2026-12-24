@@ -28,7 +28,7 @@ flowchart LR
 | 6 KNN, trees, ensembles | [05 KNN](notes/05-knn.md), [08 trees](notes/08-decision-trees.md), [09 ensembles](notes/09-ensembles.md), [07 SVM](notes/07-svm.md), [ch 6](docs/book_notes/practical_statistics_for_data_scientists/ch6-statistical-machine-learning.md) | [09](code/09_knn_and_distances.py)–[11](code/11_boosting.py), [18](code/18_tree_pruning_and_boosting_details.py) | tune a forest and a boosted model; explain bagging vs boosting | 8 h |
 | 7 Unsupervised | [10 clustering](notes/10-clustering.md), [11 PCA and anomalies](notes/11-anomaly-and-pca.md), [16 model-based clustering](notes/16-model-based-clustering-and-mixed-data.md), [ch 7](docs/book_notes/practical_statistics_for_data_scientists/ch7-unsupervised-learning.md) | [12](code/12_pca.py), [13](code/13_clustering.py) | reduce dimensions, cluster numeric and mixed data, choose $K$ sensibly | 5 h |
 | 8 Math consolidation | [ML_MATH](docs/ML_MATH.md), [formulae](formulae.md), [worked examples](docs/WORKED_EXAMPLES.md) | [20](code/20_worked_examples.py) | derive the normal equation, log-loss gradient, PCA eigenproblem; do the examples by hand | 5 h |
-| 9 Interview sprint | [questions](interview/questions.md), [codebasics](interview/codebasics_questions.md), [book questions](interview/book_ml_questions.md), [round 2 questions](interview/book_ml_questions_round2.md), [coding](interview/coding_questions.md) | answer aloud, then check | answer conceptual, maths, scenario and coding questions; use the flashcards | 6 h |
+| 9 Interview sprint | [questions](interview/questions.md), [codebasics](interview/codebasics_questions.md), [book questions](interview/book_ml_questions.md), [round 2 questions](interview/book_ml_questions_round2.md), [coding](interview/coding_questions.md), [statistics Q&A](interview/statistics_interview_qa.md), [ML advanced Q&A](interview/ml_interview_qa_advanced.md), [case studies](interview/case_study_interview_qa.md) | answer aloud, then check | answer conceptual, maths, scenario and coding questions; use the flashcards | 6 h |
 | 10 Practice | [Kaggle list](kaggle/must-try.md), [practical workflow](notes/practical-workflow.md), [17 end-to-end ML projects](notes/17-end-to-end-ml-projects.md), [pitfalls](docs/COMMON_PITFALLS.md) | one end-to-end project | apply the whole cycle on a new dataset | open-ended |
 | 11 Advanced topics (optional) | [18 production ML](notes/18-production-ml-and-monitoring.md), [19 causal and uplift](notes/19-causal-inference-and-uplift.md), [20 time series](notes/20-time-series-basics-for-ml.md) | apply concepts to a project | discuss feature stores, monitoring, causal effects, and time-series leakage | 3–4 h |
 
@@ -40,6 +40,9 @@ flowchart LR
 - [Revision points](docs/book_notes/practical_statistics_for_data_scientists/revision-points.md): the book's key-ideas boxes condensed
 - [Common pitfalls](docs/COMMON_PITFALLS.md): symptom → cause → fix
 - [Codebasics interview Q&A, answered](interview/codebasics_interview_qa_answers.md): 34 answered questions + 12 Spot-the-Bug scenarios
+- [Statistics interview Q&A](interview/statistics_interview_qa.md): 40 answered stats questions
+- [ML interview Q&A, advanced round](interview/ml_interview_qa_advanced.md): 38 answered ML questions
+- [Case-study interview Q&A](interview/case_study_interview_qa.md): 12 cases + Spot-the-Bug S13–S20
 
 ## Three paths
 
