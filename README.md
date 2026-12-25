@@ -18,8 +18,8 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | Worked numerical examples | [docs/WORKED_EXAMPLES.md](docs/WORKED_EXAMPLES.md) | 15 |
 | Important maths | [docs/ML_MATH.md](docs/ML_MATH.md) | 19 sections |
 | Highlighted formulas | [formulae.md](formulae.md) | quick sheet |
-| Interview questions | [interview/](interview/) | 8 banks, incl. 88 + 116 book questions, 100 flashcards, and 110 new stats, ML and case questions |
-| Runnable scripts | [code/](code/README.md) | 21 (offline, built-in or synthetic data) |
+| Interview questions | [interview/](interview/) | 9 banks, incl. 88 + 116 book questions, 100 flashcards, and 110 new stats, ML and case questions |
+| Runnable scripts | [code/](code/README.md) | 22 (offline, built-in or synthetic data) |
 | Mermaid diagrams | book notes, ML_MATH, roadmap, comparison, must-know mind map, notes 14 and 16 | 13 |
 
 ## How to use this
@@ -70,7 +70,8 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | Statistics interview Q&A (40) | [interview/statistics_interview_qa.md](interview/statistics_interview_qa.md) | descriptives, distributions, sampling, CIs, hypothesis tests, A/B testing, Bayes, MLE vs MAP |
 | ML interview Q&A, advanced round (38) | [interview/ml_interview_qa_advanced.md](interview/ml_interview_qa_advanced.md) | missing data, leakage, calibration, ensembles, PCA, feature selection, CV variants, metrics |
 | Case-study interview Q&A (12 cases + 8 Spot-the-Bug) | [interview/case_study_interview_qa.md](interview/case_study_interview_qa.md) | product and debugging cases, S13–S20 |
-| Runnable scripts (21) | [code/README.md](code/README.md) | book ch. 1–7, reference-course examples |
+| Interview Q&A from a 2020 compilation (54) | [interview/interview_qa_2020_pdf.md](interview/interview_qa_2020_pdf.md) | recommenders, association rules, deployment, scale, corrections to the 2020 answers |
+| Runnable scripts (22) | [code/README.md](code/README.md) | book ch. 1–7, reference-course examples, interview checks |
 | Study roadmap | [ROADMAP.md](ROADMAP.md) | stage-by-stage route through this repo |
 | Must-know concepts (60) | [docs/MUST_KNOW_CONCEPTS.md](docs/MUST_KNOW_CONCEPTS.md) | revision list with links |
 | Algorithm comparison | [docs/ML_ALGORITHM_COMPARISON.md](docs/ML_ALGORITHM_COMPARISON.md) | decision flowchart and side-by-side tables |
