@@ -43,6 +43,7 @@ flowchart LR
 - [Statistics interview Q&A](interview/statistics_interview_qa.md): 40 answered stats questions
 - [ML interview Q&A, advanced round](interview/ml_interview_qa_advanced.md): 38 answered ML questions
 - [Case-study interview Q&A](interview/case_study_interview_qa.md): 12 cases + Spot-the-Bug S13–S20
+- [Interview Q&A from a 2020 compilation](interview/interview_qa_2020_pdf.md): 54 answered ML questions, with corrections
 
 ## Three paths
 
