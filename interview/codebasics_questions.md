@@ -30,6 +30,7 @@ Extracted from the codebasics interview question bank. Grouped by difficulty. Us
 8. You’re working on a marketing campaign to predict whether a user will click on a promotional email using Logistic Regression. How would you approach this problem and what are the key considerations?
 9. You’ve built a classification model for detecting fraud transactions. The dataset is highly imbalanced (1% fraud). Your model reports 99% accuracy. Would you consider this a good model? Why or why not? What alternative metrics would you use?
 10. What is a kernel in SVM? When would you use RBF over linear?
+11. You're building a machine learning model to detect cancer from medical scans. The model occasionally predicts false negatives (says "no cancer" when cancer is present). Which evaluation metric would you prioritize in this case and why?
 
 ## Advanced
 
