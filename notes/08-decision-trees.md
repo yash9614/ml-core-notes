@@ -31,12 +31,12 @@ A single tree can keep splitting until every leaf is pure. The top split also de
 
 A tree cannot predict past the range of leaf means it saw. It produces a step function.
 
-### Practical code – Decision Tree Regressor with hyperparameter tuning (diabetes style)
+### Practical pattern – Decision Tree Regressor with hyperparameter tuning
 
 ```python
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.model_selection import GridSearchCV, train_test_split
-from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.metrics import root_mean_squared_error, r2_score
 
 # Assume X, y are prepared (e.g., diabetes dataset)
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
@@ -59,7 +59,7 @@ grid.fit(X_train, y_train)
 print("Best params:", grid.best_params_)
 best_tree = grid.best_estimator_
 y_pred = best_tree.predict(X_test)
-print("RMSE:", mean_squared_error(y_test, y_pred, squared=False))
+print("RMSE:", root_mean_squared_error(y_test, y_pred))
 print("R²:", r2_score(y_test, y_pred))
 ```
 
@@ -68,6 +68,7 @@ print("R²:", r2_score(y_test, y_pred))
 ```python
 from sklearn import tree
 import matplotlib.pyplot as plt
+import pandas as pd
 
 # Visualize (keep max_depth small for readability)
 plt.figure(figsize=(15, 8))
@@ -150,11 +151,11 @@ The best split is at 47. A sklearn stump on the same targets splits between 42 a
 param = {'criterion': ['gini', 'entropy', 'log_loss'],
          'splitter': ['best', 'random'],
          'max_depth': [1, 2, 3, 4, 5],
-         'max_features': ['auto', 'sqrt', 'log2']}
+         'max_features': ['sqrt', 'log2']}
 grid = GridSearchCV(DecisionTreeClassifier(), param_grid=param, cv=5, scoring='accuracy')
 ```
 
-Pre-pruning sets limits before the tree grows (`max_depth`, `min_samples_split`, `min_samples_leaf`). Post-pruning grows the tree fully and then cuts branches back (`ccp_alpha`). `max_features='auto'` is deprecated in recent sklearn versions; use `'sqrt'` instead.
+Pre-pruning sets limits before the tree grows (`max_depth`, `min_samples_split`, `min_samples_leaf`). Post-pruning grows the tree fully and then cuts branches back (`ccp_alpha`). Note: `max_features='auto'` is deprecated; use `'sqrt'` instead.
 
 ## Interview questions
 
