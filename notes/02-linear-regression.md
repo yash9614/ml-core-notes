@@ -31,21 +31,22 @@ $$
 
 Gradient descent is used when the matrix is large or singular.
 
-### Practical code
+### Practical pattern (replace placeholders with your data)
 
 ```python
 import pandas as pd
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error
+from sklearn.metrics import r2_score, root_mean_squared_error, mean_absolute_error
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
 
-# Example: economic index or similar tabular data
-df = pd.read_csv("economic_index.csv")
-df = df.drop(columns=["Unnamed: 0", "year", "month"], errors="ignore")
+# Example: replace with your CSV and column names
+df = pd.read_csv("your_data.csv")
+# Drop identifier or irrelevant columns as needed
+# df = df.drop(columns=["id", "year"], errors="ignore")
 
-X = df.drop("target_column", axis=1)   # adjust column name
+X = df.drop("target_column", axis=1)   # replace target_column with your target
 y = df["target_column"]
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
@@ -59,7 +60,7 @@ pipe.fit(X_train, y_train)
 y_pred = pipe.predict(X_test)
 print("R²:", r2_score(y_test, y_pred))
 print("MAE:", mean_absolute_error(y_test, y_pred))
-print("RMSE:", mean_squared_error(y_test, y_pred, squared=False))
+print("RMSE:", root_mean_squared_error(y_test, y_pred))
 ```
 
 ## Assumptions that actually matter
