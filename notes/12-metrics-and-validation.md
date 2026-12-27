@@ -28,30 +28,35 @@ Precision and recall usually move in opposite directions as you change the decis
 
 Default threshold of 0.5 is almost never optimal. Choose the operating point that matches the business cost of errors.
 
-### Practical pattern (threshold tuning for F1 or custom objective)
+### Practical pattern (threshold tuning — use validation set, not test)
 
 ```python
 from sklearn.metrics import precision_recall_curve, classification_report
+from sklearn.model_selection import train_test_split
 import matplotlib.pyplot as plt
 
-y_prob = model.predict_proba(X_test)[:, 1]
-precisions, recalls, thresholds = precision_recall_curve(y_test, y_prob)
+# Proper split: train / validation / test
+X_train_val, X_test, y_train_val, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+X_train, X_val, y_train, y_val = train_test_split(X_train_val, y_train_val, test_size=0.25, random_state=42, stratify=y_train_val)
+# Now ~60% train, 20% val, 20% test
 
-# Plot
-plt.plot(recalls, precisions)
-plt.xlabel("Recall")
-plt.ylabel("Precision")
-plt.title("Precision-Recall Curve")
-plt.show()
+model.fit(X_train, y_train)
 
-# Find threshold that maximizes F1
+# Tune threshold on validation set
+y_prob_val = model.predict_proba(X_val)[:, 1]
+precisions, recalls, thresholds = precision_recall_curve(y_val, y_prob_val)
+
+# Find threshold that maximizes F1 on validation
 f1_scores = 2 * (precisions[:-1] * recalls[:-1]) / (precisions[:-1] + recalls[:-1] + 1e-10)
 best_idx = f1_scores.argmax()
 best_threshold = thresholds[best_idx]
-print(f"Best threshold (max F1): {best_threshold:.3f}")
+print(f"Best threshold (max F1 on validation): {best_threshold:.3f}")
 
-y_pred_tuned = (y_prob >= best_threshold).astype(int)
-print(classification_report(y_test, y_pred_tuned))
+# Final evaluation on untouched test set
+y_prob_test = model.predict_proba(X_test)[:, 1]
+y_pred_test = (y_prob_test >= best_threshold).astype(int)
+print("Test set results:")
+print(classification_report(y_test, y_pred_test))
 ```
 
 **Industrial notes**:
@@ -59,13 +64,15 @@ print(classification_report(y_test, y_pred_tuned))
 - Always evaluate precision and recall on the original (imbalanced) distribution — never on a resampled training set.
 - In production, monitor precision and recall separately; they can drift independently when the data distribution changes.
 - Prefer PR-AUC over ROC-AUC when the positive class is rare.
+- Never tune the threshold (or any hyperparameter) on the final test set.
 
-### Practical pattern (heart failure – compare models with ROC)
+### Practical pattern (compare models with ROC — example)
 
 ```python
 from sklearn.metrics import classification_report, roc_auc_score, roc_curve
 import matplotlib.pyplot as plt
 
+# Assume models are fitted on training data only
 models = {
     "GaussianNB": GaussianNB(),
     "SVM-Linear": SVC(kernel="linear", probability=True),
@@ -75,7 +82,7 @@ models = {
 plt.figure(figsize=(8, 6))
 for name, model in models.items():
     model.fit(X_train, y_train)
-    y_prob = model.predict_proba(X_test)[:, 1]
+    y_prob = model.predict_proba(X_test)[:, 1]  # test only for final comparison
     auc = roc_auc_score(y_test, y_prob)
     print(f"{name} AUC: {auc:.3f}")
     print(classification_report(y_test, model.predict(X_test)))
@@ -87,7 +94,7 @@ plt.plot([0, 1], [0, 1], "k--")
 plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
 plt.legend()
-plt.title("ROC Curves")
+plt.title("ROC Curves (final test set)")
 plt.show()
 ```
 
@@ -121,7 +128,7 @@ print("Stratified K-Fold accuracy:", cross_val_score(nb, X, y, cv=skf, scoring="
 ### Practical pattern
 
 ```python
-from sklearn.model_selection import GridSearchCV, RandomizedSearchCV
+from sklearn.model_selection import RandomizedSearchCV
 from sklearn.ensemble import RandomForestClassifier
 
 param_grid = {
@@ -129,7 +136,7 @@ param_grid = {
     "max_depth": [5, 10, None]
 }
 
-# Faster approach
+# Tune on training data only (or use a nested CV approach)
 search = RandomizedSearchCV(
     RandomForestClassifier(random_state=42),
     param_grid,
@@ -140,7 +147,10 @@ search = RandomizedSearchCV(
 )
 search.fit(X_train, y_train)
 print("Best params:", search.best_params_)
-print("Best score:", search.best_score_)
+print("Best CV score:", search.best_score_)
+
+# Final evaluation on held-out test set
+print("Test ROC-AUC:", roc_auc_score(y_test, search.predict_proba(X_test)[:, 1]))
 ```
 
 ## Industrial relevance
