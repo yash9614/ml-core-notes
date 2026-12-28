@@ -17,6 +17,8 @@ Tick a stage when you can pass its self-test at the bottom of this page.
 - [ ] Stage 10: Practice and projects
 - [ ] Stage 11: Advanced topics (optional)
 
+> **Feature engineering deep dive:** [notes/feature-engineering.md](notes/feature-engineering.md), with the runnable pipeline in [`code/24`](code/24_feature_engineering_pipeline.py). Read it in stage 1 and revisit it before stage 10.
+
 Interview revision pages: [master Q&A index](INTERVIEW_QA_MASTER_INDEX.md) · [gotchas](INTERVIEW_GOTCHAS.md) · [from-scratch coding](interview_coding_from_scratch.md) · [30-minute mocks](mock_interviews_30min.md) · [glossary](GLOSSARY.md) · [visual diagrams](VISUAL_DIAGRAMS.md).
 
 A route through this repo, built around the machine learning curriculum of *Practical Statistics for Data Scientists* (ch. 1–7) and the algorithm notes. Each stage lists what to read, what to run, what you should be able to do afterwards, and rough time for someone who already codes in Python.

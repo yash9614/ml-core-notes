@@ -192,6 +192,24 @@ In the slides' example of K-fold on 500 rows, each fold holds out 100 rows. LOOC
 
 **Regression metrics recap from the slides.** $\text{MAE} = \frac{1}{n}\sum |y_i - \hat{y}_i|$, $\text{MSE} = \frac{1}{n}\sum (y_i - \hat{y}_i)^2$, $\text{RMSE} = \sqrt{\text{MSE}}$. MSE and RMSE punish large errors more than MAE; RMSE is in the units of the target.
 
+## Diagram: cross-validation and leakage prevention
+
+```mermaid
+flowchart TD
+    A["Full dataset"] --> B["Hold out test set first"]
+    B --> C["Training and validation portion"]
+    B --> T["Test set: used once at the end"]
+    C --> K["Split into K folds"]
+    K --> F["For each fold: fit preprocessing and model on other folds only"]
+    F --> V["Score on the held-out fold"]
+    V --> M["Average score across folds"]
+    M --> S["Choose model, hyperparameters, threshold"]
+    S --> R["Refit pipeline on all training data"]
+    R --> T
+    T --> FIN["Final unbiased estimate"]
+    LK["Leakage: scaler, encoder or feature selection fitted before splitting"] -.-> F
+```
+
 ## Interview questions
 
 1. Why is accuracy a bad metric for imbalanced classification? What should you use instead?

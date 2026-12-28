@@ -148,6 +148,19 @@ A grid the notebook uses:
 class_weight = [{0: w, 1: y} for w in [1, 10, 50, 100] for y in [1, 10, 50, 100]]  # 16 combinations
 ```
 
+## Diagram: sigmoid and threshold
+
+```mermaid
+flowchart LR
+    X["Features x"] --> Z["Linear score: z = w^T x + b (log-odds)"]
+    Z --> S["Sigmoid: p = 1 / (1 + exp(-z))"]
+    S --> P["Probability between 0 and 1"]
+    P --> T{"p at least threshold t?"}
+    T -- yes --> POS["Predict positive"]
+    T -- no --> NEG["Predict negative"]
+    C["Choose t on validation data from error costs"] -.-> T
+```
+
 ## Interview questions
 
 1. Why is log loss used instead of MSE for logistic regression?

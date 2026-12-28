@@ -107,6 +107,22 @@ The filter only looks at the upper triangle of the correlation matrix, so each p
 
 **Tuning knobs the course uses:** `alpha` for Ridge, Lasso and Elastic Net, plus `l1_ratio` for Elastic Net (0 is Ridge, 1 is Lasso).
 
+## Diagram: Ridge vs Lasso shrinkage
+
+```mermaid
+flowchart TD
+    A["OLS coefficients: can be large and unstable"] --> B{"Add penalty"}
+    B -- "L2 penalty" --> R["Ridge"]
+    B -- "L1 penalty" --> L["Lasso"]
+    R --> R1["Shrinks all coefficients toward zero"]
+    R --> R2["Keeps every feature"]
+    R --> R3["Shares weight among correlated features"]
+    L --> L1["Can set coefficients exactly to zero"]
+    L --> L2["Performs feature selection"]
+    L --> L3["Keeps one of a correlated group"]
+    S["Scale features before penalising"] -.-> B
+```
+
 ## Interview questions
 
 1. Ridge vs Lasso in one line? Ridge shrinks. Lasso can zero out.

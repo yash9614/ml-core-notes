@@ -133,6 +133,20 @@ print(pca.explained_variance_)
 
 The notebook runs this on the breast cancer dataset (30 features) and colours the 2-D scatter by class, which shows the two classes separating along PC1.
 
+## Diagram: PCA projection pipeline
+
+```mermaid
+flowchart LR
+    A["Numeric features"] --> B["Standardise if units differ"]
+    B --> C["Centre data"]
+    C --> D["Covariance matrix or SVD"]
+    D --> E["Eigenvectors sorted by eigenvalue"]
+    E --> F["Keep top k components, e.g. 90-95% variance"]
+    F --> G["Project rows onto components"]
+    G --> H["Downstream model, plot or compression"]
+    L["Fit PCA on training rows only"] -.-> D
+```
+
 ## Interview questions
 
 1. Explain the intuition behind Isolation Forest. Why are outliers easier to isolate?

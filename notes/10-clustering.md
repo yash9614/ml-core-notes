@@ -150,6 +150,19 @@ To choose $k$ from a dendrogram, find the longest vertical line that no horizont
 | Small datasets | fine | often preferred, and gives the hierarchy |
 | Output | labels and centroids | dendrogram |
 
+## Diagram: K-means vs hierarchical vs DBSCAN
+
+```mermaid
+flowchart TD
+    A["Unlabelled data, scaled"] --> Q{"What structure do you expect?"}
+    Q -- "roughly spherical clusters, K known or chosen" --> KM["K-means: assign to nearest centroid, recompute means"]
+    Q -- "nested groups or a dendrogram" --> HC["Hierarchical: merge closest clusters by linkage"]
+    Q -- "arbitrary shapes and noise" --> DB["DBSCAN: dense core points, border points, noise"]
+    KM --> E["Evaluate: elbow, silhouette, usefulness"]
+    HC --> E
+    DB --> E
+```
+
 ## Interview questions
 
 1. What is the objective of K-means? Within-cluster sum of squares (WCSS / inertia).

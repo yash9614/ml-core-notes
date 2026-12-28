@@ -149,6 +149,20 @@ The SVC notebook fits each kernel, then grid-searches `C` in `[0.1, 1, 10, 100, 
 
 See also: [ML_MATH §14](../docs/ML_MATH.md#14-svm-margins-and-kernels), [deep learning math notes](https://github.com/yash9614/lear_deepintodl/blob/main/docs/DL_MATH.md).
 
+## Diagram: SVM margin and kernel trick
+
+```mermaid
+flowchart TD
+    A["Training points of two classes"] --> B{"Linearly separable in original space?"}
+    B -- yes --> C["Linear SVM: maximise margin 2 / ||w||"]
+    B -- no --> D["Kernel trick: implicit map to higher dimension"]
+    D --> E["RBF or polynomial kernel"]
+    E --> F["Linear separator in mapped space = curved boundary in original space"]
+    C --> G["Support vectors: points on or inside the margin"]
+    F --> G
+    H["C controls margin violations; gamma controls RBF locality"] -.-> G
+```
+
 ## Interview questions
 
 1. SVM vs logistic regression? Both can draw a linear boundary. SVM optimizes the margin. Logistic optimizes likelihood. Logistic gives probabilities more naturally. SVM needs a separate calibration step.
