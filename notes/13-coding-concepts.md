@@ -1,5 +1,7 @@
 # Concepts from Coding Questions
 
+**Run it:** [`code/23`](../code/23_from_scratch_ml_checks.py) implements stable softmax, cross-entropy, the Gini stump, logistic gradient descent and confusion-matrix metrics from scratch; see also [from-scratch coding problems](../interview_coding_from_scratch.md).
+
 Key ideas that appear when you implement the primitives in [interview/coding_questions.md](../interview/coding_questions.md).
 
 ## Cosine Similarity

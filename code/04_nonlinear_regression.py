@@ -1,3 +1,5 @@
+# Demonstrates: polynomial terms vs splines, and why cross-validation decides the degree.
+# Note: notes/03-regularization.md
 """Nonlinear regression: polynomial terms, splines, and why CV decides.
 
 Book: ch. 4 (polynomial and spline regression, generalized additive models).

@@ -164,6 +164,16 @@ The prediction combines the base value and every tree, scaled by the learning ra
 
 For **regression** the same formulas apply with residuals $y_i - \hat{y}_i$ and a denominator that counts rows: $\text{Similarity} = (\sum \text{residual})^2 / (n + \lambda)$.
 
+**Key formulas for boosting.**
+
+- AdaBoost learner weight: $\alpha_m = \tfrac{1}{2}\ln\frac{1-\varepsilon_m}{\varepsilon_m}$, with row weights updated by $w_i \leftarrow w_i\, e^{-\alpha_m y_i h_m(x_i)}$.
+- Gradient boosting pseudo-residuals: $r_{im} = -\left.\frac{\partial L(y_i, F(x_i))}{\partial F(x_i)}\right|_{F = F_{m-1}}$, then $F_m = F_{m-1} + \nu\, h_m$.
+- For squared loss the pseudo-residual is simply $y_i - F_{m-1}(x_i)$.
+- XGBoost leaf weight and split gain (L1 term $\alpha = 0$): $w_j^* = -\frac{G_j}{H_j + \lambda}$ and $\text{Gain} = \tfrac{1}{2}\left[\frac{G_L^2}{H_L+\lambda} + \frac{G_R^2}{H_R+\lambda} - \frac{(G_L+G_R)^2}{H_L+H_R+\lambda}\right] - \gamma$.
+- Bagging variance for $B$ models with pairwise correlation $\rho$: $\rho\sigma^2 + \frac{1-\rho}{B}\sigma^2$.
+
+See also: [ML_MATH §13](../docs/ML_MATH.md#13-ensembles-bagging-adaboost-gradient-boosting-xgboost), [worked examples 9 and 10](../docs/WORKED_EXAMPLES.md#9-adaboost-one-round), [diagram of bagging vs boosting](../VISUAL_DIAGRAMS.md#3-decision-tree-split-and-ensembles-bagging-vs-boosting).
+
 ### Practical notebook patterns (holiday package, car price)
 
 - Clean inconsistent categories (`"Fe Male"` → `"Female"`, `"Single"` → `"Unmarried"`).

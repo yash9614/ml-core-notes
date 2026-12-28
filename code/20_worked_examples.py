@@ -1,3 +1,5 @@
+# Demonstrates: the hand calculations in docs/WORKED_EXAMPLES.md, asserted against library results.
+# Note: docs/WORKED_EXAMPLES.md
 """Worked numerical examples used in docs/WORKED_EXAMPLES.md.
 
 Each block recomputes the hand calculation shown in the doc and asserts that it

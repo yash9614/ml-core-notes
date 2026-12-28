@@ -1,3 +1,5 @@
+# Demonstrates: AdaBoost by hand, gradient boosting as residual fitting, and boosting regularisation knobs.
+# Note: notes/09-ensembles.md
 """Boosting: AdaBoost written by hand, gradient boosting as fitting
 residuals, learning rate / subsampling / early stopping as regularization.
 

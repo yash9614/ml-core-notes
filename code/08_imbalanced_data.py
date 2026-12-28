@@ -1,3 +1,5 @@
+# Demonstrates: imbalanced data: undersampling, oversampling, class weights, SMOTE by hand, and probability shift.
+# Note: notes/class-imbalance.md
 """Imbalanced data: undersampling, oversampling, class weights, a tiny
 SMOTE written by hand, and why probabilities shift after rebalancing.
 

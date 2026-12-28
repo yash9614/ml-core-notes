@@ -1,5 +1,7 @@
 # Unsupervised Learning – Key Takeaways
 
+**Run it:** [`code/13`](../../code/13_clustering.py) and [`code/12`](../../code/12_pca.py).
+
 Source: codebasics.io Takeaways – Unsupervised Learning.  
 **Industrial relevance and practical patterns added.**
 

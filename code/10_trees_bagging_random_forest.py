@@ -1,3 +1,5 @@
+# Demonstrates: tree impurity, depth vs CV error, bagging, random forest, OOB error and variable importance.
+# Note: notes/08-decision-trees.md and notes/09-ensembles.md
 """Trees: impurity by hand, depth vs cross-validated error, bagging,
 random forest, out-of-bag error, and two kinds of variable importance.
 

@@ -1,5 +1,7 @@
 # Feature Engineering
 
+**Run it:** [`code/24`](../../code/24_feature_engineering_pipeline.py); deeper treatment in [feature engineering](../feature-engineering.md).
+
 Source: codebasics.io Takeaways – Feature Engineering.  
 **Industrial relevance added:** production practices, common pitfalls, and what actually moves the needle.
 

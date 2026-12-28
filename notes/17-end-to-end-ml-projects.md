@@ -1,5 +1,7 @@
 # End-to-End ML Projects: Structure, Tracking and Deployment
 
+**Run it:** [`code/24`](../code/24_feature_engineering_pipeline.py) shows the leakage-free `Pipeline` + `ColumnTransformer` preprocessing that a project module should wrap.
+
 Source: the two end-to-end projects in the reference repo, `ML/mlproject-main` (student exam-score regression, Flask) and `ML/NETWORKsecurity` (phishing / network-security classification, FastAPI), plus `mlflow_dagshub.txt`. The high-level lifecycle is in [ML project lifecycle](codebasics/ml-project-lifecycle.md); this note is about how the reference projects are actually built.
 
 ## The shared project layout

@@ -1,5 +1,7 @@
 # Supervised ML: Classification – Key Takeaways
 
+**Run it:** [`code/06`](../../code/06_logistic_regression_glm.py), [`code/07`](../../code/07_classification_metrics.py) and [`code/08`](../../code/08_imbalanced_data.py).
+
 Source: codebasics.io Takeaways – Supervised Machine Learning: Classification.  
 **Industrial relevance added:** production metrics, class imbalance handling, and real-world trade-offs.
 
@@ -14,7 +16,7 @@ Source: codebasics.io Takeaways – Supervised Machine Learning: Classification.
 
 Sigmoid function maps any real number to (0, 1):
 
-\[ \sigma(z) = \frac{1}{1 + e^{-z}} \]
+$$ \sigma(z) = \frac{1}{1 + e^{-z}} $$
 
 Used to turn a linear combination of features into a probability.
 
@@ -31,7 +33,7 @@ Used to turn a linear combination of features into a probability.
   How many of the predicted positives are correct. Critical when false positives are expensive.
 - **Recall** = TP / (TP + FN)  
   How many of the actual positives were found. Critical when false negatives are expensive.
-- **F1** = \( 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}} \)  
+- **F1** = $ 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}} $  
   Harmonic mean; balances precision and recall.
 - **Confusion matrix**: table of TP, FP, TN, FN. Best single view of errors.
 - **AUC-ROC**: ranking quality across thresholds.
@@ -45,7 +47,7 @@ Used to turn a linear combination of features into a probability.
 MSE is not suitable for logistic regression (non-convex).  
 Use **Log Loss** (Binary Cross-Entropy / Logistic Loss):
 
-\[ -\frac{1}{N}\sum [y_i \log(\hat{y}_i) + (1-y_i)\log(1-\hat{y}_i)] \]
+$$ -\frac{1}{N}\sum [y_i \log(\hat{y}_i) + (1-y_i)\log(1-\hat{y}_i)] $$
 
 ## SVM
 
@@ -74,7 +76,7 @@ Ensures the same transformations are applied at train and predict time; cleaner 
 
 Bayes’ theorem:
 
-\[ P(A|B) = \frac{P(B|A) P(A)}{P(B)} \]
+$$ P(A|B) = \frac{P(B|A) P(A)}{P(B)} $$
 
 “Naive” because it assumes features are conditionally independent given the class.  
 Works well for text (e.g., MultinomialNB + CountVectorizer for spam classification). Fast and surprisingly strong baseline.

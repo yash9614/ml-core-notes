@@ -250,3 +250,5 @@ def cross_entropy(logits, labels):
 **Sources**: StrataScratch ML coding questions (IDs 10713, 10751, 10746, 10754, 10745, 10740, 10722, 10755, 10707).
 
 See also the conceptual interview bank in [questions.md](questions.md) and the concepts summary in [notes/13-coding-concepts.md](../notes/13-coding-concepts.md).
+
+Classic ML algorithms from scratch (gradient descent, ridge, logistic regression, tree splits, K-means, KNN, softmax, metrics, bootstrap intervals, ECE): [interview_coding_from_scratch.md](../interview_coding_from_scratch.md), verified by [`code/23`](../code/23_from_scratch_ml_checks.py).

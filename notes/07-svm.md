@@ -139,6 +139,16 @@ A kernel computes the dot product in a higher-dimensional space without building
 
 The SVC notebook fits each kernel, then grid-searches `C` in `[0.1, 1, 10, 100, 1000]` with the RBF kernel (`cv=5`).
 
+**Key formulas.**
+
+- Kernel as an inner product in a mapped space: $K(a, b) = \phi(a)^\top \phi(b)$.
+- Linear: $K(a, b) = a^\top b$. Polynomial: $K(a, b) = (\gamma\, a^\top b + c)^d$.
+- RBF: $K(a, b) = \exp\!\left(-\gamma\,\lVert a - b\rVert^2\right)$; large $\gamma$ means a narrow, local influence.
+- Dual form: $\max_\alpha \sum_i \alpha_i - \tfrac{1}{2}\sum_{i,j}\alpha_i\alpha_j y_i y_j K(x_i, x_j)$ with $0 \le \alpha_i \le C$; only support vectors have $\alpha_i > 0$.
+- Decision function: $f(x) = \sum_i \alpha_i y_i K(x_i, x) + b$.
+
+See also: [ML_MATH §14](../docs/ML_MATH.md#14-svm-margins-and-kernels), [deep learning math notes](https://github.com/yash9614/lear_deepintodl/blob/main/docs/DL_MATH.md).
+
 ## Interview questions
 
 1. SVM vs logistic regression? Both can draw a linear boundary. SVM optimizes the margin. Logistic optimizes likelihood. Logistic gives probabilities more naturally. SVM needs a separate calibration step.

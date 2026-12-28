@@ -1,5 +1,7 @@
 # Causal Inference and Uplift Modeling
 
+**Run it:** [`code/19`](../code/19_calibration_rare_class_and_uplift.py), which ends with a small T-learner uplift example.
+
 Prediction is not the same as causation. This note covers the basics relevant to classical ML practitioners.
 
 ## Prediction vs causation

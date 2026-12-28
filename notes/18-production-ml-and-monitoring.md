@@ -1,5 +1,7 @@
 # Production ML, Feature Stores and Monitoring
 
+**Run it:** [`code/19`](../code/19_calibration_rare_class_and_uplift.py) covers calibration and cost-based cutoffs used when serving scores, and [`code/24`](../code/24_feature_engineering_pipeline.py) shows reproducible preprocessing.
+
 Classical tabular ML in production. Complements [17-end-to-end-ml-projects](17-end-to-end-ml-projects.md) and the lifecycle note.
 
 ## Feature stores

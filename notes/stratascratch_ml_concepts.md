@@ -1,5 +1,7 @@
 # StrataScratch Machine Learning Conceptual Questions
 
+**Run it:** [`code/07`](../code/07_classification_metrics.py) (metrics), [`code/03`](../code/03_model_selection_cv.py) (regularisation and CV) and [`code/14`](../code/14_bias_variance_and_resampling.py) (bias-variance).
+
 > Industry-style questions covering core ML evaluation, regularization, and practical modeling topics.  
 > Complements the notes and interview materials in this repository.
 

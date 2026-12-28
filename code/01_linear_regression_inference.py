@@ -1,3 +1,5 @@
+# Demonstrates: linear regression fit, coefficient inference, and confidence vs prediction intervals.
+# Note: notes/02-linear-regression.md and notes/14-regression-inference-and-diagnostics.md
 """Linear regression: fit, inference, confidence vs prediction intervals.
 
 Book: Practical Statistics for Data Scientists, ch. 4 (simple and multiple

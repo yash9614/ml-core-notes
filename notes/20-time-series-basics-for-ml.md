@@ -1,5 +1,7 @@
 # Time Series Basics for Classical ML
 
+**Run it:** [`code/24`](../code/24_feature_engineering_pipeline.py), section 3, shows `TimeSeriesSplit` folds where validation always follows training.
+
 Most classical ML notes assume independent rows. Time series breaks that assumption. This note covers the essentials needed to avoid common mistakes.
 
 ## Key differences from tabular data

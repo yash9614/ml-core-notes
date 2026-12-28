@@ -1,3 +1,5 @@
+# Demonstrates: sampling bias, leakage, the bootstrap, confidence intervals and A/B tests.
+# Note: docs/book_notes/practical_statistics_for_data_scientists/02-sampling-leakage-and-experiments.md
 """Sampling, leakage, the bootstrap and experiments.
 
 Book: ch. 2 (random sampling, selection bias, sampling distribution, CLT,

@@ -41,7 +41,7 @@ A coefficient is a change in log-odds. `exp(w_j)` is an odds ratio.
 - One-vs-rest: one binary model per class.
 - Softmax (multinomial): one joint model. Probabilities sum to 1.
 
-sklearn’s `LogisticRegression` handles multiclass automatically (default is `multi_class='auto'`).
+sklearn’s `LogisticRegression` handles multiclass automatically: it fits a multinomial (softmax) model when the solver supports it, otherwise one-vs-rest. The old `multi_class` argument was deprecated in scikit-learn 1.5 and removed in 1.8, so do not pass it.
 
 ### Practical multiclass example (dry beans)
 

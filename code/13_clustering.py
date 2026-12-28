@@ -1,3 +1,5 @@
+# Demonstrates: K-means, hierarchical linkage, Gaussian mixtures with BIC, and Gower distance for mixed data.
+# Note: notes/10-clustering.md and notes/16-model-based-clustering-and-mixed-data.md
 """Clustering: K-means (elbow, silhouette), hierarchical linkage choices,
 model-based clustering with Gaussian mixtures and BIC, and Gower distance
 for mixed numeric/categorical data.

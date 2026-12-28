@@ -1,5 +1,7 @@
 # Practical End-to-End ML Workflow
 
+**Run it:** [`code/24`](../code/24_feature_engineering_pipeline.py) implements the split-first, pipeline-based preprocessing described below.
+
 Patterns extracted from Krish Naik notebooks (holiday package prediction, used car price, economic index, diabetes, and other practical exercises).
 
 ## Typical flow seen across the materials
@@ -10,10 +12,11 @@ Patterns extracted from Krish Naik notebooks (holiday package prediction, used c
    - Numerical: median or mean
    - Categorical: mode
    - Check missing percentage first
+   - Learn the fill values from the training split only (see below)
 4. **Drop low-value columns** (IDs, high-cardinality names that are not useful, pure noise)
 5. **Encode categoricals** (one-hot or label encoding depending on cardinality)
-6. **Scale numerical features** (StandardScaler or MinMaxScaler) — critical for distance-based and gradient-based models
-7. **Train/test split** (stratify for classification)
+6. **Train/test split** (stratify for classification) — before any step that learns from the data
+7. **Scale numerical features** (StandardScaler or MinMaxScaler), fitted on the training part only — critical for distance-based and gradient-based models
 8. **Train baseline models** (Linear/Logistic Regression, Decision Tree, Random Forest, Gradient Boosting / XGBoost)
 9. **Evaluate** with appropriate metrics (classification report / ROC-AUC for classification; MAE, RMSE, R² for regression)
 10. **Tune** with GridSearchCV or RandomizedSearchCV
@@ -26,14 +29,27 @@ Patterns extracted from Krish Naik notebooks (holiday package prediction, used c
 missing = df.isnull().mean().sort_values(ascending=False)
 print(missing[missing > 0])
 
-# Impute
-num_cols = df.select_dtypes(include="number").columns
-cat_cols = df.select_dtypes(include="object").columns
+# Split first, so the fill values are learned from training rows only
+from sklearn.model_selection import train_test_split
 
-df[num_cols] = df[num_cols].fillna(df[num_cols].median())
+train_df, test_df = train_test_split(df, test_size=0.25, random_state=42)
+train_df, test_df = train_df.copy(), test_df.copy()
+
+# Impute
+num_cols = train_df.select_dtypes(include="number").columns
+cat_cols = train_df.select_dtypes(include="object").columns
+
+num_fill = train_df[num_cols].median()
+train_df[num_cols] = train_df[num_cols].fillna(num_fill)
+test_df[num_cols] = test_df[num_cols].fillna(num_fill)
+
 for col in cat_cols:
-    df[col] = df[col].fillna(df[col].mode()[0])
+    mode_fill = train_df[col].mode()[0]
+    train_df[col] = train_df[col].fillna(mode_fill)
+    test_df[col] = test_df[col].fillna(mode_fill)
 ```
+
+Imputing the whole DataFrame before splitting (`df[num_cols].fillna(df[num_cols].median())`) lets test rows influence the median or mode, which is leakage. A `SimpleImputer` inside a `Pipeline` learns the fill values on training folds only.
 
 ## Regression-specific notes
 

@@ -1,3 +1,5 @@
+# Demonstrates: KNN: scaling, choosing K, distance metrics, and KNN as a feature engine.
+# Note: notes/05-knn.md
 """KNN: scaling, choosing K by cross-validation, distance metrics
 (Euclidean, Manhattan, Mahalanobis), and KNN as a feature engine.
 

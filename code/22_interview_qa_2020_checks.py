@@ -1,3 +1,5 @@
+# Demonstrates: numerical checks for claims in the 2020 interview Q&A compilation.
+# Note: interview/interview_qa_2020_pdf.md
 """Checks for claims used in interview/interview_qa_2020_pdf.md
 (questions drawn from a 2020 data science interview Q&A compilation).
 
