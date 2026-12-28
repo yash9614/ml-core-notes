@@ -96,6 +96,22 @@ How each $P(x_j \mid y)$ is estimated depends on the feature type, which is what
 - Naive Bayes trains in one pass over the data, so it is a fast baseline and works with little data.
 - The probabilities it returns are often pushed toward 0 or 1, so use them for ranking rather than as calibrated risks.
 
+## Diagram: Naive Bayes prediction
+
+```mermaid
+flowchart LR
+    X["Input features"] --> L1["Likelihood per feature given class A"]
+    X --> L2["Likelihood per feature given class B"]
+    PA["Prior P(A)"] --> SA["Score A = prior x product of likelihoods"]
+    PB["Prior P(B)"] --> SB["Score B = prior x product of likelihoods"]
+    L1 --> SA
+    L2 --> SB
+    SA --> CMP{"Which score is larger?"}
+    SB --> CMP
+    CMP --> OUT["Predicted class"]
+    SM["Laplace smoothing avoids zero likelihoods"] -.-> L1
+```
+
 ## Interview questions
 
 1. Why is it called “naive”? The conditional independence assumption.

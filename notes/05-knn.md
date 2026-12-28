@@ -78,6 +78,22 @@ Source: `3.0-KNNClassifier.ipynb` and `3.0-KNNRegressor.ipynb`, plus `1,0-KNN+Cl
 - The KD-tree splits space with axis-aligned cuts, one feature at a time. The ball tree groups points into nested balls, which handles higher dimensions better. Both only speed up the search; they do not change the prediction.
 - KNN appears again as one of the candidate models in the end-to-end projects: [17 end-to-end projects](17-end-to-end-ml-projects.md).
 
+## Diagram: KNN distance, scaling and dimensionality
+
+```mermaid
+flowchart TD
+    Q["Query point"] --> SC{"Features on comparable scales?"}
+    SC -- no --> FIX["Scale features using training statistics"]
+    SC -- yes --> DIST["Compute distances to all training rows"]
+    FIX --> DIST
+    DIST --> K["Pick the k nearest rows"]
+    K --> V{"Task"}
+    V -- classification --> MAJ["Majority vote"]
+    V -- regression --> AVG["Average of neighbour targets"]
+    DIM["Many dimensions: distances become similar, neighbours less meaningful"] -.-> DIST
+    KS["Small k: low bias, high variance. Large k: smoother, higher bias"] -.-> K
+```
+
 ## Interview questions
 
 1. What is trained in KNN? Almost nothing — the model is the stored data.

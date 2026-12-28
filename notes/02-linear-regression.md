@@ -137,6 +137,21 @@ The steps get smaller as the gradient shrinks, and $\theta_1$ settles at 1.000, 
 - With an intercept the same update is applied to $\theta_0$ and $\theta_1$ together, using $\frac{\partial J}{\partial \theta_0} = \frac{1}{m}\sum (\hat{y}_i - y_i)$.
 - Checked in [`code/21`](../code/21_krish_reference_worked_examples.py), section 1.
 
+## Diagram: gradient descent loop
+
+```mermaid
+flowchart LR
+    A["Start: weights w, learning rate eta"] --> B["Predict: y_hat = X w"]
+    B --> C["Compute loss: MSE"]
+    C --> D["Gradient: (2/n) X^T (X w - y)"]
+    D --> E["Update: w = w - eta * gradient"]
+    E --> F{"Loss converged or max epochs?"}
+    F -- no --> B
+    F -- yes --> G["Final weights: compare with least squares"]
+    H["Learning rate too large: diverges"] -.-> E
+    I["Features on different scales: slow zig-zag"] -.-> D
+```
+
 ## Interview questions
 
 1. Why squared error and not absolute error?

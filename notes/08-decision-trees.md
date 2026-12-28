@@ -157,6 +157,21 @@ grid = GridSearchCV(DecisionTreeClassifier(), param_grid=param, cv=5, scoring='a
 
 Pre-pruning sets limits before the tree grows (`max_depth`, `min_samples_split`, `min_samples_leaf`). Post-pruning grows the tree fully and then cuts branches back (`ccp_alpha`). Note: `max_features='auto'` is deprecated; use `'sqrt'` instead.
 
+## Diagram: decision tree split and pruning
+
+```mermaid
+flowchart TD
+    R["Root: all training rows"] --> S["Try candidate features and thresholds"]
+    S --> B["Pick split with largest impurity drop (Gini or entropy)"]
+    B --> L["Left child"]
+    B --> Rt["Right child"]
+    L --> ST{"Stopping rule reached? max depth, min samples"}
+    Rt --> ST
+    ST -- no --> S
+    ST -- yes --> LF["Leaf: majority class or mean"]
+    LF --> P["Optional cost-complexity pruning using validation"]
+```
+
 ## Interview questions
 
 1. How does a decision tree choose the best split?

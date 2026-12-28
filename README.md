@@ -6,6 +6,8 @@ That folder is the raw course dump: PDFs, notebooks, and two end-to-end apps. Th
 
 It also follows the machine learning curriculum of *Practical Statistics for Data Scientists* (2nd ed., Bruce, Bruce and Gedeck): regression, classification, statistical ML and unsupervised learning. See [the book notes](docs/book_notes/practical_statistics_for_data_scientists/README.md).
 
+> **Feature engineering deep dive:** [notes/feature-engineering.md](notes/feature-engineering.md) covers target encoding and smoothing (with a worked example), out-of-fold vs naive encoding, frequency encoding and rare-category grouping, interactions and polynomials, missing-value indicators, mixed-type pipelines, datetime and cyclical features, the encoding decision matrix, and scaling. Run it with [`code/24`](code/24_feature_engineering_pipeline.py).
+
 ## At a glance
 
 | What | Where | Count |
@@ -20,7 +22,7 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | Highlighted formulas | [formulae.md](formulae.md) | quick sheet |
 | Interview questions | [interview/](interview/) | 10 banks, incl. 88 + 116 book questions, 100 flashcards, and 110 new stats, ML and case questions |
 | Runnable scripts | [code/](code/README.md) | 24 (offline, built-in or synthetic data) |
-| Mermaid diagrams | book notes, ML_MATH, roadmap, comparison, must-know mind map, notes 14, 16 and 17, three interview banks, and [visual diagrams](VISUAL_DIAGRAMS.md) | 22 |
+| Mermaid diagrams | book notes, ML_MATH, roadmap, comparison, must-know mind map, notes 02–12, 14, 16 and 17, feature engineering, three interview banks, and [visual diagrams](VISUAL_DIAGRAMS.md) | 34 |
 | Interview prep pages | [master Q&A index](INTERVIEW_QA_MASTER_INDEX.md), [gotchas](INTERVIEW_GOTCHAS.md), [from-scratch coding](interview_coding_from_scratch.md), [30-minute mocks](mock_interviews_30min.md) | 35 canonical answers, 10 coding problems, 4 mock sets |
 | Glossary and diagrams | [GLOSSARY.md](GLOSSARY.md), [VISUAL_DIAGRAMS.md](VISUAL_DIAGRAMS.md) | 86 terms, 5 diagrams |
 
@@ -63,7 +65,7 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | Causal inference and uplift modeling | [notes/19-causal-inference-and-uplift.md](notes/19-causal-inference-and-uplift.md) | beyond pure prediction |
 | Time series basics for classical ML | [notes/20-time-series-basics-for-ml.md](notes/20-time-series-basics-for-ml.md) | leakage-safe feature engineering |
 | Calibration, cost-sensitive thresholds, multi-label, classical ML vs deep learning | [notes/21-calibration-cost-multilabel-classical-vs-dl.md](notes/21-calibration-cost-multilabel-classical-vs-dl.md) | applied evaluation topics |
-| Feature engineering (target/frequency encoding, interactions, missing indicators, mixed types) | [notes/feature-engineering.md](notes/feature-engineering.md) | leakage-free preprocessing |
+| **Feature engineering deep dive** (target encoding and smoothing, frequency encoding, interactions, missing indicators, mixed types, datetime features, encoding matrix, scaling) | [notes/feature-engineering.md](notes/feature-engineering.md) | leakage-free preprocessing, with [`code/24`](code/24_feature_engineering_pipeline.py) |
 | Coding concepts (stable softmax, BCE, cosine, LoRA, …) | [notes/13-coding-concepts.md](notes/13-coding-concepts.md) | from coding questions |
 | Interview bank (conceptual) | [interview/questions.md](interview/questions.md) | all of the above |
 | Interview bank (coding) | [interview/coding_questions.md](interview/coding_questions.md) | top-k cosine, stable softmax, BCE, top-k accuracy, Gini stump, LoRA, logistic GD, confusion matrix, cross-entropy |

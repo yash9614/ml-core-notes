@@ -183,6 +183,31 @@ See also: [ML_MATH §13](../docs/ML_MATH.md#13-ensembles-bagging-adaboost-gradie
 - Preprocess with `ColumnTransformer`: `OneHotEncoder` on categorical columns, `StandardScaler` on numeric ones.
 - Tune with `RandomizedSearchCV`, then compare models on accuracy, precision, recall, F1 and ROC-AUC, and plot ROC curves.
 
+## Diagram: random forest sampling and boosting sequence
+
+```mermaid
+flowchart TD
+    subgraph RF["Random forest: parallel, reduces variance"]
+        D0["Training data"] --> BS1["Bootstrap sample + random feature subset"]
+        D0 --> BS2["Bootstrap sample + random feature subset"]
+        D0 --> BS3["Bootstrap sample + random feature subset"]
+        BS1 --> T1["Deep tree 1"]
+        BS2 --> T2["Deep tree 2"]
+        BS3 --> T3["Deep tree B"]
+        T1 --> VOTE["Average or majority vote"]
+        T2 --> VOTE
+        T3 --> VOTE
+    end
+    subgraph GB["Boosting: sequential, reduces bias"]
+        F0["Initial prediction"] --> E1["Residuals or negative gradients"]
+        E1 --> W1["Fit shallow tree 1"]
+        W1 --> F1["Add with learning rate"]
+        F1 --> E2["New residuals"]
+        E2 --> W2["Fit shallow tree 2"]
+        W2 --> OUT["Sum of trees"]
+    end
+```
+
 ## Interview questions
 
 1. What is the difference between bagging and boosting? Which reduces variance and which reduces bias?
