@@ -1,3 +1,5 @@
+# Demonstrates: logistic regression as a GLM: log-odds, odds ratios, log loss and gradient descent.
+# Note: notes/04-logistic-regression.md
 """Logistic regression as a GLM: log-odds, odds ratios, log loss, and the
 link between statsmodels (inference) and sklearn (prediction).
 

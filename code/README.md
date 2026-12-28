@@ -40,9 +40,13 @@ Tested with Python 3, numpy 2.5, pandas 3.1, scikit-learn 1.10, scipy 1.18, stat
 | 20 | [worked_examples](20_worked_examples.py) | ch. 4–7 | the hand calculations in the worked-examples page, asserted against scikit-learn | [WORKED_EXAMPLES](../docs/WORKED_EXAMPLES.md) |
 | 21 | [krish_reference_worked_examples](21_krish_reference_worked_examples.py) | reference course | gradient descent by hand, play-tennis information gain, regression-tree variance reduction, one AdaBoost round, XGBoost similarity and gain, silhouette, isolation-forest score, SVM margins, PCA projection variance, correlation filter and class weights | notes 02–04, 07–11 |
 | 22 | [interview_qa_2020_checks](22_interview_qa_2020_checks.py) | 2020 interview compilation | entropy, imbalance vs accuracy, AUROC as ranking, bias-variance vs degree, learning curves, distances, Box-Cox, association rules, item-based collaborative filtering, forest size vs depth, ridge vs lasso, GD variants | [2020 interview Q&A](../interview/interview_qa_2020_pdf.md) |
+| 23 | [from_scratch_ml_checks](23_from_scratch_ml_checks.py) | interview coding | gradient descent for linear and ridge regression, logistic GD, Gini/entropy stump, K-means, KNN, stable softmax and cross-entropy, precision/recall/F1, ROC-AUC, bootstrap CI, ECE | [from-scratch coding](../interview_coding_from_scratch.md) |
+| 24 | [feature_engineering_pipeline](24_feature_engineering_pipeline.py) | feature engineering | leakage-free `ColumnTransformer` + `Pipeline` on mixed numeric, categorical and text features, missing indicators, naive vs out-of-fold target encoding, `TimeSeriesSplit` | [feature engineering](../notes/feature-engineering.md) |
 
 Run them all:
 
 ```bash
 for f in code/[0-9]*.py; do echo "== $f"; python "$f"; done
 ```
+
+Every script starts with two comment lines: `# Demonstrates:` (what it shows) and `# Note:` (the note it belongs to).

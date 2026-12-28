@@ -1,3 +1,5 @@
+# Demonstrates: regression diagnostics: outliers, leverage, Cook's distance, heteroskedasticity, VIF, confounding and interactions.
+# Note: notes/14-regression-inference-and-diagnostics.md
 """Regression diagnostics: outliers, leverage, influence, heteroskedasticity,
 multicollinearity (VIF), confounding and interactions.
 

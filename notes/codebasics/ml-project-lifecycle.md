@@ -1,5 +1,7 @@
 # ML Project Lifecycle
 
+**Run it:** [`code/24`](../../code/24_feature_engineering_pipeline.py) for leakage-free preparation and [`code/16`](../../code/16_sampling_leakage_experiments.py) for sampling and leakage.
+
 Source: codebasics.io Takeaways – ML Project Life Cycle.  
 **Industrial relevance added:** real-world practices, common pitfalls, and what actually matters in production.
 

@@ -1,3 +1,5 @@
+# Demonstrates: bias-variance by simulation, bootstrap CI for a metric, and target shuffling.
+# Note: notes/12-metrics-and-validation.md and notes/overfitting-underfitting.md
 """Bias-variance by simulation, bootstrap CI for a model metric, and target
 shuffling to see how much "signal" a flexible model finds in pure noise.
 

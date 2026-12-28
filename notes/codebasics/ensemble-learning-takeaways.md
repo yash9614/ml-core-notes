@@ -1,5 +1,7 @@
 # Ensemble Learning – Key Takeaways
 
+**Run it:** [`code/10`](../../code/10_trees_bagging_random_forest.py), [`code/11`](../../code/11_boosting.py) and [`code/18`](../../code/18_tree_pruning_and_boosting_details.py).
+
 Source: codebasics.io Takeaways – Ensemble Learning.  
 **Industrial relevance and practical patterns added.**
 

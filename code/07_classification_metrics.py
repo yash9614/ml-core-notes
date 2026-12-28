@@ -1,3 +1,5 @@
+# Demonstrates: confusion matrix, precision/recall, ROC and AUC by hand, lift, and threshold choice.
+# Note: notes/12-metrics-and-validation.md
 """Evaluating classifiers: confusion matrix, recall/specificity/precision,
 ROC and AUC by hand, lift by decile, and threshold choice.
 

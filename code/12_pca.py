@@ -1,3 +1,5 @@
+# Demonstrates: PCA by eigen-decomposition, SVD and sklearn, with explained variance and loadings.
+# Note: notes/11-anomaly-and-pca.md
 """PCA three ways: eigen-decomposition of the covariance matrix, SVD of the
 centred data, and sklearn. Explained variance, loadings, and PCA before a model.
 

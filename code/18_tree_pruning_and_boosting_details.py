@@ -1,3 +1,5 @@
+# Demonstrates: cost-complexity pruning, leaf-size limits, bagging vs boosting, and XGBoost-style search.
+# Note: notes/08-decision-trees.md and notes/09-ensembles.md
 """Tree and ensemble details: cost-complexity pruning chosen by CV,
 leaf-size limits, why trees cannot extrapolate, bagging vs boosting on
 bias and variance, XGBoost-style hyperparameter search and early stopping.

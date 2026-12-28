@@ -1,3 +1,5 @@
+# Demonstrates: ROC vs PR curves, calibration, prior correction after undersampling, cost-based cutoffs and uplift.
+# Note: notes/class-imbalance.md, notes/12-metrics-and-validation.md and notes/21-calibration-cost-multilabel-classical-vs-dl.md
 """Rare classes in practice: ROC vs precision-recall, probability calibration,
 prior correction after undersampling, cost-based cutoffs, and a tiny uplift
 (treatment effect) model.

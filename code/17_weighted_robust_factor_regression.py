@@ -1,3 +1,5 @@
+# Demonstrates: weighted and robust regression, robust SEs, factor coding, interactions and collinearity.
+# Note: notes/14-regression-inference-and-diagnostics.md
 """Regression details: weighted least squares, robust regression, robust
 standard errors, factor coding (reference vs deviation), consolidating a
 high-cardinality factor, interactions and correlated predictors.

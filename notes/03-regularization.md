@@ -12,14 +12,18 @@ from sklearn.preprocessing import PolynomialFeatures
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
 
-poly = PolynomialFeatures(degree=3)
-X_poly = poly.fit_transform(X)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=5)
 
-X_train, X_test, y_train, y_test = train_test_split(X_poly, y, test_size=0.25, random_state=5)
+poly = PolynomialFeatures(degree=3)
+X_train_poly = poly.fit_transform(X_train)
+X_test_poly = poly.transform(X_test)
+
 model = LinearRegression()
-model.fit(X_train, y_train)
-print(model.score(X_test, y_test))
+model.fit(X_train_poly, y_train)
+print(model.score(X_test_poly, y_test))
 ```
+
+Split first, then expand. `PolynomialFeatures` only records the number of input columns, so fitting it before the split is usually harmless, but the habit matters: scalers, imputers and encoders do learn statistics from the data, and expanding inside a `Pipeline` keeps every step on the training side.
 
 Degree too high memorizes the sample. Use a validation curve on the degree, not the training $R^2$.
 
@@ -44,21 +48,24 @@ from sklearn.linear_model import Ridge, Lasso
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
 
-scaler = StandardScaler()
-X_scaled = scaler.fit_transform(X)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
 
-X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.25, random_state=42)
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)  # learn mean and SD from training rows only
+X_test_scaled = scaler.transform(X_test)        # apply the training statistics to the test rows
 
 ridge = Ridge(alpha=1.0)
-ridge.fit(X_train, y_train)
-print("Ridge R²:", ridge.score(X_test, y_test))
+ridge.fit(X_train_scaled, y_train)
+print("Ridge R²:", ridge.score(X_test_scaled, y_test))
 print("Ridge coefs:", ridge.coef_)
 
 lasso = Lasso(alpha=0.1)
-lasso.fit(X_train, y_train)
-print("Lasso R²:", lasso.score(X_test, y_test))
+lasso.fit(X_train_scaled, y_train)
+print("Lasso R²:", lasso.score(X_test_scaled, y_test))
 print("Lasso coefs (zeros show feature selection):", lasso.coef_)
 ```
+
+Scaling before the split (`scaler.fit_transform(X)` on all rows) lets test rows influence the mean and standard deviation, which is leakage. A `Pipeline([("scaler", StandardScaler()), ("ridge", Ridge())])` does the split-safe version automatically inside cross-validation.
 
 ## From the book: Practical Statistics for Data Scientists, ch. 4 and 6
 

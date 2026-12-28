@@ -1,5 +1,7 @@
 # ML landscape
 
+**Run it:** [`code/22`](../code/22_interview_qa_2020_checks.py) checks related foundations claims (parametric vs non-parametric, distances, entropy).
+
 Source: `2-Typesof+ML+technqiues.pdf`, `instance+based+vs+model+absed+learning.pdf`.
 
 ## The three settings

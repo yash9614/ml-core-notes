@@ -1,3 +1,5 @@
+# Demonstrates: worked examples from the reference course, recomputed from scratch and checked against libraries.
+# Note: notes 02-04 and 07-11
 """Worked examples taken from the Krish Naik ML course materials in
 yash9614/Nrish_Karik_SataDience/ML (handwritten PDFs and practical notebooks),
 recomputed from scratch and checked against scikit-learn / SciPy where possible.

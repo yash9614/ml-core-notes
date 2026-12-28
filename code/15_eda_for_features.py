@@ -1,3 +1,5 @@
+# Demonstrates: EDA for features: robust summaries, outliers, skew, transforms and correlation traps.
+# Note: docs/book_notes/practical_statistics_for_data_scientists/01-eda-for-features.md
 """EDA for features: robust statistics, outliers, skew and transforms, QQ check,
 correlation traps, 2-D binning and contingency tables.
 

@@ -1,3 +1,5 @@
+# Demonstrates: model selection by stepwise AIC, k-fold cross-validation, RidgeCV and LassoCV.
+# Note: notes/03-regularization.md
 """Model selection: stepwise by AIC, k-fold cross-validation, Ridge/Lasso.
 
 Book: ch. 4 (model selection and stepwise regression, cross-validation) and

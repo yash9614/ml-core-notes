@@ -10,7 +10,7 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 
 | What | Where | Count |
 |---|---|---|
-| Topic notes | [notes/](notes/) | 20 numbered + 3 extra + 7 codebasics |
+| Topic notes | [notes/](notes/) | 21 numbered + 5 extra + 7 codebasics (33 Markdown notes) |
 | Book chapter notes (Practical Statistics for Data Scientists) | [docs/book_notes/](docs/book_notes/practical_statistics_for_data_scientists/README.md) | 7 chapter notes + index + revision points |
 | Study roadmap | [ROADMAP.md](ROADMAP.md) | 11 stages, 3 paths |
 | Must-know concepts | [docs/MUST_KNOW_CONCEPTS.md](docs/MUST_KNOW_CONCEPTS.md) | 60 |
@@ -18,16 +18,18 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | Worked numerical examples | [docs/WORKED_EXAMPLES.md](docs/WORKED_EXAMPLES.md) | 15 |
 | Important maths | [docs/ML_MATH.md](docs/ML_MATH.md) | 19 sections |
 | Highlighted formulas | [formulae.md](formulae.md) | quick sheet |
-| Interview questions | [interview/](interview/) | 9 banks, incl. 88 + 116 book questions, 100 flashcards, and 110 new stats, ML and case questions |
-| Runnable scripts | [code/](code/README.md) | 22 (offline, built-in or synthetic data) |
-| Mermaid diagrams | book notes, ML_MATH, roadmap, comparison, must-know mind map, notes 14 and 16 | 13 |
+| Interview questions | [interview/](interview/) | 10 banks, incl. 88 + 116 book questions, 100 flashcards, and 110 new stats, ML and case questions |
+| Runnable scripts | [code/](code/README.md) | 24 (offline, built-in or synthetic data) |
+| Mermaid diagrams | book notes, ML_MATH, roadmap, comparison, must-know mind map, notes 14, 16 and 17, three interview banks, and [visual diagrams](VISUAL_DIAGRAMS.md) | 22 |
+| Interview prep pages | [master Q&A index](INTERVIEW_QA_MASTER_INDEX.md), [gotchas](INTERVIEW_GOTCHAS.md), [from-scratch coding](interview_coding_from_scratch.md), [30-minute mocks](mock_interviews_30min.md) | 35 canonical answers, 10 coding problems, 4 mock sets |
+| Glossary and diagrams | [GLOSSARY.md](GLOSSARY.md), [VISUAL_DIAGRAMS.md](VISUAL_DIAGRAMS.md) | 86 terms, 5 diagrams |
 
 ## How to use this
 
 1. Read the note for one algorithm.
 2. Glance at the highlighted formulas in [formulae.md](formulae.md), and the derivations in [docs/ML_MATH.md](docs/ML_MATH.md).
 3. Answer the interview questions out loud before looking at the short answers.
-4. Read the coding concepts in [notes/13-coding-concepts.md](notes/13-coding-concepts.md) and implement the primitives in [interview/coding_questions.md](interview/coding_questions.md).
+4. Read the coding concepts in [notes/13-coding-concepts.md](notes/13-coding-concepts.md) and implement the primitives in [interview/coding_questions.md](interview/coding_questions.md) and the [from-scratch ML problems](interview_coding_from_scratch.md).
 5. Run the matching script in [code/](code/README.md) and change one parameter to see what moves.
 6. Do the linked Kaggle problem. The point is the split, metric, and error analysis, not the leaderboard.
 7. Only then open the matching notebook in the course dump.
@@ -60,6 +62,8 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | Production ML, feature stores, monitoring | [notes/18-production-ml-and-monitoring.md](notes/18-production-ml-and-monitoring.md) | industrial practices |
 | Causal inference and uplift modeling | [notes/19-causal-inference-and-uplift.md](notes/19-causal-inference-and-uplift.md) | beyond pure prediction |
 | Time series basics for classical ML | [notes/20-time-series-basics-for-ml.md](notes/20-time-series-basics-for-ml.md) | leakage-safe feature engineering |
+| Calibration, cost-sensitive thresholds, multi-label, classical ML vs deep learning | [notes/21-calibration-cost-multilabel-classical-vs-dl.md](notes/21-calibration-cost-multilabel-classical-vs-dl.md) | applied evaluation topics |
+| Feature engineering (target/frequency encoding, interactions, missing indicators, mixed types) | [notes/feature-engineering.md](notes/feature-engineering.md) | leakage-free preprocessing |
 | Coding concepts (stable softmax, BCE, cosine, LoRA, …) | [notes/13-coding-concepts.md](notes/13-coding-concepts.md) | from coding questions |
 | Interview bank (conceptual) | [interview/questions.md](interview/questions.md) | all of the above |
 | Interview bank (coding) | [interview/coding_questions.md](interview/coding_questions.md) | top-k cosine, stable softmax, BCE, top-k accuracy, Gini stump, LoRA, logistic GD, confusion matrix, cross-entropy |
@@ -71,7 +75,13 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | ML interview Q&A, advanced round (38) | [interview/ml_interview_qa_advanced.md](interview/ml_interview_qa_advanced.md) | missing data, leakage, calibration, ensembles, PCA, feature selection, CV variants, metrics |
 | Case-study interview Q&A (12 cases + 8 Spot-the-Bug) | [interview/case_study_interview_qa.md](interview/case_study_interview_qa.md) | product and debugging cases, S13–S20 |
 | Interview Q&A from a 2020 compilation (54) | [interview/interview_qa_2020_pdf.md](interview/interview_qa_2020_pdf.md) | recommenders, association rules, deployment, scale, corrections to the 2020 answers |
-| Runnable scripts (22) | [code/README.md](code/README.md) | book ch. 1–7, reference-course examples, interview checks |
+| Runnable scripts (24) | [code/README.md](code/README.md) | book ch. 1–7, reference-course examples, interview checks, from-scratch ML, feature engineering |
+| Master interview Q&A index (35 canonical answers) | [INTERVIEW_QA_MASTER_INDEX.md](INTERVIEW_QA_MASTER_INDEX.md) | map of all 10 interview banks |
+| Interview gotchas | [INTERVIEW_GOTCHAS.md](INTERVIEW_GOTCHAS.md) | leakage, validation, imbalance, importance, fit, calibration traps |
+| From-scratch coding problems (10) | [interview_coding_from_scratch.md](interview_coding_from_scratch.md) | NumPy implementations with expected outputs |
+| 30-minute mock interviews (4 sets) | [mock_interviews_30min.md](mock_interviews_30min.md) | timed sets with answer keys and rubric |
+| Glossary (86 terms) | [GLOSSARY.md](GLOSSARY.md) | A–Z one-line definitions linked to notes |
+| Visual diagrams (5) | [VISUAL_DIAGRAMS.md](VISUAL_DIAGRAMS.md) | bias–variance, ROC vs PR, trees and ensembles, splits and leakage, ridge vs lasso |
 | Study roadmap | [ROADMAP.md](ROADMAP.md) | stage-by-stage route through this repo |
 | Must-know concepts (60) | [docs/MUST_KNOW_CONCEPTS.md](docs/MUST_KNOW_CONCEPTS.md) | revision list with links |
 | Algorithm comparison | [docs/ML_ALGORITHM_COMPARISON.md](docs/ML_ALGORITHM_COMPARISON.md) | decision flowchart and side-by-side tables |
@@ -126,3 +136,20 @@ These stay in the old repo for now. Small, self-contained scripts for the book's
 ## Suggested order
 
 Metrics first if you already know the model names. Otherwise: linear regression, logistic regression, decision trees, ensembles, then KNN, Naive Bayes, SVM, clustering, anomaly detection, PCA. Finish with the coding concepts and implementations. The full stage-by-stage route is in [ROADMAP.md](ROADMAP.md). For the book track: regression diagnostics (14), discriminant analysis (15), then model-based clustering (16), and close with [docs/ML_MATH.md](docs/ML_MATH.md) and the [book interview questions](interview/book_ml_questions.md). After the core curriculum, read the production, causal, and time-series notes (18–20).
+
+## Interview prep shortcuts
+
+- [Master interview Q&A index](INTERVIEW_QA_MASTER_INDEX.md): every bank mapped by topic, plus 35 canonical short answers.
+- [Interview gotchas](INTERVIEW_GOTCHAS.md): leakage, validation, imbalance, importance, overfitting and calibration traps.
+- [From-scratch coding problems](interview_coding_from_scratch.md): 10 classic implementations, verified by [`code/23`](code/23_from_scratch_ml_checks.py).
+- [30-minute mock interviews](mock_interviews_30min.md): 4 timed sets with answer keys and a scoring rubric.
+- [Glossary](GLOSSARY.md) and [visual diagrams](VISUAL_DIAGRAMS.md) for quick revision.
+
+## Related repositories
+
+This repo is the classical machine learning hub. For neighbouring topics, use:
+
+- [yash9614/st_aats1](https://github.com/yash9614/st_aats1): statistics foundations (EDA, probability, inference, A/B testing, regression inference).
+- [yash9614/lear_deepintodl](https://github.com/yash9614/lear_deepintodl): neural networks and deep learning.
+- [yash9614/generative-ai-learning-path](https://github.com/yash9614/generative-ai-learning-path): applied generative AI, LLMs and RAG.
+- [yash9614/agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path): agentic AI systems, LangGraph, tools and MCP.

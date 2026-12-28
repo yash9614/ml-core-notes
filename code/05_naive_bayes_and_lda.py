@@ -1,3 +1,5 @@
+# Demonstrates: naive Bayes by hand and with sklearn, and linear vs quadratic discriminant analysis.
+# Note: notes/06-naive-bayes.md and notes/15-discriminant-analysis.md
 """Naive Bayes on categorical predictors (by hand and with sklearn) and
 linear discriminant analysis (LDA).
 

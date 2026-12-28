@@ -1,5 +1,7 @@
 # Model Evaluation & Fine-Tuning – Key Takeaways
 
+**Run it:** [`code/07`](../../code/07_classification_metrics.py) and [`code/03`](../../code/03_model_selection_cv.py).
+
 Source: codebasics.io Takeaways – Model Evaluation & Fine Tuning.  
 **Industrial relevance and practical patterns added.**
 
@@ -90,7 +92,7 @@ print("Best params:", search.best_params_)
 - MSE: penalizes large errors.  
 - RMSE: same units as target, easier to interpret.  
 - MAE: robust to outliers.  
-- \( R^2 \): proportion of variance explained.  
+- $ R^2 $: proportion of variance explained.  
 - MAPE / business-specific error when relative error matters.
 
 **Industrial relevance**:  

@@ -27,6 +27,15 @@ If each class is multivariate normal with its **own mean but a shared covariance
 | Parameters | few (one covariance) | many (one per class) | $p + 1$ | per-feature, per-class |
 | Strength | stable on small data, gives low-dimensional projection | flexible | robust, interpretable odds | fast, works with categoricals |
 
+**Key formulas.**
+
+- LDA discriminant score for class $c$: $\delta_c(x) = x^\top \Sigma^{-1} \mu_c - \tfrac{1}{2}\mu_c^\top \Sigma^{-1} \mu_c + \ln \pi_c$; assign $x$ to the class with the largest $\delta_c(x)$.
+- Because $\Sigma$ is shared, the quadratic term $x^\top\Sigma^{-1}x$ cancels between classes, so the boundary $\delta_1(x) = \delta_0(x)$ is linear.
+- QDA uses $\Sigma_c$ per class: $\delta_c(x) = -\tfrac{1}{2}\ln|\Sigma_c| - \tfrac{1}{2}(x-\mu_c)^\top \Sigma_c^{-1}(x-\mu_c) + \ln\pi_c$, which leaves a quadratic boundary.
+- Pooled covariance: $S_W = \sum_c \sum_{i \in c} (x_i - \mu_c)(x_i - \mu_c)^\top$.
+
+See also: [ML_MATH §10](../docs/ML_MATH.md#10-naive-bayes-and-discriminant-analysis), [statistics foundations](https://github.com/yash9614/st_aats1).
+
 ## When to use it
 
 - Small data with roughly normal, continuous predictors: LDA is stable because it estimates only one covariance matrix.
