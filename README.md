@@ -12,7 +12,7 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 
 | What | Where | Count |
 |---|---|---|
-| Topic notes | [notes/](notes/) | 21 numbered + 5 extra + 7 codebasics (33 Markdown notes) |
+| Topic notes | [notes/](notes/) | 22 numbered + 5 extra + 7 codebasics (34 Markdown notes) |
 | Book chapter notes (Practical Statistics for Data Scientists) | [docs/book_notes/](docs/book_notes/practical_statistics_for_data_scientists/README.md) | 7 chapter notes + index + revision points |
 | Study roadmap | [ROADMAP.md](ROADMAP.md) | 11 stages, 3 paths |
 | Must-know concepts | [docs/MUST_KNOW_CONCEPTS.md](docs/MUST_KNOW_CONCEPTS.md) | 60 |
@@ -65,6 +65,7 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | Causal inference and uplift modeling | [notes/19-causal-inference-and-uplift.md](notes/19-causal-inference-and-uplift.md) | beyond pure prediction |
 | Time series basics for classical ML | [notes/20-time-series-basics-for-ml.md](notes/20-time-series-basics-for-ml.md) | leakage-safe feature engineering |
 | Calibration, cost-sensitive thresholds, multi-label, classical ML vs deep learning | [notes/21-calibration-cost-multilabel-classical-vs-dl.md](notes/21-calibration-cost-multilabel-classical-vs-dl.md) | applied evaluation topics |
+| **MLOps for data scientists** (project structure, FastAPI+Docker, MLflow, CI/CD, monitoring) | [notes/22-mlops-for-data-scientists.md](notes/22-mlops-for-data-scientists.md) | practical production path |
 | **Feature engineering deep dive** (target encoding and smoothing, frequency encoding, interactions, missing indicators, mixed types, datetime features, encoding matrix, scaling) | [notes/feature-engineering.md](notes/feature-engineering.md) | leakage-free preprocessing, with [`code/24`](code/24_feature_engineering_pipeline.py) |
 | Coding concepts (stable softmax, BCE, cosine, LoRA, …) | [notes/13-coding-concepts.md](notes/13-coding-concepts.md) | from coding questions |
 | Interview bank (conceptual) | [interview/questions.md](interview/questions.md) | all of the above |
@@ -137,7 +138,7 @@ These stay in the old repo for now. Small, self-contained scripts for the book's
 
 ## Suggested order
 
-Metrics first if you already know the model names. Otherwise: linear regression, logistic regression, decision trees, ensembles, then KNN, Naive Bayes, SVM, clustering, anomaly detection, PCA. Finish with the coding concepts and implementations. The full stage-by-stage route is in [ROADMAP.md](ROADMAP.md). For the book track: regression diagnostics (14), discriminant analysis (15), then model-based clustering (16), and close with [docs/ML_MATH.md](docs/ML_MATH.md) and the [book interview questions](interview/book_ml_questions.md). After the core curriculum, read the production, causal, and time-series notes (18–20).
+Metrics first if you already know the model names. Otherwise: linear regression, logistic regression, decision trees, ensembles, then KNN, Naive Bayes, SVM, clustering, anomaly detection, PCA. Finish with the coding concepts and implementations. The full stage-by-stage route is in [ROADMAP.md](ROADMAP.md). For the book track: regression diagnostics (14), discriminant analysis (15), then model-based clustering (16), and close with [docs/ML_MATH.md](docs/ML_MATH.md) and the [book interview questions](interview/book_ml_questions.md). After the core curriculum, read the production, causal, and time-series notes (18–20). The practical MLOps path is in [notes/22-mlops-for-data-scientists.md](notes/22-mlops-for-data-scientists.md).
 
 ## Interview prep shortcuts
 
