@@ -65,7 +65,7 @@ flowchart LR
 - [ML interview Q&A, advanced round](interview/ml_interview_qa_advanced.md): 38 answered ML questions
 - [Case-study interview Q&A](interview/case_study_interview_qa.md): 12 cases + Spot-the-Bug S13–S20
 - [Interview Q&A from a 2020 compilation](interview/interview_qa_2020_pdf.md): 54 answered ML questions, with corrections
-- [Interview Q&A from a 100-question ML compilation](interview/interview_qa_100_pdf.md): 36 new answered questions, plus links to existing answers for the rest
+- [Interview Q&A from a 100-question ML compilation](interview/interview_qa_100_pdf.md): 38 new answered questions, plus links to existing answers for the rest
 
 ## Three paths
 

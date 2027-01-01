@@ -1,6 +1,6 @@
 # Interview Q&A from a 100-question ML compilation
 
-The source is a compilation titled "100 Machine Learning Interview Questions and Answers", numbered 1–100. Of those 100 questions, **61 were already answered** elsewhere in this repo. The other 39 source questions are answered here as **36 new questions**, because 3 of them repeat another question in the same source. Every source question is traceable: new answers cite their PDF number, and the [coverage map](#already-covered-elsewhere) links the rest.
+The source is a compilation titled "100 Machine Learning Interview Questions and Answers", numbered 1–100. Of those 100 questions, **59 were already answered** elsewhere in this repo. The other 41 source questions are answered here as **38 new questions**, because 3 of them repeat another question in the same source. A review pass moved PDF questions 60 and 81 out of the coverage map, because the answers previously linked for them did not actually answer those questions. Every source question is traceable: new answers cite their PDF number, and the [coverage map](#already-covered-elsewhere) links the rest.
 
 Answers are rewritten in our own words and are meant to take about 30–60 seconds to say aloud. Where the source is wrong, the correction appears either under **Correction** in the new answer or in the coverage map. **Tags:** [Conceptual] · [Numerical] · [Coding] · [Case].
 
@@ -13,6 +13,7 @@ Answers are rewritten in our own words and are meant to take about 30–60 secon
 | [Models, training and evaluation](#models-training-and-evaluation) | H17–H26 | 10 |
 | [Neural networks and probabilistic models](#neural-networks-and-probabilistic-models) | H27–H32 | 6 |
 | [Sequence learning](#sequence-learning) | H33–H36 | 4 |
+| [Promoted from the coverage map](#promoted-from-the-coverage-map) | H37–H38 | 2 |
 
 ## Foundations and learning theory
 
@@ -154,7 +155,7 @@ See [20 time series basics](../notes/20-time-series-basics-for-ml.md).
 
 <details><summary>Answer</summary>
 
-For a square matrix $A$, a non-zero vector $v$ is an **eigenvector** if multiplying by $A$ only scales it: $Av = \lambda v$. The scalar $\lambda$ is its **eigenvalue**. Eigenvectors need not have unit length, although they are commonly normalised; if $v$ is an eigenvector, so is any non-zero multiple of it. In PCA, the eigenvectors of the covariance matrix give the principal directions, and the eigenvalues give the variance along them.
+For a square matrix $A$, a non-zero vector $v$ is an **eigenvector** if multiplying by $A$ only scales it: $Av = \lambda v$. The scalar $\lambda$ is its **eigenvalue**, and it may be negative, which reverses the direction. Eigenvectors need not have unit length, although they are commonly normalised; if $v$ is an eigenvector, so is any non-zero multiple of it. In PCA, the eigenvectors of the covariance matrix give the principal directions, and the eigenvalues give the variance along them.
 
 **Correction:** the source says eigenvectors are necessarily unit vectors. Unit length is only a convention.
 
@@ -228,7 +229,7 @@ It depends on what "performance" means, so clarify first. Accuracy is one predic
 
 <details><summary>Answer</summary>
 
-Ordinary least squares is optimal when the residual sum of squares is minimised. The gradient is then zero, which gives the normal equations $X^\top(y-Xw)=0$: residuals are orthogonal to every feature column, including the intercept. You can solve this directly (normally by a stable method such as QR or SVD), or use gradient descent and stop when the gradient or the improvement in loss becomes very small. For a model with an intercept, the same solution also maximises training $R^2$. A regularised model instead minimises the penalised objective.
+Ordinary least squares is optimal when the residual sum of squares is minimised. The gradient is then zero, which gives the normal equations $X^\top(y-Xw)=0$: residuals are orthogonal to every feature column, including the intercept. You can solve this directly (normally by a stable method such as QR or SVD), or use gradient descent and stop when the gradient or the improvement in loss becomes very small. For a model with an intercept, and the usual definition $R^2 = 1 - \text{RSS}/\text{TSS}$, the same solution also maximises training $R^2$, because the total sum of squares does not depend on the fit. A regularised model instead minimises the penalised objective.
 
 *Source: PDF question 53.*
 
@@ -421,14 +422,38 @@ The categories overlap; for example, translation can be viewed as conditional se
 
 </details>
 
+## Promoted from the coverage map
+
+These two source questions were previously listed as already covered, but the linked answers only touched a related topic. They are answered here.
+
+### H37. What are some business applications of supervised learning? [Conceptual]
+
+<details><summary>Answer</summary>
+
+Supervised learning is used when past examples have labels. Common business uses include credit-risk scoring and fraud detection, email spam filtering, customer-churn prediction, demand or price forecasting, diagnosis support, and sentiment classification of reviews or tickets. Classification predicts a category, such as fraud or not fraud; regression predicts a number, such as next month's demand. A good answer names the label and the decision the prediction supports.
+
+*Source: PDF question 60.*
+
+</details>
+
+### H38. What is a classifier in machine learning? [Conceptual]
+
+<details><summary>Answer</summary>
+
+A classifier is a supervised model that assigns an input to one of a fixed set of classes, or to several classes in a multi-label problem. It learns from labelled examples and predicts the class of a new example, often by turning a score or probability into a label with a threshold. Examples are logistic regression, naive Bayes, KNN, SVMs, decision trees and neural networks. An email filter that labels a message as spam or not spam is a classifier.
+
+*Source: PDF question 81.*
+
+</details>
+
 ## Already covered elsewhere
 
-These 61 source questions link to existing answers. The final three rows are repeats within the source itself.
+These 59 source questions link to existing answers. The final three rows are repeats within the source itself.
 
 | PDF # | Topic | Answer | Note on the source |
 |---|---|---|---|
 | 3 | Kernel trick in SVM | [I10. What is a kernel in SVM?](codebasics_interview_qa_answers.md#i10-what-is-a-kernel-in-svm) | — |
-| 4 | Cross-validation techniques | [M25. Cross-validation variants — when do you use each?](ml_interview_qa_advanced.md#validation-tuning-and-metrics) | — |
+| 4 | Cross-validation techniques | [M25. Cross-validation variants — when do you use each?](ml_interview_qa_advanced.md#validation-tuning-and-metrics); [types of cross-validation](../notes/12-metrics-and-validation.md#from-the-reference-course-types-of-cross-validation) | M25 does not name the holdout method. The metrics note lists holdout, K-fold, leave-one-out, stratified K-fold and time-series CV. Leave-p-out leaves out $p$ rows; leave-one-out is the case $p=1$. |
 | 5 | Bagging vs boosting | [master index: 18. Bagging vs boosting](../INTERVIEW_QA_MASTER_INDEX.md#18-bagging-vs-boosting-conceptual) | The source's distinction is oversimplified: boosting usually combines the same type of learner (often trees), mainly reduces bias but can also affect variance, and bagging mainly reduces variance. |
 | 6 | SVM kernels | [I10. What is a kernel in SVM?](codebasics_interview_qa_answers.md#i10-what-is-a-kernel-in-svm) | — |
 | 7 | Out-of-bag error | [book: What is out-of-bag error, and why is it nearly free?](book_ml_questions.md#ch-6-statistical-machine-learning) | The source abbreviates out-of-bag as "OBB"; the standard abbreviation is **OOB**. |
@@ -440,21 +465,21 @@ These 61 source questions link to existing answers. The final three rows are rep
 | 13 | L1 vs L2 regularisation | [master index: 6. L1 vs L2 regularisation](../INTERVIEW_QA_MASTER_INDEX.md#6-l1-vs-l2-regularisation-conceptual) | The source says ridge uses L1. Ridge uses **L2**; lasso uses L1. |
 | 15 | F1 score | [master index: 13. Precision, recall and F1](../INTERVIEW_QA_MASTER_INDEX.md#13-precision-recall-and-f1-numerical) | — |
 | 16 | Type I and type II errors | [round 2: What are type 1 and type 2 errors, and what is power?](book_ml_questions_round2.md#sampling-leakage-and-experiments) | — |
-| 17 | ROC curve | [P42. What is the relationship between true positive rate and recall?](interview_qa_2020_pdf.md#p42-what-is-the-relationship-between-true-positive-rate-and-recall); [master index: 15. ROC-AUC vs PR-AUC](../INTERVIEW_QA_MASTER_INDEX.md#15-roc-auc-vs-pr-auc-conceptual) | — |
+| 17 | ROC curve | [ROC curve and AUC](../notes/codebasics/model-evaluation-fine-tuning.md#roc-curve--auc); [P42. What is the relationship between true positive rate and recall?](interview_qa_2020_pdf.md#p42-what-is-the-relationship-between-true-positive-rate-and-recall) | The earlier links named the axes but did not explain that the curve is traced by moving the classification threshold. |
 | 21 | Selecting important variables | [M22. Filter, wrapper and embedded feature selection?](ml_interview_qa_advanced.md#dimensionality-reduction-and-feature-selection) | — |
 | 23 | Overfitting | [master index: 2. Overfitting vs underfitting: how do you tell?](../INTERVIEW_QA_MASTER_INDEX.md#2-overfitting-vs-underfitting-how-do-you-tell-conceptual) | — |
-| 24 | Standard deviation and variance | [ST2. Standard deviation vs variance vs standard error?](statistics_interview_qa.md#descriptive-statistics-and-distributions) | — |
+| 24 | Standard deviation and variance | [ST2. Standard deviation vs variance vs standard error?](statistics_interview_qa.md#descriptive-statistics-and-distributions); [master index: 1. Bias–variance tradeoff](../INTERVIEW_QA_MASTER_INDEX.md#1-biasvariance-tradeoff-conceptual) | The source uses "variance" for model variance, the sensitivity of a fitted model to the training sample, as well as for spread of the data. ST2 covers the statistical spread; the bias–variance answer covers model variance. |
 | 26 | Bias | [B6. What is bias?](codebasics_interview_qa_answers.md#b6-what-is-bias); [ST13. What are common sampling biases?](statistics_interview_qa.md#sampling-estimation-and-confidence-intervals) | — |
 | 27 | Types of machine learning | [B1. What is Machine Learning?](codebasics_interview_qa_answers.md#b1-what-is-machine-learning) | — |
 | 28 | Classification vs regression | [B3. Classification vs regression](codebasics_interview_qa_answers.md#b3-classification-vs-regression) | — |
 | 29 | Confusion matrix | [B10. Purpose of a confusion matrix](codebasics_interview_qa_answers.md#b10-purpose-of-a-confusion-matrix) | — |
 | 30 | Handling high variance | [master index: 2. Overfitting vs underfitting: how do you tell?](../INTERVIEW_QA_MASTER_INDEX.md#2-overfitting-vs-underfitting-how-do-you-tell-conceptual) | — |
 | 32 | Corrupted or missing values | [M1. What are MCAR, MAR and MNAR?](ml_interview_qa_advanced.md#data-preparation-and-leakage); [M2. Mean imputation vs median vs model-based imputation?](ml_interview_qa_advanced.md#data-preparation-and-leakage); [M3. Why add a missing-indicator column?](ml_interview_qa_advanced.md#data-preparation-and-leakage) | — |
-| 35 | Entropy vs information gain | [P27. What are the steps in building a decision tree?](interview_qa_2020_pdf.md#p27-what-are-the-steps-in-building-a-decision-tree); [master index: 20. Gini vs entropy](../INTERVIEW_QA_MASTER_INDEX.md#20-gini-vs-entropy-numerical) | — |
+| 35 | Entropy vs information gain | [entropy and information gain](../notes/08-decision-trees.md#entropy-and-information-gain); [master index: 20. Gini vs entropy](../INTERVIEW_QA_MASTER_INDEX.md#20-gini-vs-entropy-numerical) | The earlier P27 link only mentions information gain as the impurity drop. The decision-tree note defines both entropy and information gain, with a worked split. |
 | 36 | SGD vs gradient descent | [P19. Batch gradient descent vs stochastic gradient descent](interview_qa_2020_pdf.md#p19-batch-gradient-descent-vs-stochastic-gradient-descent) | — |
 | 37 | Gini impurity vs entropy | [master index: 20. Gini vs entropy](../INTERVIEW_QA_MASTER_INDEX.md#20-gini-vs-entropy-numerical) | In the source table, Gini is described as more complex than entropy; Gini is actually cheaper because it has no logarithm. Gini is the chance that two labels drawn independently from the node's class distribution disagree, and the stated ranges apply to binary classification. |
 | 39 | Ensemble learning | [A2. Overfitting decision tree; ensembles and feature importance](codebasics_interview_qa_answers.md#a2-overfitting-decision-tree-ensembles-and-feature-importance); [master index: 18. Bagging vs boosting](../INTERVIEW_QA_MASTER_INDEX.md#18-bagging-vs-boosting-conceptual) | — |
-| 40 | Collinearity and multicollinearity | [master index: 31. Multicollinearity and VIF](../INTERVIEW_QA_MASTER_INDEX.md#31-multicollinearity-and-vif-numerical) | — |
+| 40 | Collinearity and multicollinearity | [master index: 31. Multicollinearity and VIF](../INTERVIEW_QA_MASTER_INDEX.md#31-multicollinearity-and-vif-numerical) | The linked answer explains multicollinearity and its effect on coefficients, but does not separate the two words. Collinearity usually means a strong linear relationship between two predictors; multicollinearity means one predictor is nearly a linear combination of several others. In interviews the terms are often used interchangeably. |
 | 41 | Random forest vs gradient boosting | [module bank: Random Forest vs Gradient Boosting?](questions.md#09-ensembles) | — |
 | 43 | Association rule mining | [P32. What is association rule mining?](interview_qa_2020_pdf.md#p32-what-is-association-rule-mining) | — |
 | 44 | A/B testing | [ST29. How do you design an A/B test?](statistics_interview_qa.md#ab-testing-and-experiments) | — |
@@ -468,24 +493,22 @@ These 61 source questions link to existing answers. The final three rows are rep
 | 57 | Training vs test set | [master index: 4. Train, validation and test sets](../INTERVIEW_QA_MASTER_INDEX.md#4-train-validation-and-test-sets-conceptual) | The train/test table in the source is garbled: the training set is the labelled data used to fit the model, and a labelled test set is used only for final evaluation. A 70/30 split is just one option. |
 | 58 | False positives and false negatives | [P40. False positives and false negatives: which matters more?](interview_qa_2020_pdf.md#p40-false-positives-and-false-negatives-which-matters-more) | — |
 | 59 | Semi-supervised learning | [P2. What is semi-supervised learning?](interview_qa_2020_pdf.md#p2-what-is-semi-supervised-learning) | — |
-| 60 | Business applications of supervised learning | [B1. What is Machine Learning?](codebasics_interview_qa_answers.md#b1-what-is-machine-learning); [B3. Classification vs regression](codebasics_interview_qa_answers.md#b3-classification-vs-regression) | — |
 | 62 | Random forest | [module bank: Why a forest?](questions.md#09-ensembles); [book: How does a random forest differ from plain bagging?](book_ml_questions.md#ch-6-statistical-machine-learning) | A random forest does not select one "best" tree; it aggregates the predictions of all its trees. |
 | 63 | Bias–variance tradeoff | [master index: 1. Bias–variance tradeoff](../INTERVIEW_QA_MASTER_INDEX.md#1-biasvariance-tradeoff-conceptual) | — |
 | 64 | Decision tree pruning | [P28. What is pruning, and how is it done?](interview_qa_2020_pdf.md#p28-what-is-pruning-and-how-is-it-done) | — |
 | 65 | Reduced-error pruning | [P28. What is pruning, and how is it done?](interview_qa_2020_pdf.md#p28-what-is-pruning-and-how-is-it-done) | The source says a subtree is removed if the resulting tree performs worse. Reduced-error pruning keeps a prune only if **validation** error does not increase. |
 | 66 | Decision tree classification | [P27. What are the steps in building a decision tree?](interview_qa_2020_pdf.md#p27-what-are-the-steps-in-building-a-decision-tree) | — |
 | 67 | Logistic regression | [master index: 12. Logistic regression: why log loss, and how are coefficients read?](../INTERVIEW_QA_MASTER_INDEX.md#12-logistic-regression-why-log-loss-and-how-are-coefficients-read-conceptual) | Logistic regression outputs a probability; 0.5 is only a default threshold and should be tuned to the costs of errors. |
-| 68 | Dimensionality reduction methods | [P31. What are unsupervised learning techniques?](interview_qa_2020_pdf.md#p31-what-are-unsupervised-learning-techniques); [M20. PCA vs t-SNE vs UMAP?](ml_interview_qa_advanced.md#dimensionality-reduction-and-feature-selection) | — |
+| 68 | Dimensionality reduction methods | [P31. What are unsupervised learning techniques?](interview_qa_2020_pdf.md#p31-what-are-unsupervised-learning-techniques); [M20. PCA vs t-SNE vs UMAP?](ml_interview_qa_advanced.md#dimensionality-reduction-and-feature-selection); [M22. Filter, wrapper and embedded feature selection?](ml_interview_qa_advanced.md#dimensionality-reduction-and-feature-selection) | The source also lists combining features and removing collinear features, which are feature selection or feature engineering rather than only projection methods. M22 covers dropping redundant features. |
 | 69 | Recommendation system | [P34. What is a recommender system?](interview_qa_2020_pdf.md#p34-what-is-a-recommender-system) | — |
 | 70 | K-nearest neighbours | [master index: 22. KNN: choosing K and why scaling matters](../INTERVIEW_QA_MASTER_INDEX.md#22-knn-choosing-k-and-why-scaling-matters-conceptual); [P4. How is KNN different from K-means?](interview_qa_2020_pdf.md#p4-how-is-knn-different-from-k-means) | — |
 | 71 | Choosing an algorithm for a dataset | [P25. How do you choose a classifier?](interview_qa_2020_pdf.md#p25-how-do-you-choose-a-classifier) | — |
 | 72 | Email spam filter | [P26. How would you design an email spam filter?](interview_qa_2020_pdf.md#p26-how-would-you-design-an-email-spam-filter) | — |
-| 73 | Avoiding overfitting | [master index: 2. Overfitting vs underfitting: how do you tell?](../INTERVIEW_QA_MASTER_INDEX.md#2-overfitting-vs-underfitting-how-do-you-tell-conceptual) | — |
+| 73 | Avoiding overfitting | [master index: 2. Overfitting vs underfitting: how do you tell?](../INTERVIEW_QA_MASTER_INDEX.md#2-overfitting-vs-underfitting-how-do-you-tell-conceptual); [common causes and fixes](../notes/overfitting-underfitting.md#common-causes-and-fixes) | The master-index answer is mainly about diagnosis, although it lists variance fixes. The overfitting note lists regularisation, more data, early stopping, pruning and ensembles. |
 | 74 | Selection bias | [ST13. What are common sampling biases?](statistics_interview_qa.md#sampling-estimation-and-confidence-intervals) | — |
 | 75 | Types of supervised learning | [B3. Classification vs regression](codebasics_interview_qa_answers.md#b3-classification-vs-regression) | — |
 | 78 | Data mining vs machine learning | [P6. What is the difference between data mining and machine learning?](interview_qa_2020_pdf.md#p6-what-is-the-difference-between-data-mining-and-machine-learning) | — |
 | 80 | Uses of unsupervised learning | [P31. What are unsupervised learning techniques?](interview_qa_2020_pdf.md#p31-what-are-unsupervised-learning-techniques) | — |
-| 81 | Classifier | [B3. Classification vs regression](codebasics_interview_qa_answers.md#b3-classification-vs-regression) | — |
 | 85 | Isotonic regression | [M10. Platt scaling vs isotonic regression?](ml_interview_qa_advanced.md#algorithms-in-depth) | — |
 | 98 | Stages of building a model | [B4. What are the ML project steps?](codebasics_interview_qa_answers.md#b4-what-are-the-ml-project-steps) | — |
 | 18 | Deep learning vs machine learning | [H1](#h1-how-are-artificial-intelligence-machine-learning-and-deep-learning-related-conceptual) | Overlaps PDF question 1. |
