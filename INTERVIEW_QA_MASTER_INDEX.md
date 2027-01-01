@@ -8,11 +8,11 @@ Related drill pages: [interview gotchas](INTERVIEW_GOTCHAS.md) · [from-scratch 
 
 ## Contents
 
-- [The 10 Q&A banks at a glance](#the-10-qa-banks-at-a-glance)
+- [The 11 Q&A banks at a glance](#the-11-qa-banks-at-a-glance)
 - [Topic map](#topic-map)
 - [Canonical short answers (35)](#canonical-short-answers-35)
 
-## The 10 Q&A banks at a glance
+## The 11 Q&A banks at a glance
 
 | # | Bank | Questions | Main tags | Best for |
 |---|---|---|---|---|
@@ -26,8 +26,9 @@ Related drill pages: [interview gotchas](INTERVIEW_GOTCHAS.md) · [from-scratch 
 | 8 | [ml_interview_qa_advanced.md](interview/ml_interview_qa_advanced.md) | 38 answered | [Conceptual] [Case] | leakage, calibration, feature selection, drift |
 | 9 | [case_study_interview_qa.md](interview/case_study_interview_qa.md) | 12 cases + 8 Spot-the-Bug | [Case] | product and debugging scenarios |
 | 10 | [interview_qa_2020_pdf.md](interview/interview_qa_2020_pdf.md) | 54 answered | [Conceptual] [Numerical] [Coding] [Case] | recommenders, association rules, deployment |
+| 11 | [interview_qa_100_pdf.md](interview/interview_qa_100_pdf.md) | 36 answered | [Conceptual] [Case] | learning theory, probabilistic models, neural-network basics, sequences |
 
-Total across the banks: **484 answered questions**, plus 34 question-only items (bank 3 repeats the questions answered in bank 4), 100 flashcards and 20 Spot-the-Bug scenarios.
+Total across the banks: **520 answered questions**, plus 34 question-only items (bank 3 repeats the questions answered in bank 4), 100 flashcards and 20 Spot-the-Bug scenarios.
 
 Two more practice sets live outside `interview/`: [from-scratch coding (10 problems)](interview_coding_from_scratch.md) [Coding] and [30-minute mock interviews (4 sets)](mock_interviews_30min.md).
 
@@ -40,6 +41,8 @@ Two more practice sets live outside `interview/`: [from-scratch coding (10 probl
 | questions.md | [01 Landscape](interview/questions.md#01-landscape) | 5 | [Conceptual] |
 | codebasics answers | [B1–B4 beginner](interview/codebasics_interview_qa_answers.md#beginner) | 4 | [Conceptual] |
 | 2020 compilation | [Foundations and learning setups](interview/interview_qa_2020_pdf.md#foundations-and-learning-setups) (P1–P6) | 6 | [Conceptual] |
+| 100-question compilation | [Foundations and learning theory](interview/interview_qa_100_pdf.md#foundations-and-learning-theory) (H1–H9) | 9 | [Conceptual] |
+| 100-question compilation | [Sequence learning](interview/interview_qa_100_pdf.md#sequence-learning) (H33–H36) | 4 | [Conceptual] |
 
 ### Data preparation, features and leakage
 
@@ -74,6 +77,7 @@ Two more practice sets live outside `interview/`: [from-scratch coding (10 probl
 | 2020 compilation | [Classification algorithms](interview/interview_qa_2020_pdf.md#classification-algorithms) (P20–P26) | 7 | [Conceptual] [Case] |
 | codebasics answers | [B12 SVM](interview/codebasics_interview_qa_answers.md#b12-purpose-of-svm), [I10 kernel](interview/codebasics_interview_qa_answers.md#i10-what-is-a-kernel-in-svm), [A1 MSE for logistic](interview/codebasics_interview_qa_answers.md#a1-mse-as-the-cost-function-for-logistic-regression) | 3 | [Conceptual] |
 | advanced round | [Algorithms in depth](interview/ml_interview_qa_advanced.md#algorithms-in-depth) (M9–M18) | 10 | [Conceptual] |
+| 100-question compilation | [Neural networks and probabilistic models](interview/interview_qa_100_pdf.md#neural-networks-and-probabilistic-models) (H27–H32) | 6 | [Conceptual] |
 
 ### Trees and ensembles
 
@@ -118,6 +122,7 @@ Two more practice sets live outside `interview/`: [from-scratch coding (10 probl
 | statistics Q&A | [A/B testing](interview/statistics_interview_qa.md#ab-testing-and-experiments) (ST29–ST34) | 6 | [Conceptual] [Case] |
 | statistics Q&A | [Probability, Bayes, MLE and MAP](interview/statistics_interview_qa.md#probability-bayes-mle-and-map) (ST35–ST40) | 6 | [Conceptual] [Numerical] |
 | book round 1 | [Math quick-fire](interview/book_ml_questions.md#math-quick-fire) | 12 | [Numerical] |
+| 100-question compilation | [Data, mathematics and probability](interview/interview_qa_100_pdf.md#data-mathematics-and-probability) (H10–H16) | 7 | [Conceptual] |
 
 ### Coding
 
@@ -141,6 +146,7 @@ Two more practice sets live outside `interview/`: [from-scratch coding (10 probl
 | 2020 compilation | [Deployment, scale and maintenance](interview/interview_qa_2020_pdf.md#deployment-scale-and-maintenance) (P44–P48) | 5 | [Case] |
 | codebasics answers | [A7–A10 serving, orchestration, drift](interview/codebasics_interview_qa_answers.md#advanced) | 4 | [Case] |
 | gotchas | [Interview gotchas](INTERVIEW_GOTCHAS.md) | 6 trap groups | [Case] [Conceptual] |
+| 100-question compilation | [Models, training and evaluation](interview/interview_qa_100_pdf.md#models-training-and-evaluation) (H17–H26) | 10 | [Case] [Conceptual] |
 
 ## Canonical short answers (35)
 
