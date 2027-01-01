@@ -29,11 +29,11 @@ See [01 ML landscape](../notes/01-ml-landscape.md#from-the-reference-course-ai-m
 
 </details>
 
-### H2. How would you start learning machine learning? [Conceptual]
+### H2. How difficult is machine learning to learn? [Conceptual]
 
 <details><summary>Answer</summary>
 
-Learn the basics in stages and build small projects early. Start with Python, Pandas and basic linear algebra, calculus and probability; then fit a baseline such as linear or logistic regression, learn to split data correctly and evaluate it, and only then move to trees, ensembles and unsupervised methods. How long this takes varies with prior experience, so there is no fixed duration.
+It is broad, but it is learnable in stages if you combine concepts with small projects. Start with Python, Pandas and basic linear algebra, calculus and probability; then fit a baseline such as linear or logistic regression, learn to split data correctly and evaluate it, and only then move to trees, ensembles and unsupervised methods. How long this takes varies with prior experience, so there is no fixed duration.
 
 **Correction:** the source gives a fixed timeline of about six months. That is an arbitrary estimate, not a requirement.
 
@@ -65,11 +65,11 @@ See [algorithm comparison](../docs/ML_ALGORITHM_COMPARISON.md).
 
 </details>
 
-### H5. Which learning paradigms go beyond supervised and unsupervised learning? [Conceptual]
+### H5. What are the different learning techniques in machine learning? [Conceptual]
 
 <details><summary>Answer</summary>
 
-Alongside supervised, unsupervised and reinforcement learning, **semi-supervised** learning combines a few labels with many unlabelled rows, and **self-supervised** learning creates its own labels from the data, such as predicting a hidden part of the input. **Transductive** learning predicts only for a known set of unlabelled test points, whereas inductive learning builds a general rule for unseen points. **Meta-learning** learns across many tasks so the model can adapt quickly to a new task. **Active learning** lets the model choose which unlabelled examples a person should label.
+The main techniques are **supervised** learning from labelled data, **unsupervised** learning from unlabelled data, and **reinforcement** learning from rewards. Other named paradigms include **semi-supervised** learning, which combines a few labels with many unlabelled rows, and **self-supervised** learning, which creates its own labels from the data, such as predicting a hidden part of the input. **Transductive** learning predicts only for a known set of unlabelled test points, whereas inductive learning builds a general rule for unseen points. **Meta-learning** learns across many tasks so the model can adapt quickly to a new task. **Active learning** lets the model choose which unlabelled examples a person should label.
 
 *Source: PDF question 79.*
 
@@ -155,7 +155,7 @@ See [20 time series basics](../notes/20-time-series-basics-for-ml.md).
 
 <details><summary>Answer</summary>
 
-For a square matrix $A$, a non-zero vector $v$ is an **eigenvector** if multiplying by $A$ only scales it: $Av = \lambda v$. The scalar $\lambda$ is its **eigenvalue**, and it may be negative, which reverses the direction. Eigenvectors need not have unit length, although they are commonly normalised; if $v$ is an eigenvector, so is any non-zero multiple of it. In PCA, the eigenvectors of the covariance matrix give the principal directions, and the eigenvalues give the variance along them.
+For a square matrix $A$, a non-zero vector $v$ is an **eigenvector** if multiplying by $A$ only scales it: $Av = \lambda v$. The scalar $\lambda$ is its **eigenvalue**. A real negative eigenvalue reverses the direction; eigenvalues of a real matrix can also be complex. Eigenvectors need not have unit length, although they are commonly normalised; if $v$ is an eigenvector, so is any non-zero multiple of it. In PCA, the eigenvectors of the covariance matrix give the principal directions, and the eigenvalues give the variance along them.
 
 **Correction:** the source says eigenvectors are necessarily unit vectors. Unit length is only a convention.
 
@@ -192,7 +192,7 @@ Marginalisation obtains the distribution of a subset of variables by removing th
 - **Normal:** continuous errors and measurements; squared-error regression assumes Gaussian noise, and Gaussian naive Bayes uses it for continuous features.
 - **Poisson:** counts per interval, such as support tickets per hour; used in Poisson regression.
 - **Exponential:** waiting time between events in a Poisson process.
-- **Uniform:** equally likely values, often used for random sampling.
+- **Uniform:** constant probability for discrete outcomes, or constant density over an interval for continuous values; often used for random sampling.
 - **Multinomial:** category counts, such as word counts in multinomial naive Bayes.
 
 **Correction:** a single coin toss is a **Bernoulli** trial (or a binomial with $n=1$). A general binomial variable can take any integer value from 0 to $n$.
@@ -255,11 +255,20 @@ An incremental ensemble updates itself as new data arrives instead of retraining
 
 </details>
 
-### H22. How would you evaluate a relational learning or link-prediction system? [Case]
+### H22. What are the components of relational evaluation techniques? [Case]
 
 <details><summary>Answer</summary>
 
-Relational learning deals with entities and the relationships between them, such as nodes and edges in a knowledge graph. To evaluate it, decide how to acquire the data and the ground-truth labels, and define the query type, for example predicting a missing link or a whole relation. Split the data without leaking test relations into training, choose a metric such as precision, recall, accuracy or a ranking metric like mean reciprocal rank, and test whether differences between systems are significant. Negative examples need care, because a missing recorded relation is not always a true negative.
+Relational learning deals with entities and the relationships between them, such as nodes and edges in a knowledge graph. A relational evaluation has six components:
+
+1. **Data acquisition:** how the relational data are collected.
+2. **Ground-truth acquisition:** how the correct relations or labels are obtained.
+3. **Cross-validation technique:** how the data are split for evaluation, without leaking test relations into training.
+4. **Query type:** what is being asked, for example predicting a missing link or a whole relation.
+5. **Scoring metric:** precision, recall, accuracy, or a ranking metric such as mean reciprocal rank.
+6. **Significance test:** whether a difference between systems is larger than chance.
+
+Negative examples need care, because a missing recorded relation is not always a true negative.
 
 *Source: PDF question 89.*
 
@@ -401,7 +410,7 @@ See [20 time series basics](../notes/20-time-series-basics-for-ml.md).
 
 <details><summary>Answer</summary>
 
-In robotics, examples include tracking a robot's position from sensor readings, predicting the motion of nearby people or objects, planning control actions, and learning from demonstrations. In information processing, examples include speech recognition, part-of-speech tagging, handwriting recognition, machine translation, next-word prediction and sensor or network monitoring. They are often grouped into structured prediction, imitation learning and model-based reinforcement learning.
+In robotics, examples include tracking a robot's position from sensor readings, predicting the motion of nearby people or objects, choosing a sequence of control actions, and learning from demonstrations. In information processing, examples include speech recognition, part-of-speech tagging, handwriting recognition, machine translation, next-word prediction and sensor or network monitoring. They are often grouped into structured prediction, imitation learning and model-based reinforcement learning.
 
 *Source: PDF question 93.*
 

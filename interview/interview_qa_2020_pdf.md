@@ -263,7 +263,7 @@ Rule of thumb: with little data, prefer simpler, higher-bias models; with lots o
 
 1. Start with all training rows at the root.
 2. For every feature and candidate split, compute the impurity of the children (Gini or entropy for classification, variance for regression).
-3. Choose the split with the largest impurity reduction (information gain).
+3. Choose the split with the largest impurity reduction. When the impurity is entropy, that reduction is the information gain.
 4. Repeat on each child.
 5. Stop when a node is pure, too small, or at the depth limit; or grow fully and prune afterwards.
 
