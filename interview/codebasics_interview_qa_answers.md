@@ -133,7 +133,7 @@ Gotchas: resample **only the training folds**, never the validation/test data; S
 
 ### B12. Purpose of SVM
 
-SVMs are supervised algorithms for classification and regression. In classification, SVM finds the hyperplane that **maximises the margin** between classes; the closest points that define the margin are the **support vectors**.
+SVMs are supervised algorithms for classification and regression. In classification, SVM finds the hyperplane that **maximises the margin** between classes; the closest points that define the margin are the **support vectors**. With a soft margin, points inside the margin or on the wrong side are support vectors too.
 
 Gotcha: with overlapping classes, the soft-margin parameter $C$ trades margin width against classification errors. See [notes/07-svm.md](../notes/07-svm.md).
 
