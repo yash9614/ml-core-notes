@@ -83,7 +83,7 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | Master interview Q&A index (35 canonical answers) | [INTERVIEW_QA_MASTER_INDEX.md](INTERVIEW_QA_MASTER_INDEX.md) | map of all 11 interview banks |
 | Interview gotchas | [INTERVIEW_GOTCHAS.md](INTERVIEW_GOTCHAS.md) | leakage, validation, imbalance, importance, fit, calibration traps |
 | From-scratch coding problems (10) | [interview_coding_from_scratch.md](interview_coding_from_scratch.md) | NumPy implementations with expected outputs |
-| Industry ML practice set (18) | [industry_ml_practice.md](industry_ml_practice.md) | From-scratch checks against scikit-learn, pipelines, leakage-safe validation, imbalance, thresholds, calibration, importance, business metrics and a model card |
+| Industry ML practice set (19) | [industry_ml_practice.md](industry_ml_practice.md) | From-scratch checks against scikit-learn, pipelines, leakage-safe validation, imbalance, thresholds, calibration, importance, business metrics and a model card |
 | 30-minute mock interviews (4 sets) | [mock_interviews_30min.md](mock_interviews_30min.md) | timed sets with answer keys and rubric |
 | Glossary (99 terms) | [GLOSSARY.md](GLOSSARY.md) | A–Z one-line definitions linked to notes |
 | Visual diagrams (5) | [VISUAL_DIAGRAMS.md](VISUAL_DIAGRAMS.md) | bias–variance, ROC vs PR, trees and ensembles, splits and leakage, ridge vs lasso |
