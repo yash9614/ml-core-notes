@@ -1,6 +1,6 @@
 # Industry ML Practice Set
 
-18 small practice items for classical machine learning. Each item is a prompt, followed directly by a reference solution and an explanation. The solutions create their own synthetic data, so no dataset is required. From-scratch implementations are checked against scikit-learn. The remaining items practise pipelines, leakage-safe validation, imbalance, thresholds, calibration, feature importance, business metrics and a model card.
+19 small practice items for classical machine learning. Each item is a prompt, followed directly by a reference solution and an explanation. The solutions create their own synthetic data, so no dataset is required. From-scratch implementations are checked against scikit-learn. The remaining items practise pipelines, leakage-safe validation, imbalance, thresholds, calibration, feature importance, business metrics and a model card.
 
 Tested with scikit-learn 1.10.0, NumPy 2.5.5 and pandas 3.1.2.
 
@@ -26,6 +26,7 @@ Related: [from-scratch coding problems](interview_coding_from_scratch.md) · [me
 - [M16. Use a time-based split instead of a random split](#ml-m16)
 - [M17. Keep groups together when splitting repeated entities](#ml-m17)
 - [M18. Inspect logistic regression coefficients after scaling](#ml-m18)
+- [M19. Detect a feature that leaks the label](#ml-m19)
 
 ## From scratch
 
@@ -827,6 +828,104 @@ Related: [from-scratch coding problems](interview_coding_from_scratch.md) · [me
   ```
 
   **Explanation:** If the same customer, patient or device appears in both training and validation data, the model can recognise the entity rather than learn a general pattern. GroupKFold keeps each group entirely in training or entirely in validation. Use the split that matches deployment: if future predictions are for new customers, validation customers should be new too.
+
+## Label leakage
+
+<a id="ml-m19"></a>
+- [ ] **M19** · Detect a feature that leaks the label · Medium · Label leakage, single-feature AUC, permutation importance, feature timing
+
+  **Question:** Build a synthetic late-delivery dataset with three honest features: distance, item count and express shipping. Add a refund flag that is recorded only after a delivery turns out late, so it is derived from the label. Train a random forest and record the held-out ROC AUC. Then replace the refund flag with a promotion flag that is unrelated to the label, and record the AUC again. Before looking at the model, screen each feature with its own single-feature AUC, and afterwards compare permutation importance with and without the leaky feature. Finish by writing two checks you would run before trusting a suspiciously strong feature.
+
+  **Solution**
+
+  ```python
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.inspection import permutation_importance
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import train_test_split
+
+rng = np.random.default_rng(19)
+n = 4000
+# Three honest features carry a weak signal about late delivery.
+distance_km = rng.uniform(1, 40, n)
+items = rng.integers(1, 8, n)
+express = rng.integers(0, 2, n)
+logit = -1.2 + 0.05 * distance_km + 0.12 * items - 0.9 * express
+late = (rng.uniform(size=n) < 1 / (1 + np.exp(-logit))).astype(int)
+
+# Leaky feature: a refund flag that the business only records AFTER a delivery is late.
+refund_issued = np.where(late == 1, rng.uniform(size=n) < 0.9, rng.uniform(size=n) < 0.05).astype(int)
+# Clean replacement: the same kind of flag, but unrelated to the label.
+promo_applied = (rng.uniform(size=n) < 0.3).astype(int)
+
+base = pd.DataFrame({"distance_km": distance_km, "items": items, "express": express})
+leaky = base.assign(refund_issued=refund_issued)
+clean = base.assign(promo_applied=promo_applied)
+
+def holdout_auc(X, y):
+    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, stratify=y, random_state=0)
+    model = RandomForestClassifier(n_estimators=200, random_state=0).fit(X_tr, y_tr)
+    auc = roc_auc_score(y_te, model.predict_proba(X_te)[:, 1])
+    perm = permutation_importance(model, X_te, y_te, scoring="roc_auc", n_repeats=10, random_state=0)
+    return auc, pd.Series(perm.importances_mean, index=X.columns).sort_values(ascending=False), (X_te, y_te)
+
+auc_leaky, perm_leaky, (Xte_l, yte_l) = holdout_auc(leaky, late)
+auc_clean, perm_clean, _ = holdout_auc(clean, late)
+
+# Single-feature AUC is a quick screen: a lone feature that nearly separates the classes is suspect.
+single = {c: max(roc_auc_score(late, leaky[c]), 1 - roc_auc_score(late, leaky[c])) for c in leaky.columns}
+single_clean = max(roc_auc_score(late, promo_applied), 1 - roc_auc_score(late, promo_applied))
+
+print("late rate:", round(float(late.mean()), 3))
+print("AUC with refund_issued:", round(auc_leaky, 3))
+print("AUC with promo_applied instead:", round(auc_clean, 3))
+print("single-feature AUC:")
+for c, v in single.items():
+    print(" ", c, round(float(v), 3))
+print("  promo_applied", round(float(single_clean), 3))
+print("permutation importance with leak:")
+print(perm_leaky.round(3).to_string())
+print("permutation importance without leak:")
+print(perm_clean.round(3).to_string())
+```
+
+  **Output**
+
+  ```text
+late rate: 0.463
+AUC with refund_issued: 0.934
+AUC with promo_applied instead: 0.603
+single-feature AUC:
+  distance_km 0.648
+  items 0.568
+  express 0.586
+  refund_issued 0.928
+  promo_applied 0.501
+permutation importance with leak:
+refund_issued    0.389
+distance_km      0.006
+express          0.003
+items           -0.001
+permutation importance without leak:
+distance_km      0.069
+express          0.039
+items            0.022
+promo_applied    0.010
+```
+
+  **Explanation:** The refund flag is created from the outcome, so it tells the model what it is supposed to predict. With it, held-out AUC is about 0.93; with an unrelated flag instead, AUC falls to about 0.60, which is the signal the honest features really carry. A random split does not catch this, because the leak is inside each row rather than shared across rows.
+
+  Detection tips:
+  - **Single-feature AUC.** Score each feature alone. The refund flag reaches about 0.93 by itself, far above the honest features, while the promotion flag is about 0.50.
+  - **Timing.** Ask when the value becomes known. A refund recorded after the late delivery cannot be used to predict that delivery, however predictive it looks.
+  - **Permutation importance.** When one feature dominates and the others drop to nearly zero, check that feature for leakage before celebrating.
+  - **Suspiciously high scores.** A jump in validation AUC after adding one column is a reason to investigate, not a result to report.
+
+  **Definition of Done:** both models are trained on the same split, the AUC with and without the leaky feature is recorded, and the single-feature screen and permutation importance are reported.
+
+  **Metric check:** the leaked AUC should be well above the clean AUC, and removing the leaky feature should bring the honest features back into the importance ranking.
 
 ## Credits
 
