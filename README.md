@@ -20,7 +20,7 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | Worked numerical examples | [docs/WORKED_EXAMPLES.md](docs/WORKED_EXAMPLES.md) | 15 |
 | Important maths | [docs/ML_MATH.md](docs/ML_MATH.md) | 19 sections |
 | Highlighted formulas | [formulae.md](formulae.md) | quick sheet |
-| Interview questions | [interview/](interview/) | 11 banks, 520 answered questions across the banks, including 88 + 116 book questions, 100 flashcards, and 110 new stats, ML and case questions |
+| Interview questions | [interview/](interview/) | 11 banks, 522 answered questions across the banks, including 88 + 116 book questions, 100 flashcards, and 110 new stats, ML and case questions |
 | Runnable scripts | [code/](code/README.md) | 24 (offline, built-in or synthetic data) |
 | Mermaid diagrams | book notes, ML_MATH, roadmap, comparison, must-know mind map, notes 02–12, 14, 16 and 17, feature engineering, three interview banks, and [visual diagrams](VISUAL_DIAGRAMS.md) | 34 |
 | Interview prep pages | [master Q&A index](INTERVIEW_QA_MASTER_INDEX.md), [gotchas](INTERVIEW_GOTCHAS.md), [from-scratch coding](interview_coding_from_scratch.md), [30-minute mocks](mock_interviews_30min.md) | 35 canonical answers, 10 coding problems, 4 mock sets |
@@ -78,7 +78,7 @@ It also follows the machine learning curriculum of *Practical Statistics for Dat
 | ML interview Q&A, advanced round (38) | [interview/ml_interview_qa_advanced.md](interview/ml_interview_qa_advanced.md) | missing data, leakage, calibration, ensembles, PCA, feature selection, CV variants, metrics |
 | Case-study interview Q&A (12 cases + 8 Spot-the-Bug) | [interview/case_study_interview_qa.md](interview/case_study_interview_qa.md) | product and debugging cases, S13–S20 |
 | Interview Q&A from a 2020 compilation (54) | [interview/interview_qa_2020_pdf.md](interview/interview_qa_2020_pdf.md) | recommenders, association rules, deployment, scale, corrections to the 2020 answers |
-| Interview Q&A from a 100-question ML compilation (36) | [interview/interview_qa_100_pdf.md](interview/interview_qa_100_pdf.md) | learning theory, PCA vs ICA, Bayesian networks, neural-network basics, sequences, with a map of repeated questions |
+| Interview Q&A from a 100-question ML compilation (38) | [interview/interview_qa_100_pdf.md](interview/interview_qa_100_pdf.md) | learning theory, PCA vs ICA, Bayesian networks, neural-network basics, sequences, with a map of repeated questions |
 | Runnable scripts (24) | [code/README.md](code/README.md) | book ch. 1–7, reference-course examples, interview checks, from-scratch ML, feature engineering |
 | Master interview Q&A index (35 canonical answers) | [INTERVIEW_QA_MASTER_INDEX.md](INTERVIEW_QA_MASTER_INDEX.md) | map of all 11 interview banks |
 | Interview gotchas | [INTERVIEW_GOTCHAS.md](INTERVIEW_GOTCHAS.md) | leakage, validation, imbalance, importance, fit, calibration traps |
@@ -144,7 +144,7 @@ Metrics first if you already know the model names. Otherwise: linear regression,
 ## Interview prep shortcuts
 
 - [Master interview Q&A index](INTERVIEW_QA_MASTER_INDEX.md): every bank mapped by topic, plus 35 canonical short answers.
-- [100-question ML compilation](interview/interview_qa_100_pdf.md): 36 additional answers and links for the questions already covered elsewhere.
+- [100-question ML compilation](interview/interview_qa_100_pdf.md): 38 additional answers and links for the questions already covered elsewhere.
 - [Interview gotchas](INTERVIEW_GOTCHAS.md): leakage, validation, imbalance, importance, overfitting and calibration traps.
 - [From-scratch coding problems](interview_coding_from_scratch.md): 10 classic implementations, verified by [`code/23`](code/23_from_scratch_ml_checks.py).
 - [30-minute mock interviews](mock_interviews_30min.md): 4 timed sets with answer keys and a scoring rubric.

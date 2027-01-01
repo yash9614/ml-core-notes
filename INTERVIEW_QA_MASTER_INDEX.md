@@ -26,9 +26,9 @@ Related drill pages: [interview gotchas](INTERVIEW_GOTCHAS.md) · [from-scratch 
 | 8 | [ml_interview_qa_advanced.md](interview/ml_interview_qa_advanced.md) | 38 answered | [Conceptual] [Case] | leakage, calibration, feature selection, drift |
 | 9 | [case_study_interview_qa.md](interview/case_study_interview_qa.md) | 12 cases + 8 Spot-the-Bug | [Case] | product and debugging scenarios |
 | 10 | [interview_qa_2020_pdf.md](interview/interview_qa_2020_pdf.md) | 54 answered | [Conceptual] [Numerical] [Coding] [Case] | recommenders, association rules, deployment |
-| 11 | [interview_qa_100_pdf.md](interview/interview_qa_100_pdf.md) | 36 answered | [Conceptual] [Case] | learning theory, probabilistic models, neural-network basics, sequences |
+| 11 | [interview_qa_100_pdf.md](interview/interview_qa_100_pdf.md) | 38 answered | [Conceptual] [Case] | learning theory, probabilistic models, neural-network basics, sequences |
 
-Total across the banks: **520 answered questions**, plus 34 question-only items (bank 3 repeats the questions answered in bank 4), 100 flashcards and 20 Spot-the-Bug scenarios.
+Total across the banks: **522 answered questions**, plus 34 question-only items (bank 3 repeats the questions answered in bank 4), 100 flashcards and 20 Spot-the-Bug scenarios.
 
 Two more practice sets live outside `interview/`: [from-scratch coding (10 problems)](interview_coding_from_scratch.md) [Coding] and [30-minute mock interviews (4 sets)](mock_interviews_30min.md).
 
@@ -43,6 +43,7 @@ Two more practice sets live outside `interview/`: [from-scratch coding (10 probl
 | 2020 compilation | [Foundations and learning setups](interview/interview_qa_2020_pdf.md#foundations-and-learning-setups) (P1–P6) | 6 | [Conceptual] |
 | 100-question compilation | [Foundations and learning theory](interview/interview_qa_100_pdf.md#foundations-and-learning-theory) (H1–H9) | 9 | [Conceptual] |
 | 100-question compilation | [Sequence learning](interview/interview_qa_100_pdf.md#sequence-learning) (H33–H36) | 4 | [Conceptual] |
+| 100-question compilation | [Promoted from the coverage map](interview/interview_qa_100_pdf.md#promoted-from-the-coverage-map) (H37–H38) | 2 | [Conceptual] |
 
 ### Data preparation, features and leakage
 
