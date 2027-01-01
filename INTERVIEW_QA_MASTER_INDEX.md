@@ -24,11 +24,11 @@ Related drill pages: [interview gotchas](INTERVIEW_GOTCHAS.md) · [from-scratch 
 | 6 | [book_ml_questions_round2.md](interview/book_ml_questions_round2.md) | 116 answered + 100 flashcards | [Conceptual] [Numerical] [Coding] [Case] | deeper details and rapid flashcards |
 | 7 | [statistics_interview_qa.md](interview/statistics_interview_qa.md) | 40 answered | [Conceptual] [Numerical] | stats behind ML: tests, CIs, A/B, Bayes |
 | 8 | [ml_interview_qa_advanced.md](interview/ml_interview_qa_advanced.md) | 38 answered | [Conceptual] [Case] | leakage, calibration, feature selection, drift |
-| 9 | [case_study_interview_qa.md](interview/case_study_interview_qa.md) | 12 cases + 8 Spot-the-Bug | [Case] | product and debugging scenarios |
+| 9 | [case_study_interview_qa.md](interview/case_study_interview_qa.md) | 12 cases + 8 Spot-the-Bug + 13 portfolio-review questions | [Case] | product and debugging scenarios |
 | 10 | [interview_qa_2020_pdf.md](interview/interview_qa_2020_pdf.md) | 54 answered | [Conceptual] [Numerical] [Coding] [Case] | recommenders, association rules, deployment |
 | 11 | [interview_qa_100_pdf.md](interview/interview_qa_100_pdf.md) | 38 answered | [Conceptual] [Case] | learning theory, probabilistic models, neural-network basics, sequences |
 
-Total across the banks: **522 answered questions**, plus 34 question-only items (bank 3 repeats the questions answered in bank 4), 100 flashcards and 20 Spot-the-Bug scenarios.
+Total across the banks: **535 answered questions**, plus 34 question-only items (bank 3 repeats the questions answered in bank 4), 100 flashcards and 20 Spot-the-Bug scenarios.
 
 Two more practice sets live outside `interview/`: [from-scratch coding (10 problems)](interview_coding_from_scratch.md) [Coding] and [30-minute mock interviews (4 sets)](mock_interviews_30min.md).
 
@@ -140,6 +140,7 @@ Two more practice sets live outside `interview/`: [from-scratch coding (10 probl
 |---|---|---|---|
 | case studies | [Case questions](interview/case_study_interview_qa.md#case-questions) (C1–C12) | 12 | [Case] |
 | case studies | [Spot the Bug S13–S20](interview/case_study_interview_qa.md#spot-the-bug--continued) | 8 | [Case] [Coding] |
+| case studies | [Portfolio Project Review](interview/case_study_interview_qa.md#portfolio-project-review--questions-interviewers-ask-about-your-own-projects) (P1–P13) | 13 | [Case] |
 | codebasics answers | [Spot the Bug S1–S12](interview/codebasics_interview_qa_answers.md#spot-the-bug--debugging-scenarios) | 12 | [Case] [Coding] |
 | questions.md | [Practical case-study patterns](interview/questions.md#practical-case-study-patterns) | 6 | [Case] |
 | book round 1 | [Scenario questions](interview/book_ml_questions.md#scenario-questions) | 8 | [Case] |

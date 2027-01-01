@@ -6,6 +6,7 @@ Open-ended product, debugging and metric-choice questions, answered with a struc
 |---|---|
 | [Case questions](#case-questions) | C1–C12 |
 | [Spot the Bug — continued](#spot-the-bug--continued) | S13–S20 |
+| [Portfolio Project Review](#portfolio-project-review--questions-interviewers-ask-about-your-own-projects) | P1–P13 |
 | [Rapid-fire revision](#rapid-fire-revision) | 12 one-liners |
 
 ## A framework for case questions
@@ -139,6 +140,62 @@ for depth in [3, 5, 7, 9]:
 
 **Bug:** choosing the depth by test score turns the test set into a validation set and gives an optimistic final estimate.  
 **Fix:** tune with cross-validation or a validation set; evaluate once on the held-out test set.
+
+## Portfolio Project Review — questions interviewers ask about your own projects
+
+Interviewers often open a candidate's notebook or repo and probe the choices in it. The questions below are modelled on patterns seen in public portfolio projects: tabular classification (heart-disease and loan-approval notebooks), two-stage models, and K-means segmentation. Each answer says what a strong candidate would say, including when the honest answer is "I would change this".
+
+**P1. Walk me through one of your projects end to end.**  
+Give the business question, the data and its real size, the split strategy, preprocessing inside a pipeline, a baseline and the main model, the metric and why you chose it, the result with its uncertainty, and the limitations. Quote only numbers you measured, and make sure the README matches the notebook outputs.  
+*Follow-up:* "Which of your numbers would change with a different seed?" On a test set of about 57 rows, accuracy moves in steps of roughly 1/57 ≈ 1.8%, so differences of a few points between models are noise.
+
+**P2. Why did you apply SMOTE? The classes were close to balanced (for example 165 vs 138).**  
+SMOTE is not needed for a mild imbalance. It mainly helps when the minority class is rare enough that the model ignores it. Try `class_weight='balanced'` or moving the decision threshold first, and compare with and without resampling on the same folds. If you do resample, keep it inside each CV fold (an imblearn `Pipeline`), because resampling changes predicted probabilities (see S19).  
+*Follow-up:* "What if positives were 1%?" Use PR-AUC rather than ROC-AUC, class weights or threshold tuning by cost, and calibration if probabilities are used.
+
+**P3. Your VIF table shows values like 40–67 for ordinary features. What do you conclude?**  
+Check how VIF was computed before interpreting it. `statsmodels` `variance_inflation_factor` does not add an intercept, so features whose mean is far from zero (age, blood pressure, cholesterol) get inflated VIFs. Integer-coded categorical columns and the target column should not be in the matrix either. Add a constant, exclude the target, encode categoricals properly, and then read VIF. Multicollinearity mainly affects the interpretation of linear-model coefficients, not the predictions of tree ensembles.  
+*Follow-up:* "Does correlation between features hurt a Random Forest?" Little for accuracy, but impurity importance gets split across correlated features, so use permutation importance on held-out data.
+
+**P4. Your tuned model scores lower on the test set than the untuned baseline. What happened?**  
+Tuning maximised the mean CV score on the training folds, and the CV winner need not win on one small test split. Report CV scores with their spread, compare models with repeated CV, and do not choose between models by test score.  
+*Follow-up:* "You then ran 5-fold CV on the tuned model and got the same score as the grid search. Is that an independent estimate?" No. The hyperparameters were chosen to maximise those same folds, so the estimate is optimistically biased. Use nested CV to evaluate the whole tuning procedure.
+
+**P5. A loan-approval classifier reports 98% accuracy and ROC-AUC 0.999. Are you suspicious?**  
+Yes. Check for leakage (features recorded after the decision or derived from the label), duplicate rows across splits, and whether the label is almost a deterministic business rule, such as a credit-score cut-off. Compare against a one-feature baseline such as a threshold on the credit score. If the baseline matches, the complex model adds little.  
+*Follow-up:* "Feature importance says the credit score has 0.74. What does that tell you?" It shows the model relies on that feature, not that the feature causes approval. Check permutation importance and the baseline.
+
+**P6. How do you set `scale_pos_weight` in XGBoost?**  
+It scales the gradient contribution of positive-class errors. To counter imbalance it is usually set to (negative count) / (positive count) when the *positive* class is the minority. If positives are the majority, that ratio is below 1 and down-weights the minority negatives, which is backwards. Often it is simpler to leave it at 1 and pick the threshold from business costs on validation data.  
+*Follow-up:* "Class weights, resampling or threshold moving?" All shift the operating point. Threshold moving on calibrated probabilities is the most direct and does not change training.
+
+**P7. You built a two-stage model: classify approval, then predict the loan amount for approved loans. What should you watch?**  
+The amount is only meaningful for approved loans, so training the regressor on approved rows is reasonable. It is a hurdle-style setup: $P(\text{approved} \mid x)$ combined with $E[\text{amount} \mid \text{approved}, x]$. At inference the second stage runs on *predicted* approvals, so evaluate the combined pipeline. Training only on approved rows selects on the outcome, so the amount model describes approved applicants and may not hold for borderline cases. Also confirm whether an amount column is the requested amount (known at application) or the sanctioned amount (known after the decision). If it is sanctioned, using it to predict approval is leakage.  
+*Follow-up:* "How would you report error for the amount?" MAE and RMSE in currency units, compared with a simple baseline such as predicting the median amount or a fixed multiple of income.
+
+**P8. How would you turn approval probabilities into "low / medium / high risk" bands?**  
+Check calibration first (reliability curve, Brier score), because bands on uncalibrated scores mislead. Set cut-offs from business costs or from observed outcome rates per band, and validate the bands on held-out data with a table of band vs actual outcome.  
+*Follow-up:* "The middle band is almost empty. Why?" Random forests and boosted models often push probabilities towards 0 and 1. Look at the probability histogram and consider calibration.
+
+**P9. In your segmentation, silhouette and Davies–Bouldin preferred K = 2, but you chose K = 3. How do you defend that?**  
+Internal scores are guides, not decisions. Choosing K = 3 can be reasonable if it is stable and gives an actionable extra segment, but say so explicitly and show every metric for each K. A silhouette near 0.1 means very weak separation: the "segments" are slices along a gradient, such as seniority, rather than natural groups.  
+*Follow-up:* "How do you test stability?" Rerun with different seeds, and recluster bootstrap or subsampled data and compare assignments with ARI. Seed checks alone miss sensitivity to the sample. ARI ignores cluster-ID numbering, so it can compare runs whose labels are permuted.
+
+**P10. Why keep the outcome (for example attrition) out of the clustering features?**  
+So it can be used afterwards as an external check that the segments differ on something that matters. A chi-square test of segment vs outcome tests association. Report an effect size such as Cramér's V alongside significance, and do not describe the result as prediction or causation.  
+*Follow-up:* "You profiled segments by age and job level and called it independent validation, but those were dropped earlier because they correlate with income. Is that independent?" Not really. They largely restate the same gradient the clusters were built on.
+
+**P11. Segment names are mapped to cluster IDs. What can break when you retrain?**  
+K-means cluster IDs are arbitrary and can be permuted between fits, so names can silently swap. Match new clusters to old ones by centroid similarity (for example with the Hungarian algorithm on centroid distances), or assign names from profile rules. In production, track segment sizes and profiles per batch.  
+*Follow-up:* "Pickle or another format for the saved pipeline?" Pickle and joblib depend on library versions and are unsafe to load from untrusted sources. Record the environment with the model.
+
+**P12. You clustered employees using gender and marital status. Any concerns?**  
+In HR and credit, segments or decisions built on protected or sensitive attributes can lead to discriminatory treatment. Check legal and policy requirements, rerun without those attributes and compare the segments, and document the decision. Also check whether proxies reintroduce them.  
+*Follow-up:* "K-means on one-hot and ordinal features?" Euclidean distance is not natural for one-hot columns or ordinal survey scores, and results depend on scaling. Consider k-prototypes or Gower distance with hierarchical clustering, and transform skewed numeric features.
+
+**P13. How would you deploy and monitor one of these models?**  
+Save the whole pipeline, including preprocessing, with pinned library versions. Serve it behind an API with input validation, log inputs and predictions, monitor feature drift (PSI or KS) and the prediction distribution, measure performance when labels arrive, and plan retraining. Add fairness checks for credit or HR use.  
+*Follow-up:* "What makes a portfolio project credible?" A reproducible setup, preprocessing fitted on training data only, honest evaluation, README numbers that match outputs, tests, a save/reload check, and a candid limitations section.
 
 ## Rapid-fire revision
 

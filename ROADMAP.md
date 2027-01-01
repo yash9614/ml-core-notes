@@ -63,7 +63,7 @@ flowchart LR
 - [Codebasics interview Q&A, answered](interview/codebasics_interview_qa_answers.md): 34 answered questions + 12 Spot-the-Bug scenarios
 - [Statistics interview Q&A](interview/statistics_interview_qa.md): 40 answered stats questions
 - [ML interview Q&A, advanced round](interview/ml_interview_qa_advanced.md): 38 answered ML questions
-- [Case-study interview Q&A](interview/case_study_interview_qa.md): 12 cases + Spot-the-Bug S13–S20
+- [Case-study interview Q&A](interview/case_study_interview_qa.md): 12 cases + Spot-the-Bug S13–S20 + portfolio review P1–P13
 - [Interview Q&A from a 2020 compilation](interview/interview_qa_2020_pdf.md): 54 answered ML questions, with corrections
 - [Interview Q&A from a 100-question ML compilation](interview/interview_qa_100_pdf.md): 38 new answered questions, plus links to existing answers for the rest
 
